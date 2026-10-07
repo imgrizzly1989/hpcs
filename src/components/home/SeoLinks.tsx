@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { seoCategories } from "@/data/seoCategories";
+import { seoCities } from "@/data/seoCities";
 import { seoPartModels } from "@/data/seoPartModels";
 
 const processLinks = [
@@ -9,6 +10,7 @@ const processLinks = [
 
 export function SeoLinks() {
   const priorityPartModels = seoPartModels.slice(0, 16);
+  const priorityCities = seoCities.slice(0, 8);
 
   return (
     <section className="py-12 md:py-16 bg-neutral-50/70 border-y border-neutral-200">
@@ -40,6 +42,21 @@ export function SeoLinks() {
               className="rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm font-medium text-brand-charcoal hover:border-brand-red hover:text-brand-red"
             >
               {item.h1}
+            </Link>
+          ))}
+        </div>
+        <h3 className="mt-7 text-sm font-bold uppercase tracking-widest text-neutral-500">Livraison par ville</h3>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-neutral-600">
+          Pour les recherches locales type “pièces voitures chinoises Casablanca”, “pièces MG Rabat” ou “phare Chery Tanger”, la méthode reste la même : envoyez VIN, photo ou référence avant commande pour éviter les erreurs de compatibilité.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {priorityCities.map((item) => (
+            <Link
+              key={item.slug}
+              href={`/pieces-voitures-chinoises/${item.slug}`}
+              className="rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm font-medium text-brand-charcoal hover:border-brand-red hover:text-brand-red"
+            >
+              Pièces voitures chinoises {item.city}
             </Link>
           ))}
         </div>

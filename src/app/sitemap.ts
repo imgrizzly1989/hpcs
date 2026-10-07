@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // but the sitemap should prioritize indexable SEO and trust pages.
   const staticPaths = [
     "", "/boutique", "/vehicule", "/faq", "/contact", "/a-propos", "/livraison-retours",
-    "/verification-vin", "/garages-carrosseries", "/confidentialite", "/conditions",
+    "/verification-vin", "/garages-carrosseries",
   ];
   const now = new Date();
   return [
