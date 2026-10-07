@@ -9,7 +9,7 @@ export function BrandsGrid() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-red mb-3">Marques prises en charge</p>
           <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-brand-charcoal">Toutes les marques chinoises</h2>
-          <p className="mt-2 text-neutral-600 leading-relaxed">12 marques couvertes — l&apos;essentiel du marché marocain.</p>
+          <p className="mt-2 text-neutral-600 leading-relaxed">Sélectionnez votre marque. Nous vérifions la pièce avec les informations de votre véhicule.</p>
         </div>
         <Link href="/boutique" className="hidden md:inline text-sm font-semibold text-brand-red hover:underline">Voir toutes les pièces →</Link>
       </div>

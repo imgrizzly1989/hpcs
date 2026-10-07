@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const hero = readFileSync('src/components/home/Hero.tsx', 'utf8');
+assert.ok(hero.includes('editorial-hero'), 'Homepage must expose the new editorial hero');
+assert.ok(hero.includes('VIN'), 'Hero must explain VIN verification');
+assert.ok(!hero.includes('en stock'), 'Hero must not invent stock claims');
+const home = readFileSync('src/app/page.tsx', 'utf8');
+assert.ok(!home.includes('<Testimonials'), 'Do not surface unverified testimonials');
+assert.ok(home.includes('seoModels') && home.includes('seoCities') && home.includes('<SeoLinks'), 'Preserve SEO discovery modules');
+console.log('PASS: editorial hero, VIN guidance, conservative claims, SEO internal links');

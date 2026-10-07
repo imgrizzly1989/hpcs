@@ -48,7 +48,7 @@ export function ProductCard({ product, photoUrl }: { product: Product; photoUrl?
   });
 
   return (
-    <Card className="group overflow-hidden flex flex-col transition hover:shadow-lg">
+    <Card className="product-card group overflow-hidden flex flex-col transition hover:shadow-lg">
       <Link href={`/produit/${product.slug}`} className="block">
         <div className="relative aspect-square bg-white">
           {photo ? (
@@ -76,8 +76,8 @@ export function ProductCard({ product, photoUrl }: { product: Product; photoUrl?
                 </span>
               </div>
               <div className="absolute bottom-2 right-3 text-[10px] font-bold tracking-widest text-neutral-300">CHINAPAL</div>
-              {product.category === "carrosserie" && (
-                <div className="absolute left-3 right-3 top-14 z-10 rounded-md bg-white/90 px-2 py-1 text-center text-[10px] font-semibold text-neutral-600 shadow-sm">
+              {photo && (
+                <div className="absolute bottom-0 inset-x-0 z-10 bg-white/90 px-2 py-1 text-center text-[9px] font-medium text-neutral-500">
                   Image illustrative · VIN requis
                 </div>
               )}
@@ -90,7 +90,7 @@ export function ProductCard({ product, photoUrl }: { product: Product; photoUrl?
             {product.stock === 0 ? (
               <Badge tone="default">Rupture</Badge>
             ) : (
-              <Badge tone="success">En stock</Badge>
+              <Badge tone="default">Sur demande</Badge>
             )}
           </div>
           <button
@@ -110,11 +110,11 @@ export function ProductCard({ product, photoUrl }: { product: Product; photoUrl?
           </h3>
         </Link>
         {compatLabel && (
-          <p className="mt-1 line-clamp-1 text-xs text-neutral-500">Compatible : {compatLabel}</p>
+          <p className="mt-1 line-clamp-1 text-xs text-neutral-500">Véhicule : {compatLabel}</p>
         )}
-        {product.category === "carrosserie" && (
-          <p className="mt-2 rounded-lg bg-red-50 px-2 py-1 text-[11px] font-semibold text-brand-red">
-            Compatibilité confirmée par VIN avant commande
+        {photo && (
+          <p className="mt-2 text-[10px] leading-relaxed text-neutral-500">
+            Compatibilité à vérifier par VIN
           </p>
         )}
         <div className="mt-3 flex-1" />
@@ -128,7 +128,7 @@ export function ProductCard({ product, photoUrl }: { product: Product; photoUrl?
             className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-[#25D366] px-3 text-xs font-bold text-white transition hover:bg-[#1ebe57] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
           >
             <MessageCircle className="h-3.5 w-3.5" />
-            Demander le prix
+            Devis WhatsApp
           </a>
           <button
             onClick={onAdd}

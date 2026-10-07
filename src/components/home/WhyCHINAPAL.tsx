@@ -3,33 +3,33 @@ import { Target, Truck, MessageCircle, ShieldCheck, Users, BadgeCheck } from "lu
 const items = [
   {
     Icon: Target,
-    title: "Spécialiste voitures chinoises au Maroc",
-    text: "Notre seule spécialité depuis nos débuts. Expertise sur Chery, Geely, MG, Haval, BYD, Changan et plus de 12 marques.",
+    title: "Un catalogue dédié aux marques chinoises",
+    text: "Retrouvez les références par marque, modèle et famille de pièces.",
   },
   {
     Icon: Truck,
-    title: "Livraison rapide partout au Maroc",
-    text: "Casablanca, Rabat, Marrakech, Tanger, Agadir, Fès, Oujda, Dakhla — 24-72h dans tout le Royaume.",
+    title: "Livraison depuis Casablanca",
+    text: "Destination et modalités de livraison à confirmer avec votre devis.",
   },
   {
     Icon: MessageCircle,
-    title: "Support WhatsApp 7j/7",
-    text: "Réponse rapide. Envoyez votre VIN, nous trouvons la pièce exacte.",
+    title: "Un échange direct sur WhatsApp",
+    text: "Envoyez votre VIN, une photo ou votre référence pour préciser votre demande.",
   },
   {
     Icon: ShieldCheck,
-    title: "Pièces testées et compatibles",
-    text: "Chaque référence vérifiée avant expédition. Compatibilité garantie par VIN.",
+    title: "Vérification avant commande",
+    text: "La compatibilité doit être confirmée avec les informations de votre véhicule.",
   },
   {
     Icon: Users,
     title: "Service particuliers et garages",
-    text: "Tarifs préférentiels et volumes pour mécaniciens, ateliers, revendeurs.",
+    text: "Préparez une sélection de pièces pour votre véhicule ou votre atelier.",
   },
   {
     Icon: BadgeCheck,
-    title: "Stock sélectionné avec soin",
-    text: "Nous ne stockons que les pièces les plus demandées par les conducteurs marocains.",
+    title: "Disponibilité sur demande",
+    text: "Notre équipe confirme la disponibilité et les conditions avant votre commande.",
   },
 ];
 

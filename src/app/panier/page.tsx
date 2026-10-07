@@ -28,7 +28,7 @@ export default function CartPage() {
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
           <div className="space-y-3">
             {items.map((it) => (
-              <div key={it.id} className="flex items-center gap-4 rounded-2xl border border-neutral-200 bg-white p-4">
+              <div key={it.id} className="quote-item flex items-center gap-4 rounded-2xl border border-neutral-200 bg-white p-4">
                 <div
                   className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 flex items-center justify-center"
                   style={{

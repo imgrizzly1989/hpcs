@@ -23,10 +23,10 @@ export function TopVehicles() {
       <div className="mb-10">
         <p className="text-xs font-bold uppercase tracking-widest text-brand-red">VÉHICULES COUVERTS</p>
         <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold tracking-tight text-brand-charcoal">
-          Top véhicules avec stock disponible
+          Votre modèle, votre sélection
         </h2>
         <p className="mt-2 text-sm text-neutral-600">
-          Pièces en stock pour les modèles les plus roulés au Maroc.
+          Parcourez les pièces par modèle. Disponibilité et compatibilité à confirmer avant commande.
         </p>
       </div>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
@@ -51,7 +51,7 @@ export function TopVehicles() {
                 )}
               </div>
               <h3 className="mt-3 font-display text-base font-bold text-brand-charcoal">{v.label}</h3>
-              <p className="mt-1 text-xs text-neutral-500">Pièces disponibles</p>
+              <p className="mt-1 text-xs text-neutral-500">Catalogue par modèle</p>
               <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-red">
                 Voir toutes les pièces
                 <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />

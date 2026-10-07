@@ -35,8 +35,9 @@ export function VehicleSelector({ compact = false }: { compact?: boolean }) {
   return (
     <form
       id="vehicule"
+      aria-label="Sélectionnez votre véhicule"
       onSubmit={onSubmit}
-      className={`rounded-3xl border border-neutral-200 bg-white p-6 shadow-lg ${compact ? "" : "md:p-8"}`}
+      className={`vehicle-selector rounded-3xl border border-neutral-200 bg-white p-6 shadow-lg ${compact ? "" : "md:p-8"}`}
     >
       <div className="mb-5 flex items-center gap-3">
         <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-brand-red">

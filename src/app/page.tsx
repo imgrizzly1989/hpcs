@@ -8,9 +8,6 @@ import { SeoLinks } from "@/components/home/SeoLinks";
 import { TopParts } from "@/components/home/TopParts";
 import { HowToOrder } from "@/components/home/HowToOrder";
 import { WhyCHINAPAL } from "@/components/home/WhyCHINAPAL";
-import { Testimonials } from "@/components/home/Testimonials";
-import { TrustStats } from "@/components/home/TrustStats";
-import { Newsletter } from "@/components/home/Newsletter";
 import { FAQSection } from "@/components/home/FAQSection";
 import Link from "next/link";
 import { seoModels } from "@/data/seoModels";
@@ -20,12 +17,13 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <section className="mx-auto max-w-7xl px-4 md:px-6 -mt-10 relative z-10">
+      <section className="mx-auto max-w-7xl px-4 md:px-6 py-10 md:py-14 relative z-10 vehicle-search-section">
         <VehicleSelector />
       </section>
+      <CategoriesGrid />
+      <TopParts />
       <BrandsGrid />
       <TopVehicles />
-      <CategoriesGrid />
       <CarrosserieShowcase />
       <SeoLinks />
       <section className="mx-auto max-w-7xl px-4 md:px-6 py-12 md:py-16">
@@ -41,7 +39,7 @@ export default function HomePage() {
       </section>
       <section className="mx-auto max-w-7xl px-4 md:px-6 pb-12 md:pb-16">
         <div className="rounded-3xl border border-neutral-200 bg-white p-6 md:p-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-brand-red">SEO LOCAL MAROC</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-brand-red">À TRAVERS LE MAROC</p>
           <h2 className="mt-2 font-display text-2xl md:text-3xl font-bold tracking-tight text-brand-charcoal">Pièces voitures chinoises par ville</h2>
           <p className="mt-3 max-w-3xl text-neutral-600 leading-relaxed">
             CHINAPAL traite les demandes depuis Casablanca et livre les pièces compatibles pour voitures chinoises dans les principales villes du Maroc, avec vérification VIN avant devis.
@@ -55,13 +53,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <TopParts />
       <HowToOrder />
       <WhyCHINAPAL />
-      <Testimonials />
-      <TrustStats />
       <FAQSection />
-      <Newsletter />
     </>
   );
 }

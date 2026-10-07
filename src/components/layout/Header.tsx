@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Heart, Menu, Search, ShoppingBag, User, X, MessageCircle, MapPin } from "lucide-react";
 import { useCart } from "@/store/cartStore";
@@ -37,7 +36,7 @@ export function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 w-full border-b bg-white/95 backdrop-blur transition-shadow",
+        "site-header sticky top-0 z-40 w-full border-b bg-white/95 backdrop-blur transition-shadow",
         scrolled ? "border-neutral-200 shadow-sm" : "border-neutral-100"
       )}
     >
@@ -52,6 +51,7 @@ export function Header() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 md:px-6 py-3">
         <button
           aria-label="Menu"
+          aria-expanded={open}
           onClick={() => setOpen(!open)}
           className="md:hidden rounded-lg p-2 hover:bg-neutral-100"
         >
@@ -59,14 +59,7 @@ export function Header() {
         </button>
 
         <Link href="/" className="flex items-center gap-3">
-          <Image
-            src="/images/chinapal-logo.jpg"
-            alt="CHINAPAL"
-            width={420}
-            height={236}
-            className="h-20 w-auto rounded md:h-24"
-            priority
-          />
+          <span className="brand-wordmark">CHINA<span>PAL</span><i /></span>
           <span className="hidden sm:inline text-[10px] uppercase tracking-[0.2em] text-neutral-500">
             Pièces chinoises · Maroc
           </span>
@@ -105,7 +98,7 @@ export function Header() {
       </div>
 
       <nav className="hidden md:block border-t border-neutral-100">
-        <div className="mx-auto flex max-w-7xl items-center gap-6 px-4 md:px-6 py-2 text-sm font-medium text-brand-charcoal overflow-x-auto">
+        <div className="mx-auto flex max-w-7xl items-center gap-6 px-4 md:px-6 py-2 text-sm font-medium text-brand-charcoal ">
           <Link href="/" className="hover:text-brand-red whitespace-nowrap">{fr.nav.home}</Link>
           <Link href="/boutique" className="hover:text-brand-red whitespace-nowrap">{fr.nav.shop}</Link>
           <Link href="/vehicule" className="inline-flex items-center gap-1 hover:text-brand-red whitespace-nowrap">Choisir ma voiture</Link>
@@ -137,7 +130,7 @@ export function Header() {
               {fr.nav.brands}
             </button>
             <div className={cn(
-              "absolute left-0 top-full z-30 mt-2 grid w-[420px] grid-cols-3 gap-1 rounded-2xl border border-neutral-200 bg-white p-3 shadow-lg transition",
+              "absolute right-0 top-full z-30 mt-2 grid w-[420px] grid-cols-3 gap-1 rounded-2xl border border-neutral-200 bg-white p-3 shadow-lg transition",
               openMenu === "brand" ? "visible opacity-100" : "invisible opacity-0"
             )}>
               {brands.map((b) => (

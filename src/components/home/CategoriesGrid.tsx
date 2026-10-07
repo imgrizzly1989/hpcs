@@ -4,11 +4,11 @@ import { categories } from "@/data/categories";
 
 export function CategoriesGrid() {
   return (
-    <section className="mx-auto max-w-7xl px-4 md:px-6 py-16 md:py-24">
+    <section className="category-section mx-auto max-w-7xl px-4 md:px-6 py-16 md:py-24">
       <div className="mb-8">
         <p className="text-xs font-bold uppercase tracking-widest text-brand-red">CATÉGORIES</p>
-        <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold tracking-tight text-brand-charcoal">Explorez nos catégories</h2>
-        <p className="mt-2 text-neutral-600 leading-relaxed">11 catégories pour couvrir tous vos besoins d&apos;entretien et de réparation.</p>
+        <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold tracking-tight text-brand-charcoal">Chaque pièce a sa place.</h2>
+        <p className="mt-2 text-neutral-600 leading-relaxed">De l’entretien courant à la carrosserie, trouvez votre point de départ.</p>
       </div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
         {categories.map((c) => {

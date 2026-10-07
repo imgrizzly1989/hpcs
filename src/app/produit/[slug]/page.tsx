@@ -64,7 +64,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
         ]}
       />
 
-      <div className="mt-6 grid gap-10 md:grid-cols-2">
+      <div className="product-detail-layout mt-6 grid gap-10 md:grid-cols-2">
         <ProductGallery product={product} />
 
         <div className="flex flex-col">
@@ -108,7 +108,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
 
           <p className="mt-2 text-sm text-neutral-500">
             Référence CHINAPAL : <span className="font-mono text-brand-charcoal">{product.reference}</span>
-            <span className="ml-2 text-xs text-neutral-400">OEM exact confirmé par VIN avant commande</span>
+            <span className="ml-2 text-xs text-neutral-400">Référence à confirmer par VIN avant commande</span>
           </p>
 
           {/* Price-on-request block */}
@@ -133,7 +133,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
           <div className="mt-5 grid gap-2 sm:grid-cols-3">
             <div className="flex items-center gap-2 rounded-xl border border-neutral-200 bg-white p-3 text-xs font-medium text-neutral-700">
               <ShieldCheck className="h-4 w-4 text-brand-red shrink-0" />
-              {product.category === "carrosserie" ? "Compatibilité à vérifier avec votre VIN" : "100% compatible"}
+              Compatibilité à vérifier avec votre VIN
             </div>
             <div className="flex items-center gap-2 rounded-xl border border-neutral-200 bg-white p-3 text-xs font-medium text-neutral-700">
               <CheckCircle2 className="h-4 w-4 text-brand-red shrink-0" />

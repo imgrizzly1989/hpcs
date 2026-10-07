@@ -12,7 +12,7 @@ export function TopParts() {
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-brand-red">PIÈCES POPULAIRES</p>
             <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold tracking-tight text-brand-charcoal">
-              Top pièces demandées au Maroc
+              Une sélection pour votre véhicule
             </h2>
           </div>
           <Link href="/boutique" className="hidden md:inline-flex items-center gap-1 text-sm font-semibold text-brand-red hover:underline">

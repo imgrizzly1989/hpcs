@@ -20,7 +20,7 @@ export function SeoLinks() {
           Catégories et pièces de voitures chinoises les plus recherchées au Maroc
         </h2>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-neutral-600">
-          Accès direct aux pages SEO à forte intention : carrosserie, phares, filtres, freinage, recherches par modèle et pages de confiance pour vérifier la compatibilité avant devis WhatsApp.
+          Vous connaissez déjà la pièce ? Accédez directement aux guides par famille, modèle et destination. Confirmez ensuite votre sélection avec votre VIN.
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
           {seoCategories.map((item) => (
@@ -47,7 +47,7 @@ export function SeoLinks() {
         </div>
         <h3 className="mt-7 text-sm font-bold uppercase tracking-widest text-neutral-500">Livraison par ville</h3>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-neutral-600">
-          Pour les recherches locales type “pièces voitures chinoises Casablanca”, “pièces MG Rabat” ou “phare Chery Tanger”, la méthode reste la même : envoyez VIN, photo ou référence avant commande pour éviter les erreurs de compatibilité.
+          Depuis Casablanca, préparez votre demande pour une livraison dans votre ville. Envoyez le VIN, une photo ou une référence : les modalités seront précisées avec votre devis.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           {priorityCities.map((item) => (

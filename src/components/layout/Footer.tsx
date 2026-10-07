@@ -7,16 +7,11 @@ import { buildWhatsAppLink, WHATSAPP_NUMBER } from "@/lib/whatsapp";
 
 export function Footer() {
   return (
-    <footer className="mt-20 bg-brand-charcoal text-neutral-300">
+    <footer className="site-footer mt-20 bg-brand-charcoal text-neutral-300">
       <div className="mx-auto max-w-7xl px-4 md:px-6 py-16">
         <div className="grid gap-10 md:grid-cols-5">
           <div>
-            <div className="flex items-center gap-3">
-              <span className="relative block h-11 w-20 overflow-hidden rounded-lg">
-                <Image src="/images/chinapal-logo.jpg" alt="CHINAPAL" fill sizes="80px" className="object-cover" />
-              </span>
-              <span className="font-display text-xl font-black text-white">CHINAPAL</span>
-            </div>
+            <div className="brand-wordmark">CHINA<span>PAL</span><i /></div>
             <p className="mt-3 text-sm leading-relaxed text-neutral-400">
               Le spécialiste des pièces automobiles chinoises au Maroc.
             </p>
@@ -100,8 +95,6 @@ export function Footer() {
               <Lock className="h-3.5 w-3.5" /> Site sécurisé
             </span>
             <a href={buildWhatsAppLink({})} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp</a>
-            <a href="#" className="hover:text-white" aria-label="Facebook">Facebook</a>
-            <a href="#" className="hover:text-white" aria-label="Instagram">Instagram</a>
           </div>
         </div>
       </div>

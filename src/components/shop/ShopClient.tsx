@@ -224,11 +224,11 @@ export function ShopClient({ initialCategory, initialBrand, initialSubcategory, 
   );
 
   return (
-    <div className="grid gap-8 md:grid-cols-[260px_1fr]">
+    <div className="grid gap-8 md:grid-cols-[260px_minmax(0,1fr)]">
       <div className="hidden md:block">{Sidebar}</div>
 
       <div>
-        <div className="mb-4 flex items-center justify-between gap-3">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={() => setMobileOpen(true)}
             className="md:hidden inline-flex items-center gap-2 rounded-xl border border-neutral-300 px-3 py-2 text-sm font-semibold"
