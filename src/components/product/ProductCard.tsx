@@ -5,7 +5,6 @@ import { Heart, MessageCircle } from "lucide-react";
 import toast from "react-hot-toast";
 import type { Product } from "@/types";
 import { PriceOnRequest } from "@/components/ui/PriceOnRequest";
-import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { ProductVisual } from "@/components/product/ProductVisual";
 import { useFavorites } from "@/store/favoritesStore";
@@ -49,61 +48,17 @@ export function ProductCard({ product, photoUrl }: { product: Product; photoUrl?
 
   return (
     <Card className="product-card group overflow-hidden flex flex-col transition hover:shadow-lg">
-      <Link href={`/produit/${product.slug}`} className="block">
-        <div className="relative aspect-square bg-white">
-          {photo ? (
-            <>
-              <Image
-                src={photo}
-                alt={product.name}
-                fill
-                sizes="(max-width: 768px) 50vw, 25vw"
-                className="object-contain p-4"
-              />
-              {brand && (
-                <div className="absolute right-3 top-3 z-10">
-                  <span className="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-1.5 py-1 shadow-sm">
-                    <span className="relative block h-4 w-8">
-                      <Image src={brand.logo} alt={brand.name} fill sizes="32px" className="object-contain" />
-                    </span>
-                    <span className="text-[10px] font-bold text-neutral-700">{brand.name}</span>
-                  </span>
-                </div>
-              )}
-              <div className="absolute bottom-3 left-3 z-10">
-                <span className="inline-flex items-center rounded-md border border-neutral-200 bg-white px-2 py-1 text-[10px] font-mono font-semibold text-neutral-700 shadow-sm">
-                  {product.reference}
-                </span>
-              </div>
-              <div className="absolute bottom-2 right-3 text-[10px] font-bold tracking-widest text-neutral-300">CHINAPAL</div>
-              {photo && (
-                <div className="absolute bottom-0 inset-x-0 z-10 bg-white/90 px-2 py-1 text-center text-[9px] font-medium text-neutral-500">
-                  Image illustrative · VIN requis
-                </div>
-              )}
-            </>
-          ) : (
-            <ProductVisual product={product} size="card" />
-          )}
-          <div className="absolute left-3 top-3 z-10 flex flex-col gap-1">
-            {product.isNew && <Badge tone="danger">Nouveau</Badge>}
-            {product.stock === 0 ? (
-              <Badge tone="default">Rupture</Badge>
-            ) : (
-              <Badge tone="default">Sur demande</Badge>
-            )}
-          </div>
-          <button
-            onClick={onFav}
-            aria-label={isFav ? "Retirer des favoris" : "Ajouter aux favoris"}
-            className="absolute right-3 bottom-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-neutral-200 transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
-          >
-            <Heart className={cn("h-4 w-4", isFav ? "fill-brand-red text-brand-red" : "text-brand-charcoal")} />
-          </button>
-        </div>
-      </Link>
+      <div className="part-thumbnail">
+        <Link href={`/produit/${product.slug}`} aria-label={product.name}>
+          {photo ? <Image src={photo} alt="" fill sizes="(max-width: 767px) 50vw, 25vw" className="object-contain" /> : <ProductVisual product={product} size="card" />}
+        </Link>
+        <button onClick={onFav} aria-pressed={isFav} aria-label={isFav ? "Retirer des favoris" : "Ajouter aux favoris"}>
+          <Heart size={16} className={cn(isFav && "fill-brand-red text-brand-red")} />
+        </button>
+        {product.stock === 0 && <small>Rupture</small>}
+      </div>
       <div className="flex flex-1 flex-col p-4">
-        <p className="text-[11px] font-medium uppercase tracking-wider text-neutral-500">Réf : {product.reference}</p>
+        <p className="text-[11px] font-medium uppercase tracking-wider text-neutral-500">Réf. {product.reference}</p>
         <Link href={`/produit/${product.slug}`} className="mt-1 block">
           <h3 className="line-clamp-2 min-h-[2.75rem] text-sm font-semibold text-brand-charcoal hover:text-brand-red">
             {product.name}
@@ -114,7 +69,7 @@ export function ProductCard({ product, photoUrl }: { product: Product; photoUrl?
         )}
         {photo && (
           <p className="mt-2 text-[10px] leading-relaxed text-neutral-500">
-            Compatibilité à vérifier par VIN
+            Visuel illustratif · Vérification VIN
           </p>
         )}
         <div className="mt-3 flex-1" />
@@ -142,3 +97,4 @@ export function ProductCard({ product, photoUrl }: { product: Product; photoUrl?
     </Card>
   );
 }
+

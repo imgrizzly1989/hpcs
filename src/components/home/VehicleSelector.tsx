@@ -39,7 +39,7 @@ export function VehicleSelector({ compact = false }: { compact?: boolean }) {
       onSubmit={onSubmit}
       className={`vehicle-selector rounded-3xl border border-neutral-200 bg-white p-6 shadow-lg ${compact ? "" : "md:p-8"}`}
     >
-      <div className="mb-5 flex items-center gap-3">
+      {!compact && <div className="mb-5 flex items-center gap-3">
         <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-brand-red">
           <Car className="h-6 w-6" />
         </span>
@@ -47,30 +47,31 @@ export function VehicleSelector({ compact = false }: { compact?: boolean }) {
           <p className="text-xs font-bold uppercase tracking-widest text-brand-red">TROUVEZ VOTRE PIÈCE</p>
           <h2 className="font-display text-xl font-bold text-brand-charcoal md:text-2xl">Sélectionnez votre véhicule</h2>
         </div>
-      </div>
-      <div className="grid gap-3 md:grid-cols-4">
-        <Select value={brand} onChange={(e) => { setBrand(e.target.value); setModel(""); setYear(""); setEngine(""); }}>
+      </div>}
+      <div className={compact ? "grid grid-cols-2 gap-3" : "grid gap-3 md:grid-cols-4"}>
+        <Select aria-label="Marque" value={brand} onChange={(e) => { setBrand(e.target.value); setModel(""); setYear(""); setEngine(""); }}>
           <option value="">Marque</option>
           {brands.map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}
         </Select>
-        <Select value={model} onChange={(e) => { setModel(e.target.value); setYear(""); setEngine(""); }} disabled={!brand}>
+        <Select aria-label="Modèle" value={model} onChange={(e) => { setModel(e.target.value); setYear(""); setEngine(""); }} disabled={!brand}>
           <option value="">Modèle</option>
           {models.map((m) => <option key={m.slug} value={m.slug}>{m.name}</option>)}
         </Select>
-        <Select value={year} onChange={(e) => setYear(e.target.value)} disabled={!model}>
+        <Select aria-label="Année" value={year} onChange={(e) => setYear(e.target.value)} disabled={!model}>
           <option value="">Année</option>
           {years.map((y) => <option key={y} value={y}>{y}</option>)}
         </Select>
-        <Select value={engine} onChange={(e) => setEngine(e.target.value)} disabled={!model}>
+        <Select aria-label="Motorisation" value={engine} onChange={(e) => setEngine(e.target.value)} disabled={!model}>
           <option value="">Moteur</option>
           {engines.map((e2) => <option key={e2} value={e2}>{e2}</option>)}
         </Select>
       </div>
       <div className="mt-5">
-        <Button type="submit" size="lg" disabled={!brand} className="w-full md:w-auto">
-          Rechercher les pièces compatibles
+        <Button type="submit" size="lg" disabled={!brand} className={compact ? "w-full" : "w-full md:w-auto"}>
+          Afficher les pièces
         </Button>
       </div>
     </form>
   );
 }
+

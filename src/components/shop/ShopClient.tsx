@@ -108,7 +108,8 @@ export function ShopClient({ initialCategory, initialBrand, initialSubcategory, 
   const clearAll = () => { setSelCats([]); setSelBrands([]); setSelModels([]); setSelSub(""); setPosition("all"); setInStockOnly(false); setSort("relevance"); };
 
   const Sidebar = (
-    <aside className="space-y-6">
+    <aside className="retail-filters space-y-6">
+      <h2 className="hidden md:block font-display text-lg font-bold">Filtrer les pièces</h2>
       {anyActive && (
         <button onClick={clearAll} className="text-xs font-bold text-brand-red hover:underline">Effacer les filtres</button>
       )}
@@ -236,7 +237,7 @@ export function ShopClient({ initialCategory, initialBrand, initialSubcategory, 
             <SlidersHorizontal className="h-4 w-4" /> Filtres
           </button>
           <p className="text-sm text-neutral-600">{filtered.length} résultats</p>
-          <Select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="w-auto min-w-[160px]">
+          <Select aria-label="Trier les pièces" value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="w-auto min-w-[160px]">
             <option value="relevance">Pertinence</option>
             <option value="newest">Nouveautés</option>
             <option value="nameAsc">Nom A-Z</option>
@@ -292,7 +293,7 @@ export function ShopClient({ initialCategory, initialBrand, initialSubcategory, 
       </div>
 
       {/* mobile drawer */}
-      <div className={cn("fixed inset-0 z-50 md:hidden", mobileOpen ? "" : "pointer-events-none")}>
+      <div className={cn("fixed inset-0 z-50 md:hidden", mobileOpen ? "" : "hidden")}>
         <div
           className={cn("absolute inset-0 bg-black/40 transition-opacity", mobileOpen ? "opacity-100" : "opacity-0")}
           onClick={() => setMobileOpen(false)}
@@ -308,3 +309,4 @@ export function ShopClient({ initialCategory, initialBrand, initialSubcategory, 
     </div>
   );
 }
+

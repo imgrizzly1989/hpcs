@@ -1,3 +1,5 @@
+import { products } from "@/data/products";
+import { searchProducts } from "@/lib/searchProducts";
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -11,17 +13,18 @@ export const metadata = buildMetadata({
   path: "/boutique",
 });
 
-export default function BoutiquePage() {
+export default function BoutiquePage({ searchParams }: { searchParams: { q?: string | string[] } }) {
+  const query = (Array.isArray(searchParams.q) ? searchParams.q[0] : searchParams.q)?.trim() ?? "";
   return (
     <div className="mx-auto max-w-7xl px-4 md:px-6 py-8 md:py-12">
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Boutique" }]} />
-      <div className="mt-4">
+      <div className="catalog-heading mt-4">
         <p className="text-xs font-bold uppercase tracking-widest text-brand-red">NOTRE CATALOGUE</p>
-        <h1 className="mt-2 font-display text-3xl md:text-4xl font-bold tracking-tight text-brand-charcoal">Boutique</h1>
-        <p className="mt-2 text-neutral-600 leading-relaxed max-w-2xl">Toutes nos pièces pour voitures chinoises. Filtrez par marque, modèle ou catégorie.</p>
+        <h1 className="mt-2 font-display text-3xl md:text-4xl font-bold tracking-tight text-brand-charcoal">{query ? "Résultats de recherche" : "Catalogue de pièces"}</h1>
+        <p className="mt-2 text-neutral-600 leading-relaxed max-w-2xl">{query ? <>Recherche pour « {query} » · <Link href="/boutique" className="underline">Effacer</Link></> : "Filtrez les pièces par marque, modèle ou catégorie."}</p>
       </div>
       <div className="mt-10">
-        <ShopClient />
+        <ShopClient key={query} baseProducts={query ? searchProducts(products, query) : undefined} />
       </div>
 
       {/* Shop footer CTA */}
@@ -46,3 +49,4 @@ export default function BoutiquePage() {
     </div>
   );
 }
+

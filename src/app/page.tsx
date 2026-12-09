@@ -1,13 +1,10 @@
 import { Hero } from "@/components/home/Hero";
-import { VehicleSelector } from "@/components/home/VehicleSelector";
 import { BrandsGrid } from "@/components/home/BrandsGrid";
 import { TopVehicles } from "@/components/home/TopVehicles";
 import { CategoriesGrid } from "@/components/home/CategoriesGrid";
 import { CarrosserieShowcase } from "@/components/home/CarrosserieShowcase";
 import { SeoLinks } from "@/components/home/SeoLinks";
 import { TopParts } from "@/components/home/TopParts";
-import { HowToOrder } from "@/components/home/HowToOrder";
-import { WhyCHINAPAL } from "@/components/home/WhyCHINAPAL";
 import { FAQSection } from "@/components/home/FAQSection";
 import Link from "next/link";
 import { seoModels } from "@/data/seoModels";
@@ -17,14 +14,14 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <section className="mx-auto max-w-7xl px-4 md:px-6 py-10 md:py-14 relative z-10 vehicle-search-section">
-        <VehicleSelector />
-      </section>
+
       <CategoriesGrid />
       <TopParts />
       <BrandsGrid />
       <TopVehicles />
       <CarrosserieShowcase />
+      <details className="guide-directory">
+        <summary>Guides par pièce, modèle et ville</summary>
       <SeoLinks />
       <section className="mx-auto max-w-7xl px-4 md:px-6 py-12 md:py-16">
         <p className="text-xs font-bold uppercase tracking-widest text-brand-red">GUIDES POPULAIRES</p>
@@ -53,9 +50,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <HowToOrder />
-      <WhyCHINAPAL />
+      </details>
       <FAQSection />
     </>
   );
 }
+
