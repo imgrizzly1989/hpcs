@@ -64,11 +64,11 @@ export function Header() {
             Pièces chinoises · Maroc
           </span>
         </Link>
-
+        <form action="/boutique" method="get" role="search" className="parts-search">
+          <input type="search" name="q" aria-label="Pièce ou référence" placeholder="Chercher une pièce, une référence…" />
+          <button aria-label="Lancer la recherche"><Search size={19}/></button>
+        </form>
         <div className="flex items-center gap-1">
-          <Link href="/boutique" aria-label="Rechercher" className="rounded-lg p-2 hover:bg-neutral-100">
-            <Search className="h-5 w-5" />
-          </Link>
           <Link href="/favoris" aria-label="Favoris" className="relative rounded-lg p-2 hover:bg-neutral-100">
             <Heart className="h-5 w-5" />
             {favCount > 0 && (
@@ -99,8 +99,10 @@ export function Header() {
 
       <nav className="hidden md:block border-t border-neutral-100">
         <div className="mx-auto flex max-w-7xl items-center gap-6 px-4 md:px-6 py-2 text-sm font-medium text-brand-charcoal ">
-          <Link href="/" className="hover:text-brand-red whitespace-nowrap">{fr.nav.home}</Link>
-          <Link href="/boutique" className="hover:text-brand-red whitespace-nowrap">{fr.nav.shop}</Link>
+          <Link href="/categorie/freinage" className="hover:text-brand-red whitespace-nowrap">Freinage</Link>
+          <Link href="/categorie/filtration" className="hover:text-brand-red whitespace-nowrap">Filtration</Link>
+          <Link href="/categorie/carrosserie" className="hover:text-brand-red whitespace-nowrap">Carrosserie</Link>
+          <Link href="/boutique" className="hover:text-brand-red whitespace-nowrap">Catalogue</Link>
           <Link href="/vehicule" className="inline-flex items-center gap-1 hover:text-brand-red whitespace-nowrap">Choisir ma voiture</Link>
           <div className="relative" onClick={(e) => e.stopPropagation()}>
             <button
@@ -178,3 +180,4 @@ export function Header() {
     </header>
   );
 }
+

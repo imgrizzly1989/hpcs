@@ -14,7 +14,7 @@ export function MobileBottomNav() {
   const items = [
     { href: "/", label: "Accueil", Icon: Home, badge: 0 },
     { href: "/favoris", label: "Favoris", Icon: Heart, badge: favCount },
-    { href: "/panier", label: "Panier", Icon: ShoppingBag, badge: cartCount },
+    { href: "/panier", label: "Mon devis", Icon: ShoppingBag, badge: cartCount },
     { href: "/compte", label: "Compte", Icon: User, badge: 0 },
   ];
 
@@ -47,3 +47,4 @@ export function MobileBottomNav() {
     </nav>
   );
 }
+

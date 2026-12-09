@@ -1,5 +1,4 @@
 import { Hero } from "@/components/home/Hero";
-import { VehicleSelector } from "@/components/home/VehicleSelector";
 import { BrandsGrid } from "@/components/home/BrandsGrid";
 import { TopVehicles } from "@/components/home/TopVehicles";
 import { CategoriesGrid } from "@/components/home/CategoriesGrid";
@@ -17,14 +16,14 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <section className="mx-auto max-w-7xl px-4 md:px-6 py-10 md:py-14 relative z-10 vehicle-search-section">
-        <VehicleSelector />
-      </section>
+
       <CategoriesGrid />
       <TopParts />
       <BrandsGrid />
       <TopVehicles />
       <CarrosserieShowcase />
+      <details className="guide-directory">
+        <summary>Guides par pièce, modèle et ville</summary>
       <SeoLinks />
       <section className="mx-auto max-w-7xl px-4 md:px-6 py-12 md:py-16">
         <p className="text-xs font-bold uppercase tracking-widest text-brand-red">GUIDES POPULAIRES</p>
@@ -53,9 +52,11 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </details>
       <HowToOrder />
       <WhyCHINAPAL />
       <FAQSection />
     </>
   );
 }
+

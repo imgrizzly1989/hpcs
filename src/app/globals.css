@@ -135,3 +135,74 @@ main button, main select, main input, main a.rounded-xl { border-radius: 4px; }
   .quote-item > div:nth-child(2) a { -webkit-line-clamp: 3; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+
+.site-header > div:nth-child(2) { min-height: 72px; }
+
+
+.parts-search { display: flex; flex: 1; max-width: 38rem; border: 1px solid var(--line); background: var(--paper); border-radius: 7px; }
+.parts-search input { background: transparent; min-width: 0; flex: 1; padding: 10px 15px; font-size: 14px; }
+.parts-search button { display: grid; place-items: center; width: 44px; color: white; background: var(--ink); border-radius: 0 6px 6px 0; }
+.retail-lead, .retail-departments, .guide-directory { width: min(calc(100% - 48px), 1232px); margin-inline: auto; }
+.retail-lead { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 16px; margin-block: 24px 36px; }
+.retail-banner, .retail-garage { position: relative; overflow: hidden; border-radius: 12px; }
+.retail-banner { background: #101113; color: white; isolation: isolate; display: flex; align-items: flex-end; min-height: 320px; }
+.retail-banner img { object-fit: cover; object-position: 72% center; z-index: -2; }
+.retail-banner::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(95deg, rgba(16,17,19,.96) 3%, rgba(16,17,19,.8) 37%, rgba(16,17,19,.06) 85%); }
+.retail-banner-copy { padding: clamp(24px, 3.7vw, 50px); max-width: 500px; }
+.retail-banner h1 { font: 700 clamp(36px, 3.7vw, 58px)/1.01 var(--font-display), sans-serif; letter-spacing: -.055em; max-width: 11ch; }
+.retail-banner p { font-size: 14px; line-height: 1.6; margin: 14px 0 22px; max-width: 33ch; color: white; }
+.retail-banner a { display: inline-flex; align-items: center; gap: 16px; padding: 12px 16px; border-radius: 6px; background: white; color: var(--ink); font-weight: 700; font-size: 13px; }
+.retail-banner a:hover { background: var(--paper); }
+.retail-garage { background: #fffefa; border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; padding: clamp(18px,2vw,30px); }
+.garage-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.garage-heading h2, .department-heading h2 { font: 700 clamp(22px,2.1vw,32px)/1.1 var(--font-display),sans-serif; letter-spacing: -.045em; }
+.retail-garage .vehicle-selector { background: transparent; padding: 0; border: 0; }
+.vehicle-selector select { min-width: 0; border-radius: 6px; }
+.vehicle-selector button[type=submit] { background: var(--ink); color: white; border-radius: 6px; }
+.vehicle-selector button:disabled { opacity: .54; }
+.vin-link { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; font-size: 12px; font-weight: 600; }
+.vin-link:hover, .department-heading a:hover { text-decoration: underline; }
+.retail-departments { margin-bottom: 48px; }
+.department-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.department-heading a { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.department-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 9px; }
+.department-grid a { display: flex; align-items: center; gap: 12px; background: white; border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.department-grid a:hover { border-color: var(--accent); }
+.department-grid svg { color: var(--accent); flex-shrink: 0; }
+.department-grid strong, .department-grid small { display: block; }
+.department-grid strong { font-size: 14px; }
+.department-grid small { margin-top: 2px; font-size: 11px; color: #656761; }
+.catalog-heading { padding: clamp(20px, 3vw, 38px); border-radius: 10px; background: #fffefa; }
+.retail-filters { padding: 18px; background: white; border: 1px solid var(--line); border-radius: 8px; }
+.retail-filters ul { grid-template-columns: 1fr; }
+.product-card { border-radius: 9px; background: white; box-shadow: none; border-color: var(--line); }
+.product-card:hover { border-color: #a6a69d; }
+.product-card a[target=_blank] { background: var(--ink); }
+.product-card a[target=_blank]:hover { background: var(--accent); }
+.product-detail-layout > div:nth-child(2) { padding: clamp(16px, 3vw, 34px); background: white; border: 1px solid var(--line); border-radius: 10px; }
+.guide-directory { border-block: 1px solid var(--line); margin-block: 35px; }
+.guide-directory summary { cursor: pointer; font-weight: 700; padding: 16px 0; }
+.site-footer { border-top: 4px solid var(--accent); }
+@media (max-width: 1023px) {
+  .department-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .site-header nav > div { gap: 14px; }
+}
+@media (max-width: 767px) {
+  body { padding-bottom: 70px; }
+  html { scroll-padding-top: 125px; }
+  .site-header > div:nth-child(2) { flex-wrap: wrap; gap: 8px; }
+  .site-header .brand-wordmark { font-size: 25px; }
+  .site-header .parts-search { flex: 0 0 100%; order: 3; max-width: none; }
+  .site-header .md\:hidden.border-t { max-height: 56dvh; overflow-y: auto; }
+  .retail-lead, .retail-departments, .guide-directory { width: calc(100% - 32px); }
+  .retail-lead { grid-template-columns: 1fr; gap: 12px; margin-block: 16px 28px; }
+  .retail-banner { min-height: 235px; }
+  .retail-banner-copy { padding: 22px; }
+  .retail-banner h1 { font-size: 34px; }
+  .retail-banner p { margin: 10px 0 16px; font-size: 13px; }
+  .department-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .department-grid a { align-items: flex-start; flex-direction: column; padding: 13px; gap: 8px; }
+  .department-heading a { font-size: 11px; }
+  .department-heading h2 { font-size: 22px; }
+  .product-card > div:last-child { padding: 12px; }
+}
