@@ -9,7 +9,7 @@ export function Hero() {
       <div className="retail-banner">
         <Image src="/images/products/carrosserie-editorial.webp" alt="" fill priority sizes="(max-width: 800px) 100vw, 65vw" />
         <div className="retail-banner-copy">
-          <h1>Les pièces pour votre voiture chinoise.</h1>
+          <h1>La bonne pièce. Le bon partenaire.</h1>
           <p>Freinage, filtration et carrosserie. Retrouvez votre référence au Maroc.</p>
           <Link href="/boutique">Explorer les pièces <ArrowRight size={18} /></Link>
         </div>

@@ -5,6 +5,8 @@ import { CategoriesGrid } from "@/components/home/CategoriesGrid";
 import { CarrosserieShowcase } from "@/components/home/CarrosserieShowcase";
 import { SeoLinks } from "@/components/home/SeoLinks";
 import { TopParts } from "@/components/home/TopParts";
+import { HowToOrder } from "@/components/home/HowToOrder";
+import { WhyCHINAPAL } from "@/components/home/WhyCHINAPAL";
 import { FAQSection } from "@/components/home/FAQSection";
 import Link from "next/link";
 import { seoModels } from "@/data/seoModels";
@@ -51,6 +53,8 @@ export default function HomePage() {
         </div>
       </section>
       </details>
+      <HowToOrder />
+      <WhyCHINAPAL />
       <FAQSection />
     </>
   );

@@ -60,6 +60,9 @@ export function Header() {
 
         <Link href="/" className="flex items-center gap-3">
           <span className="brand-wordmark">CHINA<span>PAL</span><i /></span>
+          <span className="hidden sm:inline text-[10px] uppercase tracking-[0.2em] text-neutral-500">
+            Pièces chinoises · Maroc
+          </span>
         </Link>
         <form action="/boutique" method="get" role="search" className="parts-search">
           <input type="search" name="q" aria-label="Pièce ou référence" placeholder="Chercher une pièce, une référence…" />
