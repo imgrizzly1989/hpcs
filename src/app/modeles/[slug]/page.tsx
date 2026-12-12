@@ -20,7 +20,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   if (!page) return buildMetadata({ title: "Modèles" });
   return buildMetadata({
     title: page.title,
-    description: page.description,
+    description: page.description.length <= 160 ? page.description :
+      `${page.h1}. Identifiez vos pièces de carrosserie et d’entretien par VIN. Devis WhatsApp et livraison au Maroc.`,
     path: `/modeles/${page.slug}`,
   });
 }

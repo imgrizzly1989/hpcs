@@ -13,7 +13,7 @@ export function generateMetadata({params}: {params: {slug: string}}) {
   return buildMetadata({
     title: g.title,
     path: "/poids-lourds/" + g.slug,
-    description: `Devis de pièces pour ${g.name} au Maroc. ${g.models}. Préparez les photos, références et quantités pour votre atelier ou votre flotte.`,
+    description: `Devis de pièces pour ${g.name} au Maroc. ${g.models}. Joignez les photos, références et quantités pour votre flotte.`,
   });
 }
 

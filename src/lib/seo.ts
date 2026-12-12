@@ -9,9 +9,14 @@ export function buildMetadata(opts: { title: string; description?: string; path?
   const description =
     opts.description ??
     "CHINAPAL : pièces automobiles compatibles pour voitures chinoises au Maroc. Chery, Geely, MG, Haval, BYD, DFSK et plus. Devis WhatsApp, livraison 24-72h.";
+  // Keep full part names. Drop optional qualifiers or the site suffix first.
+  const [subject, detail] = opts.title.split(" | ");
+  const title = detail && !detail.includes("CHINAPAL") && opts.title.length <= 49
+    ? opts.title
+    : subject;
   const url = `${SITE}${opts.path ?? "/"}`;
   return {
-    title: opts.title.replace(/\s*\|\s*CHINAPAL$/i, ""),
+    title: title.length > 49 ? { absolute: title } : title,
     description,
     alternates: { canonical: url },
     openGraph: {

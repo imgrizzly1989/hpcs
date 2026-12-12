@@ -26,7 +26,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const firstSentence = p.description.split(".")[0] + ".";
   return buildMetadata({
     title: p.name,
-    description: `${firstSentence} Prix sur demande via WhatsApp — livraison au Maroc.`,
+    description: firstSentence.length <= 108
+      ? `${firstSentence} Prix sur demande via WhatsApp — livraison au Maroc.`
+      : `${p.name} · Réf. ${p.reference}. Vérification par VIN, devis WhatsApp et livraison au Maroc.`,
     path: `/produit/${p.slug}`,
   });
 }
