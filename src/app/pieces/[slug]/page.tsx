@@ -1,4 +1,5 @@
 import { MirrorGuide } from "@/components/product/MirrorGuide";
+import { PartQuoteGuide } from "@/components/product/PartQuoteGuide";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MessageCircle } from "lucide-react";
@@ -94,6 +95,7 @@ export default function PiecesSeoPage({ params }: { params: { slug: string } }) 
         </div>
       </section>
 
+      <PartQuoteGuide topic={page.slug} />
       {params.slug === "retroviseur-maroc" ? (
         <MirrorGuide mirrors={products.filter(p => p.category === "carrosserie" && /r[eé]troviseur/i.test(p.name))} />
       ) : (

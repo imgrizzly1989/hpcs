@@ -7,7 +7,7 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { FleetQuote } from "@/components/product/FleetQuote";
 
 export const metadata = buildMetadata({
-  title: "Pièces poids lourds chinois au Maroc",
+  title: "Pièces de rechange poids lourds chinois au Maroc",
   description: "Devis pour camions et flottes au Maroc. Pièces Shacman, Sinotruk HOWO, SITRAK, FAW, Foton et Dongfeng. Envoyez vos VIN, références et quantités.",
   path: "/poids-lourds",
 });
@@ -19,6 +19,7 @@ export default function FleetPage() {
       <Link href="/" className="text-sm font-bold text-brand-red">Accueil CHINAPAL</Link>
       <h1 className="my-5 max-w-3xl font-display text-4xl font-bold">Pièces de rechange pour poids lourds chinois au Maroc</h1>
       <p className="max-w-3xl leading-relaxed">Transporteurs, ateliers et responsables de parc, regroupez vos besoins en filtration, freinage, suspension, transmission et carrosserie. Pour les camions de chantier, précisez si la pièce appartient au châssis ou à l’équipement monté.</p>
+      <p className="mt-3 max-w-3xl leading-relaxed">Pour l’entretien de votre parc de véhicules industriels, indiquez les quantités par camion et distinguez les pièces urgentes du stock de maintenance. Joignez les références constructeur relevées par votre atelier.</p>
       <FleetQuote />
       <h2 className="mb-5 text-2xl font-bold">Camions, utilitaires, autocars et matériel industriel</h2>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

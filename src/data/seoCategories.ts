@@ -53,7 +53,7 @@ export const seoCategories: SeoCategory[] = [
   },
   {
     slug: "phares-maroc",
-    title: "Phare voiture chinoise Maroc",
+    title: "Phares et optiques de voiture au Maroc",
     h1: "Phares et optiques pour voitures chinoises au Maroc",
     description:
       "Phares avant pour véhicules MG, Chery, Geely, Haval, BYD et autres marques chinoises au Maroc. Demande de disponibilité sur WhatsApp.",
@@ -67,7 +67,7 @@ export const seoCategories: SeoCategory[] = [
   },
   {
     slug: "feu-arriere-maroc",
-    title: "Feu arrière voiture chinoise Maroc",
+    title: "Feu arrière pour voiture chinoise au Maroc",
     h1: "Feux arrière pour voitures chinoises au Maroc",
     description:
       "Feux arrière gauche/droite et ensembles optiques arrière pour véhicules chinois. Compatibilité vérifiée avec votre modèle avant expédition au Maroc.",
@@ -81,7 +81,7 @@ export const seoCategories: SeoCategory[] = [
   },
   {
     slug: "filtres-maroc",
-    title: "Filtres voiture chinoise Maroc",
+    title: "Filtres à huile et filtres de révision au Maroc",
     h1: "Filtres auto pour voitures chinoises au Maroc",
     description:
       "Filtres à huile, filtres à air, filtres habitacle et filtres carburant pour voitures chinoises au Maroc. Stock sélectionné et livraison rapide.",
@@ -95,7 +95,7 @@ export const seoCategories: SeoCategory[] = [
   },
   {
     slug: "suspension-maroc",
-    title: "Suspension voiture chinoise Maroc",
+    title: "Prix des amortisseurs de voiture au Maroc",
     h1: "Pièces de suspension pour voitures chinoises au Maroc",
     description:
       "Amortisseurs, rotules, biellettes et composants de suspension pour modèles chinois. Service pro CHINAPAL pour particuliers et garages au Maroc.",
@@ -109,7 +109,7 @@ export const seoCategories: SeoCategory[] = [
   },
   {
     slug: "freinage-maroc",
-    title: "Freinage voiture chinoise Maroc",
+    title: "Prix des plaquettes et disques de frein au Maroc",
     h1: "Pièces de freinage pour voitures chinoises au Maroc",
     description:
       "Plaquettes, disques, capteurs ABS et pièces de freinage pour véhicules chinois. Réponse rapide WhatsApp et livraison partout au Maroc.",

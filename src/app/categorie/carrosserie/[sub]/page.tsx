@@ -1,3 +1,4 @@
+import { PartQuoteGuide } from "@/components/product/PartQuoteGuide";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MessageCircle } from "lucide-react";
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: { params: { sub: string } }) 
   const s = getSubcategory("carrosserie", params.sub);
   if (!s) return buildMetadata({ title: "Sous-catégorie" });
   return buildMetadata({
-    title: `${s.name} pour voitures chinoises au Maroc`,
+    title: s.slug === "tolerie" ? "Tôlerie voiture au Maroc | Capots et ailes" : `${s.name} pour voitures chinoises au Maroc`,
     description: `${s.description ?? ""} Compatibles Chery, MG, Geely, Haval, Changan. Devis WhatsApp, livraison au Maroc.`,
     path: `/categorie/carrosserie/${s.slug}`,
   });
@@ -44,6 +45,7 @@ export default function CarrosserieSubPage({ params }: { params: { sub: string }
         {sub.description && <p className="mt-2 max-w-3xl text-neutral-600 leading-relaxed">{sub.description}</p>}
       </div>
 
+      <PartQuoteGuide topic={sub.slug} />
       {/* Other subcategories */}
       <div className="mt-6 flex flex-wrap gap-2">
         {carrosserieSubcategories.map((s) => (

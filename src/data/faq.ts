@@ -1,7 +1,7 @@
 import type { FaqEntry } from "@/types";
 
 export const faq: FaqEntry[] = [
-  { q: "Quelles marques couvrez-vous ?", a: "CHINAPAL est spécialiste des pièces pour voitures chinoises vendues au Maroc : Chery, Geely, MG, Haval, BYD, DFSK, Great Wall, JAC, BAIC, Dongfeng, Jetour et FAW." },
+  { q: "Quelles marques couvrez-vous ?", a: "Nous recherchons des pièces pour voitures, utilitaires et poids lourds chinois au Maroc, notamment Chery, BYD, MG, DFSK, Dongfeng, Shacman et Sinotruk HOWO. La disponibilité dépend de la référence et du véhicule." },
   { q: "Les pièces sont-elles d'origine ?", a: "Nous proposons des pièces d'origine constructeur (OEM) et des équivalents de qualité équivalente (OES) selon disponibilité, toutes garanties compatibles." },
   { q: "Comment vérifier la compatibilité avec ma voiture ?", a: "Utilisez notre sélecteur de véhicule (marque, modèle, année, moteur) ou contactez-nous sur WhatsApp avec votre carte grise." },
   { q: "Quels sont les délais de livraison ?", a: "Livraison partout au Maroc en 24 à 72h selon la ville. Casablanca, Rabat, Marrakech généralement J+1." },

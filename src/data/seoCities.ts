@@ -32,7 +32,7 @@ export const seoCities: SeoCityPage[] = [
     title: "Pièces voitures chinoises Casablanca | CHINAPAL",
     h1: "Pièces pour voitures chinoises à Casablanca",
     description: "Pièces Chery, Geely, MG, Haval, BYD, JAC et DFSK à Casablanca. Carrosserie, phares, filtres, freinage, devis WhatsApp et vérification VIN.",
-    intro: "Casablanca concentre une grande partie des garages, ateliers carrosserie et demandes urgentes en pièces pour voitures chinoises au Maroc. CHINAPAL traite ces recherches avec une logique simple : identifier la marque et le modèle, confirmer la compatibilité, puis orienter vers la bonne référence sans promettre une pièce approximative.",
+    intro: "Vous cherchez une pièce après un diagnostic chez un électricien automobile à Casablanca ? Envoyez la référence, une photo du connecteur et le VIN. Pour une réparation de carrosserie, indiquez aussi le côté du véhicule et les options présentes.",
     proof: ["Service basé à Casablanca", "Vérification VIN avant confirmation", "Demandes particuliers, garages et revendeurs", "Pièces carrosserie, éclairage, filtration, freinage et suspension"],
     popularSearches: [
       { label: "Pare-chocs MG ZS Casablanca", href: "/recherche/pare-chocs-mg-zs-maroc" },
@@ -80,7 +80,7 @@ export const seoCities: SeoCityPage[] = [
     title: "Pièces voitures chinoises Marrakech | Devis WhatsApp",
     h1: "Pièces pour voitures chinoises à Marrakech",
     description: "Pièces de voitures chinoises livrées à Marrakech : carrosserie, phares, filtres, freinage pour MG, Chery, Geely, BYD, Haval et JAC.",
-    intro: "À Marrakech, les demandes portent souvent sur des pièces de carrosserie, optiques et entretien pour SUV chinois. CHINAPAL centralise ces recherches et privilégie la vérification VIN ou photo pour confirmer la référence avant expédition.",
+    intro: "Votre garage de mécanique automobile à Marrakech a établi un diagnostic ? Envoyez sa liste de pièces et le VIN. Pour une demande de tôlerie à Marrakech, ajoutez des photos du côté endommagé et précisez si la livraison doit se faire directement à l’atelier.",
     proof: ["Livraison vers Marrakech", "Devis après confirmation", "Emballage adapté aux pièces fragiles", "Assistance particuliers et garages"],
     popularSearches: [
       { label: "Pièces BYD Marrakech", href: "/marque/byd" },

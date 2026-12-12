@@ -1,5 +1,5 @@
 import { products } from "@/data/products";
-import { searchProducts } from "@/lib/searchProducts";
+import { guideForQuery, searchProducts } from "@/lib/searchProducts";
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -8,23 +8,30 @@ import { buildMetadata } from "@/lib/seo";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
 export const metadata = buildMetadata({
-  title: "Boutique",
+  title: "Catalogue de pièces de rechange auto au Maroc",
   description: "Boutique CHINAPAL : catalogue complet de pièces pour voitures chinoises au Maroc. Chery, Geely, MG, Haval, BYD. Devis WhatsApp, livraison 24-72h.",
   path: "/boutique",
 });
 
 export default function BoutiquePage({ searchParams }: { searchParams: { q?: string | string[] } }) {
   const query = (Array.isArray(searchParams.q) ? searchParams.q[0] : searchParams.q)?.trim() ?? "";
+  const matches = query ? searchProducts(products, query) : undefined;
+  const guide = matches?.length === 0 ? guideForQuery(query) : undefined;
   return (
     <div className="mx-auto max-w-7xl px-4 md:px-6 py-8 md:py-12">
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Boutique" }]} />
       <div className="catalog-heading mt-4">
         <p className="text-xs font-bold uppercase tracking-widest text-brand-red">NOTRE CATALOGUE</p>
-        <h1 className="mt-2 font-display text-3xl md:text-4xl font-bold tracking-tight text-brand-charcoal">{query ? "Résultats de recherche" : "Catalogue de pièces"}</h1>
-        <p className="mt-2 text-neutral-600 leading-relaxed max-w-2xl">{query ? <>Recherche pour « {query} » · <Link href="/boutique" className="underline">Effacer</Link></> : "Filtrez les pièces par marque, modèle ou catégorie."}</p>
+        <h1 className="mt-2 font-display text-3xl md:text-4xl font-bold tracking-tight text-brand-charcoal">{query ? "Résultats de recherche" : "Catalogue de pièces de rechange auto"}</h1>
+        <p className="mt-2 text-neutral-600 leading-relaxed max-w-2xl">{query ? <>Recherche pour « {query} » · <Link href="/boutique" className="underline">Effacer</Link></> : <>Filtrez par marque, modèle ou catégorie. Pour un devis, consultez les <Link href="/entretien-voiture" className="underline">pièces de révision</Link> ou les <Link href="/poids-lourds" className="underline">pièces pour camions chinois</Link>.</>}</p>
       </div>
       <div className="mt-10">
-        <ShopClient key={query} baseProducts={query ? searchProducts(products, query) : undefined} />
+        {guide ? (
+          <section className="rounded-xl border bg-white p-5">
+            <h2 className="font-bold">Aucune référence exacte pour cette recherche</h2>
+            <Link className="mt-3 inline-block font-semibold text-brand-red underline" href={guide[1]}>{guide[2]}</Link>
+          </section>
+        ) : <ShopClient key={query} baseProducts={matches} />}
       </div>
 
       {/* Shop footer CTA */}

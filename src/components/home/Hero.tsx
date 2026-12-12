@@ -8,7 +8,7 @@ export function Hero() {
     <section className="retail-lead">
       <div className="retail-banner">
         <div className="retail-banner-copy">
-          <h1>Pièces pour véhicules chinois au Maroc</h1>
+          <h1>Pièces de rechange pour véhicules chinois au Maroc</h1>
           <Link href="/poids-lourds">Devis poids lourds <ArrowRight size={16} /></Link>
         </div>
         <BrandPanel />

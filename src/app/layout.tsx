@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     default: "CHINAPAL — Pièces pour voitures chinoises au Maroc",
     template: "%s | CHINAPAL",
   },
-  description: "Pièces pour voitures, utilitaires et poids lourds chinois au Maroc. Shacman, Sinotruk HOWO, SITRAK, Dongfeng, DFSK, BYD et MG. Devis par VIN.",
+  description: "Pièces de rechange pour voitures, utilitaires et poids lourds de marques chinoises au Maroc. Shacman, HOWO, Dongfeng, DFSK, Chery et BYD. Devis par VIN.",
   metadataBase: new URL(getSiteUrl()),
   alternates: { canonical: "/" },
   openGraph: {

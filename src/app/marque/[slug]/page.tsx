@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const b = getBrand(params.slug);
   if (!b) return buildMetadata({ title: "Marque" });
   return buildMetadata({
-    title: `Pièces ${b.name} au Maroc`,
+    title: `Pièces de rechange ${b.name} au Maroc`,
     description: `Pièces détachées pour véhicules ${b.name} au Maroc. Devis WhatsApp, vérification VIN et livraison 24-72h partout au Maroc.`,
     path: `/marque/${b.slug}`,
   });
@@ -46,7 +46,7 @@ export default function BrandPage({ params }: { params: { slug: string } }) {
         </div>
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-red">Marque</p>
-          <h1 className="mt-2 font-display text-3xl md:text-4xl font-bold tracking-tight text-brand-charcoal">Pièces {brand.name}</h1>
+          <h1 className="mt-2 font-display text-3xl md:text-4xl font-bold tracking-tight text-brand-charcoal">Pièces de rechange {brand.name} au Maroc</h1>
           <p className="mt-2 max-w-3xl text-neutral-600 leading-relaxed">{brand.description}</p>
         </div>
       </div>

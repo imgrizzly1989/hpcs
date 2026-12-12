@@ -1,3 +1,4 @@
+import { PartQuoteGuide } from "@/components/product/PartQuoteGuide";
 import Link from "next/link";
 import * as Icons from "lucide-react";
 import { CheckCircle2, MapPin, MessageCircle, ShieldCheck, Truck } from "lucide-react";
@@ -26,7 +27,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     });
   }
   return buildMetadata({
-    title: `${cat.name} — Pièces pour voitures chinoises`,
+    title: cat.slug === "direction" ? "Crémaillère de direction pour voiture au Maroc"
+      : cat.slug === "refroidissement" ? "Radiateurs et antigel pour voiture au Maroc"
+      : `${cat.name} — Pièces pour voitures chinoises`,
     description: `${cat.description} Devis WhatsApp, livraison 24-72h partout au Maroc.`,
     path: `/categorie/${cat.slug}`,
   });
@@ -180,6 +183,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
         <p className="mt-2 max-w-3xl text-neutral-600 leading-relaxed">{cat.description}</p>
       </div>
 
+      <PartQuoteGuide topic={cat.slug} />
       {brandsAvailable.length > 0 && (
         <div className="mt-6 flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold uppercase tracking-widest text-neutral-500">Disponible pour :</span>
@@ -196,7 +200,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
       )}
 
       <div className="mt-10">
-        <ShopClient baseProducts={list} initialCategory={cat.slug} />
+        {list.length > 0 && <ShopClient baseProducts={list} initialCategory={cat.slug} />}
       </div>
     </div>
   );

@@ -25,10 +25,22 @@ export default function GaragesCarrosseriesPage() {
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Garages et carrosseries" }]} />
       <section className="mt-4 rounded-3xl border border-neutral-200 bg-brand-charcoal p-6 text-white md:p-10">
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-red">B2B Maroc · Garages · Ateliers carrosserie</p>
-        <h1 className="mt-3 font-display text-3xl font-bold tracking-tight md:text-5xl">Pièces voitures chinoises pour garages et carrosseries au Maroc</h1>
+        <h1 className="mt-3 font-display text-3xl font-bold tracking-tight md:text-5xl">Pièces de rechange pour garages et ateliers de carrosserie au Maroc</h1>
         <p className="mt-5 max-w-4xl text-base leading-relaxed text-white/80 md:text-lg">CHINAPAL aide les professionnels à trouver des pièces compatibles pour MG, Chery, Geely, Haval, BYD, JAC, DFSK et autres marques chinoises. Notre rôle est de vérifier avant de confirmer, plutôt que vendre une pièce qui ne se monte pas.</p>
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-bold text-white hover:bg-[#1ebe57]"><MessageCircle className="h-4 w-4" /> Ouvrir une demande garage</a>
       </section>
+      <div className="mt-8 grid gap-4 md:grid-cols-2">
+        <section className="rounded-xl border bg-white p-5">
+          <h2 className="text-xl font-bold">Atelier de réparation automobile</h2>
+          <p className="my-3">Pour l’entretien et la réparation de véhicules automobiles chinois, joignez la liste du mécanicien au rapport de diagnostic. Séparez les pièces de révision des éléments à remplacer après une panne. Nous vérifions les références avec le VIN.</p>
+          <Link className="font-semibold underline" href="/entretien-voiture">Préparer un devis d’entretien</Link>
+        </section>
+        <section className="rounded-xl border bg-white p-5">
+          <h2 className="text-xl font-bold">Atelier de carrosserie automobile</h2>
+          <p className="my-3">Pour une voiture accidentée, envoyez une photo d’ensemble et le détail des fixations. Distinguez le pare-chocs, son renfort et les supports d’optique. Votre atelier de peinture automobile chiffre la finition séparément.</p>
+          <Link className="font-semibold underline" href="/categorie/carrosserie/tolerie">Capots, ailes et pièces de tôlerie</Link>
+        </section>
+      </div>
       <section className="mt-10 grid gap-5 md:grid-cols-3">
         {[{ icon: ShieldCheck, title: "Compatibilité d'abord", text: "VIN, photo, côté, connecteur, version et phase du véhicule sont vérifiés avant devis quand l'information est disponible." }, { icon: Wrench, title: "Pièces souvent demandées", text: "Pare-chocs, phares, rétroviseurs, calandres, filtres, plaquettes, suspension et références d'entretien pour véhicules chinois." }, { icon: Truck, title: "Livraison nationale", text: "Préparation depuis Casablanca et expédition vers les villes marocaines selon la pièce, son volume et sa fragilité." }].map((item) => <div key={item.title} className="rounded-3xl border border-neutral-200 bg-white p-6"><item.icon className="h-6 w-6 text-brand-red" /><h2 className="mt-4 font-display text-xl font-bold text-brand-charcoal">{item.title}</h2><p className="mt-2 text-sm leading-relaxed text-neutral-700">{item.text}</p></div>)}
       </section>

@@ -14,7 +14,7 @@ export function Footer() {
           <div>
             <div className="brand-wordmark">CHINA<span>PAL</span><i /></div>
             <p className="mt-3 text-sm leading-relaxed text-neutral-400">
-              Le spécialiste des pièces automobiles chinoises au Maroc.
+              Pièces de rechange pour voitures et poids lourds de marques chinoises au Maroc.
             </p>
             <ul className="mt-5 space-y-2 text-sm text-neutral-400">
               <li className="flex items-start gap-2"><MapPin className="h-4 w-4 mt-0.5 text-brand-red shrink-0" /> Casablanca, Maroc</li>
@@ -37,6 +37,7 @@ export function Footer() {
           <div>
             <h3 className="text-sm font-bold uppercase tracking-widest text-white">Navigation</h3>
             <ul className="mt-4 space-y-2 text-sm">
+              <li><Link href="/entretien-voiture" className="hover:text-brand-red">Entretien et révision</Link></li>
               <li><Link href="/poids-lourds" className="hover:text-brand-red">Poids lourds et flottes</Link></li>
               <li><Link href="/boutique" className="hover:text-brand-red">Boutique</Link></li>
               <li><Link href="/vehicule" className="hover:text-brand-red">Choisir ma voiture</Link></li>
