@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     default: "CHINAPAL — Pièces pour voitures chinoises au Maroc",
     template: "%s | CHINAPAL",
   },
-  description: "Pièces pour voitures, utilitaires et camions chinois au Maroc. Chery, Geely, Haval, MG, BYD et DFSK. Vérification VIN et devis WhatsApp.",
+  description: "Pièces pour voitures, utilitaires et poids lourds chinois au Maroc. Shacman, Sinotruk HOWO, SITRAK, Dongfeng, DFSK, BYD et MG. Devis par VIN.",
   metadataBase: new URL(getSiteUrl()),
   alternates: { canonical: "/" },
   openGraph: {

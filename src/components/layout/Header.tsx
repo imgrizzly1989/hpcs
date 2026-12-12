@@ -43,6 +43,8 @@ export function Header() {
       <div className="hidden md:block bg-brand-charcoal text-white text-xs">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 md:px-6 py-2">
           <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5" /> Casablanca, Maroc · Livraison partout au Maroc</span>
+          <Link href="/poids-lourds" className="font-bold hover:underline">Poids lourds</Link>
+          <a className="hidden lg:block hover:underline" href="mailto:contact@chinapieceauto.com">contact@chinapieceauto.com</a>
           <a href={buildWhatsAppLink({})} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-[#25D366]">
             <MessageCircle className="h-3.5 w-3.5" /> WhatsApp : {waDisplay}
           </a>
@@ -170,6 +172,8 @@ export function Header() {
               </div>
             </details>
             <Link href="/faq" onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 hover:bg-neutral-50">{fr.nav.faq}</Link>
+            <Link href="/poids-lourds" onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 font-bold">Poids lourds et flottes</Link>
+            <a href="mailto:contact@chinapieceauto.com" className="px-3 py-2 text-sm">contact@chinapieceauto.com</a>
             <Link href="/contact" onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 hover:bg-neutral-50">{fr.nav.contact}</Link>
             <a href={buildWhatsAppLink({})} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 text-sm font-bold text-white">
               <MessageCircle className="h-4 w-4" /> Contacter sur WhatsApp

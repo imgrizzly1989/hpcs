@@ -16,7 +16,7 @@ export default function MentionsLegalesPage() {
         <section>
           <h2 className="font-display text-xl font-bold text-brand-charcoal">Éditeur du site</h2>
           <p>Le site CHINAPAL est édité par <strong>Chinapal Auto Parts (CHINAPAL)</strong>, entreprise spécialisée dans la vente de pièces détachées pour voitures chinoises au Maroc.</p>
-          <p>Siège social : Casablanca, Maroc.<br />Contact : contact@chinapal.ma</p>
+          <p>Siège social : Casablanca, Maroc.<br />Contact : <a className="break-all hover:underline" href="mailto:contact@chinapieceauto.com">contact@chinapieceauto.com</a></p>
         </section>
         <section>
           <h2 className="font-display text-xl font-bold text-brand-charcoal">Hébergement</h2>

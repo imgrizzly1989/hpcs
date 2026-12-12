@@ -1,3 +1,4 @@
+import { BrandPanel } from "./BrandPanel";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CarFront, ScanLine } from "lucide-react";
@@ -9,10 +10,14 @@ export function Hero() {
       <div className="retail-banner">
         <Image src="/images/products/carrosserie-editorial.webp" alt="" fill priority sizes="(max-width: 800px) 100vw, 65vw" />
         <div className="retail-banner-copy">
-          <h1>La bonne pièce. Le bon partenaire.</h1>
-          <p>Freinage, filtration et carrosserie. Retrouvez votre référence au Maroc.</p>
-          <Link href="/boutique">Explorer les pièces <ArrowRight size={18} /></Link>
+          <h1>Pièces pour véhicules chinois au Maroc</h1>
+          <p>Poids lourds, utilitaires et voitures. Envoyez vos références à notre équipe à Casablanca.</p>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/poids-lourds">Devis flotte et camions <ArrowRight size={16} /></Link>
+            <Link href="/boutique">Catalogue auto</Link>
+          </div>
         </div>
+        <BrandPanel />
       </div>
       <div className="retail-garage">
         <div className="garage-heading"><CarFront size={25}/><h2>Mon véhicule</h2></div>

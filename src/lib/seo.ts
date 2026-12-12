@@ -74,6 +74,7 @@ export function localBusinessJsonLd() {
     "@type": "AutoPartsStore",
     name: "CHINAPAL",
     url: SITE,
+    email: "contact@chinapieceauto.com",
     telephone: "+212650542999",
     areaServed: ["Casablanca", "Rabat", "Tanger", "Marrakech", "Fès", "Agadir", "Meknès", "Oujda", "Kénitra", "Tétouan", "El Jadida"],
     openingHoursSpecification: [

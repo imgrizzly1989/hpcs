@@ -17,7 +17,7 @@ export default function PrivacyPage() {
         <h2 className="font-display text-xl font-bold">Cookies</h2>
         <p>Nous utilisons uniquement des cookies techniques (panier, session). Aucun traceur publicitaire tiers n&apos;est installé.</p>
         <h2 className="font-display text-xl font-bold">Vos droits</h2>
-        <p>Vous pouvez à tout moment demander l&apos;accès, la rectification ou la suppression de vos données en écrivant à contact@chinapal.ma.</p>
+        <p>Vous pouvez à tout moment demander l&apos;accès, la rectification ou la suppression de vos données en écrivant à <a className="break-all hover:underline" href="mailto:contact@chinapieceauto.com">contact@chinapieceauto.com</a>.</p>
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { logoGroups } from "@/data/logoGroups";
 import Link from "next/link";
 import { Camera, MessageCircle, SearchCheck, ShieldAlert } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -16,12 +17,14 @@ export const metadata = buildMetadata({
   path: "/verification-vin",
 });
 
-export default function VerificationVinPage() {
-  const whatsappHref = buildWhatsAppLink({ message: "Bonjour CHINAPAL, je veux vérifier une pièce avec VIN/photo/référence avant commande.", path: "/verification-vin" });
+export default function VerificationVinPage({ searchParams }: { searchParams: { marque?: string } }) {
+  const brand = logoGroups[2].items.find(item => item.slug === searchParams.marque);
+  const whatsappHref = buildWhatsAppLink({ message: `Bonjour CHINAPAL, je veux vérifier une pièce ${brand?.name ?? ""} avec VIN/photo/référence avant commande.`, path: "/verification-vin" });
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 md:px-6 md:py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Accueil", url: "/" }, { name: "Vérification VIN", url: "/verification-vin" }])) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faq)) }} />
+      {brand && <p className="mb-3 font-bold text-brand-red">Recherche de pièces · {brand.name}</p>}
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Vérification VIN" }]} />
       <section className="mt-4 rounded-3xl border border-neutral-200 bg-white p-6 md:p-10">
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-red">Compatibilité · Pièces chinoises Maroc</p>

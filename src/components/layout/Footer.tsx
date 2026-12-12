@@ -18,7 +18,7 @@ export function Footer() {
             <ul className="mt-5 space-y-2 text-sm text-neutral-400">
               <li className="flex items-start gap-2"><MapPin className="h-4 w-4 mt-0.5 text-brand-red shrink-0" /> Casablanca, Maroc</li>
               <li className="flex items-start gap-2"><Phone className="h-4 w-4 mt-0.5 text-brand-red shrink-0" /> +212 6 50 54 29 99</li>
-              <li className="flex items-start gap-2"><Mail className="h-4 w-4 mt-0.5 text-brand-red shrink-0" /> contact@chinapieceauto.com</li>
+              <li className="flex items-start gap-2"><Mail className="h-4 w-4 mt-0.5 text-brand-red shrink-0" /> <a className="break-all hover:underline" href="mailto:contact@chinapieceauto.com">contact@chinapieceauto.com</a></li>
               <li className="flex items-start gap-2"><span className="mt-0.5 text-brand-red shrink-0">◷</span> Lun-Sam : 09:00-18:30</li>
             </ul>
             <a
@@ -35,6 +35,7 @@ export function Footer() {
           <div>
             <h3 className="text-sm font-bold uppercase tracking-widest text-white">Navigation</h3>
             <ul className="mt-4 space-y-2 text-sm">
+              <li><Link href="/poids-lourds" className="hover:text-brand-red">Poids lourds et flottes</Link></li>
               <li><Link href="/boutique" className="hover:text-brand-red">Boutique</Link></li>
               <li><Link href="/vehicule" className="hover:text-brand-red">Choisir ma voiture</Link></li>
               <li><Link href="/pieces/pare-choc-maroc" className="hover:text-brand-red">Pare-chocs Maroc</Link></li>

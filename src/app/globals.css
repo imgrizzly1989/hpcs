@@ -206,3 +206,35 @@ main button, main select, main input, main a.rounded-xl { border-radius: 4px; }
   .department-heading h2 { font-size: 22px; }
   .product-card > div:last-child { padding: 12px; }
 }
+
+/* Brand selector within the main catalogue banner */
+.retail-banner { flex-direction: column; align-items: stretch; justify-content: flex-end; }
+.retail-banner-copy { padding: clamp(20px, 2.5vw, 34px); max-width: none; }
+.retail-banner h1 { font-size: clamp(32px, 3.35vw, 48px); max-width: 19ch; }
+.retail-banner p { max-width: 43ch; margin: 12px 0 18px; }
+.retail-banner-copy a:first-child { background: #be1622; color: white; }
+.retail-banner-copy a:first-child:hover { background: #a0111c; }
+.brand-panel { background: white; border: 1px solid var(--line); border-radius: 0 0 12px 12px; overflow: hidden; }
+.brand-switch { display: flex; background: #151619; }
+.brand-switch button { flex: 1; padding: 12px 1px; color: #ddd; font-size: 13px; font-weight: 650; border-bottom: 3px solid transparent; }
+.brand-switch button[aria-pressed=true] { background: #303136; border-color: #ef3340; color: white; }
+.brand-marks:not([hidden]) { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 1px; background: #ececec; }
+.brand-marks[hidden] { display: none; }
+.brand-marks a { border-radius: 0; display: flex; flex-direction: column; gap: 5px; padding: 10px 4px 7px; font-size: 11px; color: #27272a; }
+.brand-marks a:hover { background: #fff5f5; color: #be1622; }
+.brand-marks img { width: 85%; max-width: 86px; height: 29px; object-fit: contain; object-position: center; z-index: auto; }
+.brand-panel :focus-visible { outline: 2px solid #ef3340; outline-offset: -3px; }
+@media (max-width: 1030px) {
+  .brand-marks:not([hidden]) { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .retail-banner-copy a { padding: 11px 10px; gap: 5px; font-size: 12px; }
+}
+@media (max-width: 500px) {
+  .brand-switch button { font-size: 11px; }
+  .brand-marks a { font-size: 10px; padding: 8px 2px 5px; }
+  .brand-marks img { height: 24px; }
+  .retail-banner-copy { padding: 18px 14px; }
+  .retail-banner-copy a { font-size: 11px; }
+}
+.brand-marks .other-make { grid-column: 2 / -1; justify-content: center; color: #a0111c; font-size: 12px; text-align: center; }
+.retail-banner > img { object-position: 72% 80%; }
+.retail-banner::after { background: linear-gradient(100deg,rgba(10,11,13,.98) 2%,rgba(10,11,13,.81) 50%,rgba(10,11,13,.15) 100%); }
