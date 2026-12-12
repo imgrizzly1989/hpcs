@@ -3693,7 +3693,7 @@ const _products = [
     },
   },
   {
-    id: "p-225", slug: "phare-avant-gauche-zs", name: "Phare avant gauche MG ZS",
+    id: "p-225", slug: "phare-avant-gauche-zs-crph-001", name: "Phare avant gauche MG ZS",
     reference: "HPCS-CRPH-001", category: "carrosserie", subcategory: "phares-feux", position: "Avant Gauche",
     compatibleVehicles: [{ brandSlug: "mg", modelSlug: "zs", years: [2017, 2024], engines: ["1.5L", "1.0T"] }],
     price: 0, stock: 20,
@@ -5070,7 +5070,7 @@ const _products = [
     },
   },
   {
-    id: "p-306", slug: "phare-avant-droit-tiggo-7-pro", name: "Phare avant droit Chery Tiggo 7 Pro",
+    id: "p-306", slug: "phare-avant-droit-tiggo-7-pro-crph-018", name: "Phare avant droit Chery Tiggo 7 Pro",
     reference: "HPCS-CRPH-018", category: "carrosserie", subcategory: "phares-feux", position: "Avant Droit",
     compatibleVehicles: [{ brandSlug: "chery", modelSlug: "tiggo-7-pro", years: [2020, 2024], engines: ["1.5T"] }],
     price: 0, stock: 22,
@@ -6447,7 +6447,7 @@ const _products = [
     },
   },
   {
-    id: "p-387", slug: "feu-arriere-gauche-gx3-pro", name: "Feu arrière gauche Geely GX3 Pro",
+    id: "p-387", slug: "feu-arriere-gauche-gx3-pro-crph-035", name: "Feu arrière gauche Geely GX3 Pro",
     reference: "HPCS-CRPH-035", category: "carrosserie", subcategory: "phares-feux", position: "Arrière Gauche",
     compatibleVehicles: [{ brandSlug: "geely", modelSlug: "gx3-pro", years: [2021, 2024], engines: ["1.5L"] }],
     price: 0, stock: 13,
@@ -7144,7 +7144,7 @@ const _products = [
     },
   },
   {
-    id: "p-428", slug: "feu-arriere-droit-h6", name: "Feu arrière droit Haval H6",
+    id: "p-428", slug: "feu-arriere-droit-h6-crph-044", name: "Feu arrière droit Haval H6",
     reference: "HPCS-CRPH-044", category: "carrosserie", subcategory: "phares-feux", position: "Arrière Droit",
     compatibleVehicles: [{ brandSlug: "haval", modelSlug: "h6", years: [2017, 2024], engines: ["1.5T", "2.0T"] }],
     price: 0, stock: 20,
@@ -9184,7 +9184,7 @@ const _products = [
     },
   },
   {
-    id: "p-548", slug: "feu-arriere-droit-hs", name: "Feu arrière droit MG HS",
+    id: "p-548", slug: "feu-arriere-droit-hs-crph-068", name: "Feu arrière droit MG HS",
     reference: "HPCS-CRPH-068", category: "carrosserie", subcategory: "phares-feux", position: "Arrière Droit",
     compatibleVehicles: [{ brandSlug: "mg", modelSlug: "hs", years: [2018, 2024], engines: ["1.5T", "2.0T"] }],
     price: 0, stock: 0,

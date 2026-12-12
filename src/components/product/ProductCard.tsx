@@ -38,7 +38,7 @@ export function ProductCard({ product, photoUrl }: { product: Product; photoUrl?
   const firstCompat = product.compatibleVehicles[0];
   const brand = firstCompat ? getBrand(firstCompat.brandSlug) : undefined;
   const compatLabel = brand
-    ? `${brand.name}${product.compatibleVehicles.length > 1 ? ` + ${product.compatibleVehicles.length - 1}` : ""}`
+    ? `${product.specs?.["Modèle"] || brand.name} · ${firstCompat.years.join("–")}${product.compatibleVehicles.length > 1 ? ` + ${product.compatibleVehicles.length - 1}` : ""}`
     : "";
 
   const waHref = buildWhatsAppLink({
@@ -110,7 +110,7 @@ export function ProductCard({ product, photoUrl }: { product: Product; photoUrl?
           </h3>
         </Link>
         {compatLabel && (
-          <p className="mt-1 line-clamp-1 text-xs text-neutral-500">Véhicule : {compatLabel}</p>
+          <p className="mt-1 text-xs text-neutral-500">Véhicule : {compatLabel}</p>
         )}
         {photo && (
           <p className="mt-2 text-[10px] leading-relaxed text-neutral-500">

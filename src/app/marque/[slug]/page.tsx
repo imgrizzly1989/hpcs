@@ -1,3 +1,4 @@
+import { commercialModels } from "@/data/commercialModels";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   if (!b) return buildMetadata({ title: "Marque" });
   return buildMetadata({
     title: `Pièces ${b.name} au Maroc`,
-    description: `Pièces détachées compatibles pour voitures ${b.name} au Maroc. Devis WhatsApp, vérification VIN et livraison 24-72h partout au Maroc.`,
+    description: `Pièces détachées pour véhicules ${b.name} au Maroc. Devis WhatsApp, vérification VIN et livraison 24-72h partout au Maroc.`,
     path: `/marque/${b.slug}`,
   });
 }
@@ -65,9 +66,19 @@ export default function BrandPage({ params }: { params: { slug: string } }) {
         </div>
       )}
 
+      {commercialModels.some(v => v.brand === brand.slug) && (
+        <section className="mt-6 rounded-2xl border bg-white p-5">
+          <h2 className="font-display text-xl font-bold">Utilitaires et camions sur demande</h2>
+          <div className="mt-3 flex flex-wrap gap-3">
+            {commercialModels.filter(v => v.brand === brand.slug).map(v => (
+              <Link href={"/utilitaires/" + v.slug} key={v.slug} className="rounded-lg border px-4 py-3 font-semibold hover:border-brand-red hover:text-brand-red">{v.name}</Link>
+            ))}
+          </div>
+        </section>
+      )}
       {seoBrandModels.length > 0 && (
         <div className="mt-6 rounded-2xl border border-neutral-200 bg-white p-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-red">Guides SEO marque</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-red">Guides par modèle</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {seoBrandModels.map((item) => (
               <Link key={item.slug} href={`/modeles/${item.slug}`} className="rounded-full border border-neutral-300 bg-neutral-50 px-3 py-1 text-xs font-semibold hover:border-brand-red hover:text-brand-red">

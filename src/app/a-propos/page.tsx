@@ -8,7 +8,7 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 export const metadata = buildMetadata({
   title: "À propos",
   description:
-    "CHINAPAL — spécialiste des pièces automobiles chinoises au Maroc. Notre histoire, notre mission, nos engagements pour les propriétaires de Chery, Geely, MG, Haval, BYD et plus.",
+    "Découvrez CHINAPAL à Casablanca, notre sélection de pièces pour véhicules chinois et la vérification des références par VIN avant livraison au Maroc.",
   path: "/a-propos",
 });
 

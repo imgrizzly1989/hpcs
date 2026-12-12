@@ -19,10 +19,10 @@ export default function FAQPage() {
           const isOpen = open === i;
           return (
             <div key={i}>
-              <button onClick={() => setOpen(isOpen ? null : i)} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left" aria-expanded={isOpen}>
+              <h2><button onClick={() => setOpen(isOpen ? null : i)} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left" aria-expanded={isOpen}>
                 <span className="text-sm font-semibold text-brand-charcoal">{f.q}</span>
                 {isOpen ? <Minus className="h-4 w-4 text-brand-red" /> : <Plus className="h-4 w-4 text-neutral-400" />}
-              </button>
+              </button></h2>
               {isOpen && <p className="px-5 pb-4 text-sm text-neutral-600">{f.a}</p>}
             </div>
           );

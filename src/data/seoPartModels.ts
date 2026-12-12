@@ -31,7 +31,7 @@ export const seoPartModels: SeoPartModelPage[] = [
     modelSlug: "zs",
     categorySlugs: ["eclairage", "carrosserie"],
     subcategory: "phares-feux",
-    nameRegex: /phare|antibrouillard|optique/i,
+    nameRegex: /^phare avant\b/i,
     relatedSearches: [
       { label: "Guide MG ZS", href: "/modeles/mg-zs-maroc" },
       { label: "Pare-chocs MG ZS", href: "/recherche/pare-chocs-mg-zs-maroc" },
@@ -119,7 +119,7 @@ export const seoPartModels: SeoPartModelPage[] = [
     modelSlug: "tiggo-4-pro",
     categorySlugs: ["eclairage", "carrosserie"],
     subcategory: "phares-feux",
-    nameRegex: /phare|antibrouillard|optique/i,
+    nameRegex: /^phare avant\b/i,
     relatedSearches: [
       { label: "Guide Tiggo 4 Pro", href: "/modeles/chery-tiggo-4-pro-maroc" },
       { label: "Pare-chocs Tiggo 4 Pro", href: "/recherche/pare-chocs-chery-tiggo-4-pro-maroc" },
@@ -207,7 +207,7 @@ export const seoPartModels: SeoPartModelPage[] = [
     modelSlug: "coolray",
     categorySlugs: ["eclairage", "carrosserie"],
     subcategory: "phares-feux",
-    nameRegex: /phare|antibrouillard|optique/i,
+    nameRegex: /^phare avant\b/i,
     relatedSearches: [
       { label: "Guide Geely Coolray", href: "/modeles/geely-coolray-maroc" },
       { label: "Pare-chocs Coolray", href: "/recherche/pare-chocs-geely-coolray-maroc" },
@@ -295,7 +295,7 @@ export const seoPartModels: SeoPartModelPage[] = [
     modelSlug: "h6",
     categorySlugs: ["eclairage", "carrosserie"],
     subcategory: "phares-feux",
-    nameRegex: /phare|antibrouillard|optique/i,
+    nameRegex: /^phare avant\b/i,
     relatedSearches: [
       { label: "Guide Haval H6", href: "/modeles/haval-h6-maroc" },
       { label: "Pare-chocs Haval H6", href: "/recherche/pare-chocs-haval-h6-maroc" },
@@ -383,7 +383,7 @@ export const seoPartModels: SeoPartModelPage[] = [
     modelSlug: "atto-3",
     categorySlugs: ["eclairage", "carrosserie"],
     subcategory: "phares-feux",
-    nameRegex: /phare|antibrouillard|optique/i,
+    nameRegex: /^phare avant\b/i,
     relatedSearches: [
       { label: "Guide BYD Atto 3", href: "/modeles/byd-atto-3-maroc" },
       { label: "Pare-chocs BYD Atto 3", href: "/recherche/pare-chocs-byd-atto-3-maroc" },
@@ -471,7 +471,7 @@ export const seoPartModels: SeoPartModelPage[] = [
     modelSlug: "js4",
     categorySlugs: ["eclairage", "carrosserie"],
     subcategory: "phares-feux",
-    nameRegex: /phare|antibrouillard|optique/i,
+    nameRegex: /^phare avant\b/i,
     relatedSearches: [
       { label: "Guide JAC JS4", href: "/modeles/jac-js4-maroc" },
       { label: "Pare-chocs JAC JS4", href: "/recherche/pare-chocs-jac-js4-maroc" },
@@ -541,7 +541,7 @@ export const seoPartModels: SeoPartModelPage[] = [
     modelSlug: "x70",
     categorySlugs: ["eclairage", "carrosserie"],
     subcategory: "phares-feux",
-    nameRegex: /phare|antibrouillard|optique/i,
+    nameRegex: /^phare avant\b/i,
     relatedSearches: [
       { label: "Guide Jetour X70", href: "/modeles/jetour-x70-maroc" },
       { label: "Pièces Jetour", href: "/marque/jetour" },

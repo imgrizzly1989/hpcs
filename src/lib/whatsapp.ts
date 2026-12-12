@@ -13,6 +13,7 @@ export function buildWhatsAppLink(opts: {
   if (!text) {
     if (opts.productName) {
       text = `Bonjour CHINAPAL, je souhaite obtenir le prix et la disponibilité de ${opts.productName}${opts.reference ? ` (réf: ${opts.reference})` : ""}.`;
+      text += "\nAnnée, VIN et côté à préciser. Je peux joindre une photo pour vérification.\n";
       if (opts.path) text += ` Lien: ${SITE}${opts.path}`;
     } else {
       text = "Bonjour CHINAPAL, j'ai besoin d'une assistance pour choisir des pièces pour ma voiture.";

@@ -16,7 +16,7 @@ export const seoCategories: SeoCategory[] = [
     description:
       "Pare-chocs avant et arrière pour MG, Chery, Geely, Haval, BYD, Jetour, BAIC, JAC et Great Wall. Pièces compatibles, livraison rapide au Maroc, devis WhatsApp.",
     categorySlugs: ["carrosserie"],
-    nameRegex: /pare-chocs|spoiler|becquet|baguette|bas de caisse|deflecteur/i,
+    nameRegex: /pare-chocs?/i,
     internalLinks: [
       { label: "Carrosserie complète", href: "/categorie/carrosserie" },
       { label: "Phares & Feux", href: "/categorie/carrosserie/phares-feux" },
@@ -25,14 +25,14 @@ export const seoCategories: SeoCategory[] = [
   },
   {
     slug: "retroviseur-maroc",
-    title: "Rétroviseur voiture chinoise Maroc",
-    h1: "Rétroviseurs pour voitures chinoises au Maroc",
+    title: "Choisir son rétroviseur au Maroc",
+    h1: "Quel rétroviseur choisir pour ma voiture chinoise au Maroc ?",
     description:
-      "Rétroviseurs extérieurs gauche/droite, coques et accessoires pour modèles chinois en circulation au Maroc. Vérification VIN et devis rapide sur WhatsApp.",
+      "Glace, coque ou bloc complet ? Identifiez le côté, les options et la prise de votre rétroviseur avant de demander un devis au Maroc.",
     categorySlugs: ["carrosserie"],
-    nameRegex: /retroviseur|coque/i,
+    nameRegex: /retroviseur/i,
     internalLinks: [
-      { label: "Sous-catégorie Rétroviseurs", href: "/categorie/carrosserie/retroviseurs" },
+      { label: "Catalogue par marque", href: "/categorie/carrosserie/retroviseurs" },
       { label: "Marques disponibles", href: "/boutique" },
       { label: "Contact WhatsApp", href: "/contact" },
     ],
@@ -56,9 +56,9 @@ export const seoCategories: SeoCategory[] = [
     title: "Phare voiture chinoise Maroc",
     h1: "Phares et optiques pour voitures chinoises au Maroc",
     description:
-      "Phares avant, antibrouillards et éclairage compatible MG, Chery, Geely, Haval, BYD et autres marques chinoises au Maroc. Demande de disponibilité sur WhatsApp.",
+      "Phares avant pour véhicules MG, Chery, Geely, Haval, BYD et autres marques chinoises au Maroc. Demande de disponibilité sur WhatsApp.",
     categorySlugs: ["carrosserie", "eclairage"],
-    nameRegex: /phare|antibrouillard|optique/i,
+    nameRegex: /^phare avant\b/i,
     internalLinks: [
       { label: "Phares & Feux", href: "/categorie/carrosserie/phares-feux" },
       { label: "Catégorie Éclairage", href: "/categorie/eclairage" },
@@ -72,7 +72,7 @@ export const seoCategories: SeoCategory[] = [
     description:
       "Feux arrière gauche/droite et ensembles optiques arrière pour véhicules chinois. Compatibilité vérifiée avec votre modèle avant expédition au Maroc.",
     categorySlugs: ["carrosserie", "eclairage"],
-    nameRegex: /feu arriere|feu arrière|tail/i,
+    nameRegex: /^feu arriere (gauche|droit)\b/i,
     internalLinks: [
       { label: "Sous-catégorie Phares & Feux", href: "/categorie/carrosserie/phares-feux" },
       { label: "Assistance WhatsApp", href: "/contact" },

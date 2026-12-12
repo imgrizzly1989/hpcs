@@ -11,7 +11,7 @@ export function buildMetadata(opts: { title: string; description?: string; path?
     "CHINAPAL : pièces automobiles compatibles pour voitures chinoises au Maroc. Chery, Geely, MG, Haval, BYD, DFSK et plus. Devis WhatsApp, livraison 24-72h.";
   const url = `${SITE}${opts.path ?? "/"}`;
   return {
-    title: opts.title,
+    title: opts.title.replace(/\s*\|\s*CHINAPAL$/i, ""),
     description,
     alternates: { canonical: url },
     openGraph: {

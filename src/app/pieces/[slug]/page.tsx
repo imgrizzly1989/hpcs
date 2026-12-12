@@ -1,3 +1,4 @@
+import { MirrorGuide } from "@/components/product/MirrorGuide";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MessageCircle } from "lucide-react";
@@ -29,10 +30,10 @@ function getSeoProducts(slug: string) {
   return products
     .filter((p) => {
       const byCategory = page.categorySlugs?.includes(p.category) ?? false;
-      const byName = page.nameRegex ? page.nameRegex.test(p.name) : false;
-      return byCategory || byName;
+      const name = p.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      return byCategory && (!page.nameRegex || page.nameRegex.test(name));
     })
-    .slice(0, 48);
+    .slice(0, slug === "feu-arriere-maroc" ? undefined : 48);
 }
 
 export default function PiecesSeoPage({ params }: { params: { slug: string } }) {
@@ -76,7 +77,7 @@ export default function PiecesSeoPage({ params }: { params: { slug: string } }) 
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Pièces auto", href: "/boutique" }, { label: page.h1 }]} />
 
       <section className="mt-4 rounded-2xl border border-neutral-200 bg-white p-6 md:p-8">
-        <p className="text-xs font-bold uppercase tracking-widest text-brand-red">SEO MAROC</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-brand-red">Guide pièces auto</p>
         <h1 className="mt-2 font-display text-3xl md:text-4xl font-bold tracking-tight text-brand-charcoal">{page.h1}</h1>
         <p className="mt-3 max-w-4xl text-neutral-600 leading-relaxed">{page.description}</p>
         <div className="mt-5 flex flex-wrap gap-2">
@@ -93,15 +94,19 @@ export default function PiecesSeoPage({ params }: { params: { slug: string } }) 
         </div>
       </section>
 
+      {params.slug === "retroviseur-maroc" ? (
+        <MirrorGuide mirrors={products.filter(p => p.category === "carrosserie" && /r[eé]troviseur/i.test(p.name))} />
+      ) : (
       <section className="mt-10">
-        <h2 className="font-display text-2xl md:text-3xl font-bold tracking-tight text-brand-charcoal">Références disponibles</h2>
-        <p className="mt-2 text-neutral-600">Sélection de pièces compatibles pour voitures chinoises au Maroc. Prix sur demande, validation rapide via WhatsApp.</p>
+        <h2 className="font-display text-2xl md:text-3xl font-bold tracking-tight text-brand-charcoal">Références à vérifier par VIN</h2>
+        <p className="mt-2 text-neutral-600">Années indicatives. Précisez le modèle, le VIN et le côté dans le sens de la marche pour confirmer la référence et le prix.</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {listed.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
       </section>
+      )}
 
       <section className="mt-12 rounded-2xl border border-neutral-200 bg-neutral-50 p-6 md:p-8">
         <h2 className="font-display text-2xl font-bold tracking-tight text-brand-charcoal">Pourquoi CHINAPAL pour vos pièces chinoises au Maroc ?</h2>

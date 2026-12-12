@@ -11,7 +11,7 @@ import { buildMetadata } from "@/lib/seo";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
 export const metadata = buildMetadata({
-  title: "Recherche par véhicule chinois au Maroc | CHINAPAL",
+  title: "Recherche par véhicule chinois au Maroc",
   description:
     "Trouvez des pièces pour MG, Chery, Geely, Haval, BYD, DFSK, Jetour, Changan et autres voitures chinoises au Maroc. Vérification VIN/photo avant devis WhatsApp.",
   path: "/vehicule",

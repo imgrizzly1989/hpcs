@@ -1,3 +1,4 @@
+import { commercialModels } from "@/data/commercialModels";
 import type { MetadataRoute } from "next";
 import { products } from "@/data/products";
 import { brands } from "@/data/brands";
@@ -19,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   return [
     ...staticPaths.map((p) => ({ url: `${base}${p}`, lastModified: now })),
+    ...commercialModels.map(v => ({ url: base + "/utilitaires/" + v.slug, lastModified: now })),
     ...products.map((p) => ({ url: `${base}/produit/${p.slug}`, lastModified: now })),
     ...brands.map((b) => ({ url: `${base}/marque/${b.slug}`, lastModified: now })),
     ...categories.map((c) => ({ url: `${base}/categorie/${c.slug}`, lastModified: now })),

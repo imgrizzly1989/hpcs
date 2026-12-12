@@ -15,14 +15,14 @@ const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", 
 
 export const metadata: Metadata = {
   title: {
-    default: "CHINAPAL — Pièces compatibles pour voitures chinoises au Maroc | Chery Geely Haval MG BYD",
+    default: "CHINAPAL — Pièces pour voitures chinoises au Maroc",
     template: "%s | CHINAPAL",
   },
-  description: "CHINAPAL : pièces automobiles compatibles pour voitures chinoises au Maroc. Chery, Geely, MG, Haval, BYD, DFSK, JAC, Great Wall, BAIC, Dongfeng, Jetour, FAW. Devis WhatsApp en 24h, livraison partout au Maroc.",
+  description: "Pièces pour voitures, utilitaires et camions chinois au Maroc. Chery, Geely, Haval, MG, BYD et DFSK. Vérification VIN et devis WhatsApp.",
   metadataBase: new URL(getSiteUrl()),
   alternates: { canonical: "/" },
   openGraph: {
-    title: "CHINAPAL — Pièces compatibles pour voitures chinoises au Maroc",
+    title: "CHINAPAL — Pièces pour voitures chinoises au Maroc",
     description: "Pièces Chery, Geely, MG, Haval, BYD, JAC et DFSK au Maroc. Vérification VIN, devis WhatsApp et livraison nationale depuis Casablanca.",
     url: getSiteUrl(),
     siteName: "CHINAPAL",
