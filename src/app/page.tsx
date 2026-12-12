@@ -1,5 +1,4 @@
 import { Hero } from "@/components/home/Hero";
-import { BrandsGrid } from "@/components/home/BrandsGrid";
 import { TopVehicles } from "@/components/home/TopVehicles";
 import { CategoriesGrid } from "@/components/home/CategoriesGrid";
 import { CarrosserieShowcase } from "@/components/home/CarrosserieShowcase";
@@ -19,7 +18,6 @@ export default function HomePage() {
 
       <CategoriesGrid />
       <TopParts />
-      <BrandsGrid />
       <TopVehicles />
       <CarrosserieShowcase />
       <details className="guide-directory">

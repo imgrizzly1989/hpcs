@@ -1,3 +1,4 @@
+import { SocialLinks } from "./SocialLinks";
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Phone, MessageCircle, Mail, Lock } from "lucide-react";
@@ -21,6 +22,7 @@ export function Footer() {
               <li className="flex items-start gap-2"><Mail className="h-4 w-4 mt-0.5 text-brand-red shrink-0" /> <a className="break-all hover:underline" href="mailto:contact@chinapieceauto.com">contact@chinapieceauto.com</a></li>
               <li className="flex items-start gap-2"><span className="mt-0.5 text-brand-red shrink-0">◷</span> Lun-Sam : 09:00-18:30</li>
             </ul>
+            <SocialLinks />
             <a
               href={buildWhatsAppLink({})}
               target="_blank"

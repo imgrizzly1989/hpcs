@@ -12,3 +12,8 @@ export function getSiteUrl() {
 
   return raw.replace(/\/$/, "");
 }
+
+export const socialProfiles = [
+  { name: "Instagram", url: "https://www.instagram.com/chinapieceauto/" },
+  { name: "Facebook", url: "https://www.facebook.com/profile.php?id=61590205815159" },
+] as const;

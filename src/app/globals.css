@@ -118,10 +118,6 @@ main button, main select, main input, main a.rounded-xl { border-radius: 4px; }
 .order-actions { display: flex; gap: 27px; align-items: center; margin-top: 42px; }
 .order-actions .editorial-button { background: #f6f5f1; color: #202225; }
 .order-actions > a:nth-child(2) { font-size: 12px; color: #c9c9c0; }
-#marques > .grid { gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-#marques > .grid > a { background: transparent; border-radius: 0; border-top: 0; border-left: 0; padding: 26px 18px; }
-#marques > .grid > a:hover { background: white; transform: none; box-shadow: none; }
-#marques > .grid img { max-height: 42px; max-width: 95px; }
 @media (max-width: 767px) { .order-heading { display: block; } .order-heading > p { margin-top: 24px; } .order-steps { grid-template-columns: 1fr 1fr; gap: 26px 20px; margin-top: 36px; } .order-steps h3 { margin-top: 16px; font-size: 18px; } .order-actions { align-items: flex-start; flex-direction: column; gap: 20px; } }
 .product-detail-layout > * { min-width: 0; }
 .product-detail-layout table { table-layout: fixed; overflow-wrap: anywhere; }
@@ -143,16 +139,8 @@ main button, main select, main input, main a.rounded-xl { border-radius: 4px; }
 .parts-search input { background: transparent; min-width: 0; flex: 1; padding: 10px 15px; font-size: 14px; }
 .parts-search button { display: grid; place-items: center; width: 44px; color: white; background: var(--ink); border-radius: 0 6px 6px 0; }
 .retail-lead, .retail-departments, .guide-directory { width: min(calc(100% - 48px), 1232px); margin-inline: auto; }
-.retail-lead { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 16px; margin-block: 24px 36px; }
+.retail-lead { display: grid; grid-template-columns: minmax(0, 1fr) clamp(310px, 29vw, 380px); gap: 16px; margin-block: 24px 36px; }
 .retail-banner, .retail-garage { position: relative; overflow: hidden; border-radius: 12px; }
-.retail-banner { background: #101113; color: white; isolation: isolate; display: flex; align-items: flex-end; min-height: 320px; }
-.retail-banner img { object-fit: cover; object-position: 72% center; z-index: -2; }
-.retail-banner::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(95deg, rgba(16,17,19,.96) 3%, rgba(16,17,19,.8) 37%, rgba(16,17,19,.06) 85%); }
-.retail-banner-copy { padding: clamp(24px, 3.7vw, 50px); max-width: 500px; }
-.retail-banner h1 { font: 700 clamp(36px, 3.7vw, 58px)/1.01 var(--font-display), sans-serif; letter-spacing: -.055em; max-width: 11ch; }
-.retail-banner p { font-size: 14px; line-height: 1.6; margin: 14px 0 22px; max-width: 33ch; color: white; }
-.retail-banner a { display: inline-flex; align-items: center; gap: 16px; padding: 12px 16px; border-radius: 6px; background: white; color: var(--ink); font-weight: 700; font-size: 13px; }
-.retail-banner a:hover { background: var(--paper); }
 .retail-garage { background: #fffefa; border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; padding: clamp(18px,2vw,30px); }
 .garage-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
 .garage-heading h2, .department-heading h2 { font: 700 clamp(22px,2.1vw,32px)/1.1 var(--font-display),sans-serif; letter-spacing: -.045em; }
@@ -196,10 +184,6 @@ main button, main select, main input, main a.rounded-xl { border-radius: 4px; }
   .site-header .md\:hidden.border-t { max-height: 56dvh; overflow-y: auto; }
   .retail-lead, .retail-departments, .guide-directory { width: calc(100% - 32px); }
   .retail-lead { grid-template-columns: 1fr; gap: 12px; margin-block: 16px 28px; }
-  .retail-banner { min-height: 235px; }
-  .retail-banner-copy { padding: 22px; }
-  .retail-banner h1 { font-size: 34px; }
-  .retail-banner p { margin: 10px 0 16px; font-size: 13px; }
   .department-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .department-grid a { align-items: flex-start; flex-direction: column; padding: 13px; gap: 8px; }
   .department-heading a { font-size: 11px; }
@@ -207,34 +191,28 @@ main button, main select, main input, main a.rounded-xl { border-radius: 4px; }
   .product-card > div:last-child { padding: 12px; }
 }
 
-/* Brand selector within the main catalogue banner */
-.retail-banner { flex-direction: column; align-items: stretch; justify-content: flex-end; }
-.retail-banner-copy { padding: clamp(20px, 2.5vw, 34px); max-width: none; }
-.retail-banner h1 { font-size: clamp(32px, 3.35vw, 48px); max-width: 19ch; }
-.retail-banner p { max-width: 43ch; margin: 12px 0 18px; }
-.retail-banner-copy a:first-child { background: #be1622; color: white; }
-.retail-banner-copy a:first-child:hover { background: #a0111c; }
-.brand-panel { background: white; border: 1px solid var(--line); border-radius: 0 0 12px 12px; overflow: hidden; }
-.brand-switch { display: flex; background: #151619; }
-.brand-switch button { flex: 1; padding: 12px 1px; color: #ddd; font-size: 13px; font-weight: 650; border-bottom: 3px solid transparent; }
-.brand-switch button[aria-pressed=true] { background: #303136; border-color: #ef3340; color: white; }
-.brand-marks:not([hidden]) { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 1px; background: #ececec; }
-.brand-marks[hidden] { display: none; }
-.brand-marks a { border-radius: 0; display: flex; flex-direction: column; gap: 5px; padding: 10px 4px 7px; font-size: 11px; color: #27272a; }
-.brand-marks a:hover { background: #fff5f5; color: #be1622; }
-.brand-marks img { width: 85%; max-width: 86px; height: 29px; object-fit: contain; object-position: center; z-index: auto; }
-.brand-panel :focus-visible { outline: 2px solid #ef3340; outline-offset: -3px; }
-@media (max-width: 1030px) {
-  .brand-marks:not([hidden]) { grid-template-columns: repeat(4,minmax(0,1fr)); }
-  .retail-banner-copy a { padding: 11px 10px; gap: 5px; font-size: 12px; }
+.retail-banner { display: flex; flex-direction: column; border: 1px solid var(--line); background: white; }
+.retail-banner-copy { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px; background: var(--ink); color: white; }
+.retail-banner h1 { font: 700 clamp(20px,2vw,27px)/1.1 var(--font-display),sans-serif; letter-spacing: -.04em; }
+.retail-banner-copy a { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; padding: 11px 14px; background: #be1622; color: white; border-radius: 6px; font-weight: 700; font-size: 13px; }
+.retail-banner-copy a:hover { background: #a0111c; }
+.brand-marks { display: grid; flex: 1; grid-template-columns: repeat(9,minmax(0,1fr)); gap: 1px; background: #e7e7e7; scroll-margin-top: 150px; }
+.brand-marks a { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px; background: white; padding: 10px 2px; font-size: 11px; font-weight: 600; color: #27272a; }
+.brand-marks img { width: 85%; max-width: 86px; height: 30px; object-fit: contain; }
+.brand-marks a:is(:hover,:focus-visible) { background: #fff5f5; color: #a0111c; outline: 2px solid #be1622; outline-offset: -2px; }
+@media (min-width:768px) and (max-width:1050px) {
+  .retail-lead { grid-template-columns: 1fr; }
+  .retail-garage .vehicle-selector > .grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
 }
-@media (max-width: 500px) {
-  .brand-switch button { font-size: 11px; }
-  .brand-marks a { font-size: 10px; padding: 8px 2px 5px; }
+@media (max-width:767px) {
+  .brand-marks { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .brand-marks a { font-size: clamp(9px,2.55vw,11px); padding: 8px 1px; gap: 4px; }
   .brand-marks img { height: 24px; }
-  .retail-banner-copy { padding: 18px 14px; }
-  .retail-banner-copy a { font-size: 11px; }
+  .retail-banner-copy { padding: 13px 12px; gap: 8px; }
+  .retail-banner-copy h1 { font-size: clamp(17px,4.7vw,22px); }
+  .retail-banner-copy a { font-size: 11px; padding: 10px 8px; gap: 4px; }
 }
-.brand-marks .other-make { grid-column: 2 / -1; justify-content: center; color: #a0111c; font-size: 12px; text-align: center; }
-.retail-banner > img { object-position: 72% 80%; }
-.retail-banner::after { background: linear-gradient(100deg,rgba(10,11,13,.98) 2%,rgba(10,11,13,.81) 50%,rgba(10,11,13,.15) 100%); }
+@media (max-width:360px) {
+  .retail-banner-copy a svg { display: none; }
+  .brand-marks a { font-size: 8.5px; }
+}

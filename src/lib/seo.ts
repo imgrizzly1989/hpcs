@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { Product, FaqEntry } from "@/types";
 import { getProductImage } from "@/lib/productImage";
-import { getSiteUrl } from "@/lib/site";
+import { getSiteUrl, socialProfiles } from "@/lib/site";
 
 const SITE = getSiteUrl();
 
@@ -108,7 +108,7 @@ export function localBusinessJsonLd() {
       "Spécialiste basé à Casablanca pour la vérification, le sourcing et la livraison de pièces compatibles pour voitures chinoises au Maroc : carrosserie, éclairage, freinage, suspension, filtration et pièces moteur.",
     image: `${SITE}/images/chinapal-logo.jpg`,
     priceRange: "Prix sur demande",
-    sameAs: ["https://wa.me/212650542999"],
+    sameAs: ["https://wa.me/212650542999", ...socialProfiles.map(profile => profile.url)],
     serviceArea: {
       "@type": "Country",
       name: "Maroc",

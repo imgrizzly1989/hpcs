@@ -1,4 +1,5 @@
 "use client";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 import { MessageCircle, Mail, Phone, MapPin } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Input, Textarea } from "@/components/ui/Input";
@@ -64,6 +65,7 @@ export default function ContactPage() {
             <p className="text-sm font-semibold">Repère localisation</p>
             <p className="mt-1 text-xs leading-relaxed text-neutral-600">Entreprise basée à Casablanca. Le plan n&apos;est pas intégré ici, mais notre équipe vous partage la localisation exacte et les consignes d&apos;accès par WhatsApp selon votre besoin.</p>
           </div>
+          <SocialLinks />
         </aside>
       </div>
     </div>
