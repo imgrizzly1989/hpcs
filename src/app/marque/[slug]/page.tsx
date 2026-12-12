@@ -1,4 +1,5 @@
 import { commercialModels } from "@/data/commercialModels";
+import { ModelQuotes } from "@/components/product/ModelQuotes";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -51,6 +52,13 @@ export default function BrandPage({ params }: { params: { slug: string } }) {
         </div>
       </div>
 
+      {brand.slug === "great-wall" && <p className="mt-3">Pièces de rechange GWM au Maroc pour pick-up Great Wall. Précisez le type de cabine et la motorisation.</p>}
+      {brand.slug === "dongfeng" && <Link className="mt-4 inline-block font-semibold underline" href="/poids-lourds/dongfeng">Filtres et freinage des camions Dongfeng Captain</Link>}
+      <ModelQuotes slug={brand.slug} />
+      <div className="flex flex-wrap gap-4 text-sm font-semibold underline">
+        <Link href="/entretien-voiture">Entretien {brand.name} au Maroc</Link>
+        {catsAvailable.includes("carrosserie") && <Link prefetch={false} href={"/boutique?q=" + encodeURIComponent("carrosserie " + brand.name)}>Carrosserie {brand.name}</Link>}
+      </div>
       {catsAvailable.length > 0 && (
         <div className="mt-6 flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold uppercase tracking-widest text-neutral-500">Catégories disponibles :</span>

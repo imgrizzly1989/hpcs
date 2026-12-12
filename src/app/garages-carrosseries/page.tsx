@@ -29,6 +29,11 @@ export default function GaragesCarrosseriesPage() {
         <p className="mt-5 max-w-4xl text-base leading-relaxed text-white/80 md:text-lg">CHINAPAL aide les professionnels à trouver des pièces compatibles pour MG, Chery, Geely, Haval, BYD, JAC, DFSK et autres marques chinoises. Notre rôle est de vérifier avant de confirmer, plutôt que vendre une pièce qui ne se monte pas.</p>
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-bold text-white hover:bg-[#1ebe57]"><MessageCircle className="h-4 w-4" /> Ouvrir une demande garage</a>
       </section>
+      <section className="mt-8 max-w-4xl">
+        <h2 className="text-2xl font-bold">Fournisseur de pièces automobiles pour professionnels au Maroc</h2>
+        <p className="mt-3">Vous êtes grossiste en pièces auto chinoises, importateur ou responsable de parc ? Pour une demande en volume, envoyez un tableau avec la référence OEM, les modèles, les quantités par référence et la ville de livraison à <a className="break-all underline" href="mailto:contact@chinapieceauto.com">contact@chinapieceauto.com</a>.</p>
+        <p className="mt-3">Pour comparer des pièces d’origine et des pièces compatibles, demandez la marque du fabricant et le conditionnement sur chaque ligne du devis. Une correspondance OEM ne prouve pas à elle seule l’origine de la pièce.</p>
+      </section>
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         <section className="rounded-xl border bg-white p-5">
           <h2 className="text-xl font-bold">Atelier de réparation automobile</h2>

@@ -57,7 +57,7 @@ export default function CitySeoPage({ params }: { params: { city: string } }) {
         <div className="grid gap-0 lg:grid-cols-[1.5fr_1fr]">
           <div className="p-6 md:p-10">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-red">Livraison Maroc · Spécialiste voitures chinoises</p>
-            <h1 className="mt-3 font-display text-3xl font-bold tracking-tight md:text-5xl">{page.h1}</h1>
+            <h1 className="mt-3 font-display text-3xl font-bold tracking-tight md:text-5xl">Pièces auto pour voitures chinoises à {page.city}</h1>
             <p className="mt-5 max-w-4xl text-base leading-relaxed text-white/80 md:text-lg">{page.intro}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-bold text-white hover:bg-[#1ebe57]">

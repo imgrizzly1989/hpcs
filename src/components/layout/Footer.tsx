@@ -37,6 +37,8 @@ export function Footer() {
           <div>
             <h3 className="text-sm font-bold uppercase tracking-widest text-white">Navigation</h3>
             <ul className="mt-4 space-y-2 text-sm">
+              <li><Link href="/marques-chinoises" className="hover:text-brand-red">Marques et modèles</Link></li>
+              <li><Link href="/ar" lang="ar" dir="rtl" className="hover:text-brand-red">قطع غيار السيارات الصينية</Link></li>
               <li><Link href="/entretien-voiture" className="hover:text-brand-red">Entretien et révision</Link></li>
               <li><Link href="/poids-lourds" className="hover:text-brand-red">Poids lourds et flottes</Link></li>
               <li><Link href="/boutique" className="hover:text-brand-red">Boutique</Link></li>

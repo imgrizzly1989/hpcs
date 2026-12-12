@@ -15,6 +15,10 @@ export function Hero() {
       </div>
       <div className="retail-garage">
         <div className="garage-heading"><CarFront size={25}/><h2>Mon véhicule</h2></div>
+        <div className="mb-4 flex flex-wrap justify-between gap-3 text-sm font-semibold underline">
+          <Link href="/marques-chinoises">Marques et modèles</Link>
+          <Link href="/ar" dir="rtl" lang="ar">قطع الغيار بالعربية</Link>
+        </div>
         <VehicleSelector compact />
         <Link className="vin-link" href="/verification-vin"><ScanLine size={16}/> Vérifier une pièce avec mon VIN <ArrowRight size={15}/></Link>
         <Link className="vin-link" href="/boutique">Voir tout le catalogue <ArrowRight size={15}/></Link>

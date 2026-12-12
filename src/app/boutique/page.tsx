@@ -1,3 +1,4 @@
+import { seoCities } from "@/data/seoCities";
 import { products } from "@/data/products";
 import { guideForQuery, searchProducts } from "@/lib/searchProducts";
 import Link from "next/link";
@@ -27,21 +28,28 @@ export default function BoutiquePage({ searchParams }: { searchParams: { q?: str
       </div>
       <div className="mt-10">
         {guide ? (
-          <section className="rounded-xl border bg-white p-5">
-            <h2 className="font-bold">Aucune référence exacte pour cette recherche</h2>
-            <Link className="mt-3 inline-block font-semibold text-brand-red underline" href={guide[1]}>{guide[2]}</Link>
+          <section lang={guide.path === "/ar" ? "ar" : "fr"} dir={guide.path === "/ar" ? "rtl" : "ltr"} className="rounded-xl border bg-white p-5">
+            <h2 className="font-bold">{guide.path === "/ar" ? "البحث عن قطع الغيار في المغرب" : "Trouver la bonne référence"}</h2>
+            <Link className="mt-3 inline-block font-semibold text-brand-red underline" href={guide.path}>{guide.label}</Link>
           </section>
         ) : <ShopClient key={query} baseProducts={matches} />}
       </div>
 
+      {!query && <section className="mt-8 rounded-xl border bg-white p-5">
+        <h2 className="text-xl font-bold">Pièces de rechange en ligne au Maroc</h2>
+        <p className="mt-3">Pour une demande de pièces détachées pour voitures chinoises, indiquez la référence OEM si vous la connaissez. Sélectionnez votre ville pour préparer la livraison depuis Casablanca.</p>
+        <div className="mt-3 flex flex-wrap gap-4 text-sm font-semibold underline">
+          {seoCities.map(city => <Link key={city.slug} href={"/pieces-voitures-chinoises/"+city.slug}>Pièces auto à {city.city}</Link>)}
+        </div>
+      </section>}
       {/* Shop footer CTA */}
       <div className="mt-16 rounded-3xl bg-brand-charcoal p-8 md:p-12 text-center text-white">
         <h2 className="font-display text-2xl md:text-3xl font-bold tracking-tight">Vous ne trouvez pas votre pièce ?</h2>
         <p className="mt-3 text-neutral-300 max-w-2xl mx-auto leading-relaxed">
-          Envoyez-nous le numéro de châssis (VIN) de votre véhicule et la pièce recherchée — nous la trouvons pour vous.
+          Envoyez-nous le numéro de châssis (VIN) de votre véhicule et la pièce recherchée — nous vérifierons la référence et la disponibilité.
         </p>
         <a
-          href={buildWhatsAppLink({ message: "Bonjour CHINAPAL, je cherche une pièce spécifique. VIN de mon véhicule : [coller VIN]. Pièce recherchée : [décrire]." })}
+          href={buildWhatsAppLink({ message: `Bonjour CHINAPAL, je cherche une pièce. Demande : ${query.slice(0,160)}\nVIN, année et ville à préciser. Merci de confirmer le prix et la disponibilité.` })}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-bold text-white hover:bg-[#1ebe57]"

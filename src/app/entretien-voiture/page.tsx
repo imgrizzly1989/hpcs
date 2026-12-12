@@ -26,6 +26,8 @@ export default function Maintenance() {
     <h1 className="my-5 max-w-4xl font-display text-3xl font-bold md:text-5xl">Quel est le prix des pièces pour l’entretien de votre voiture au Maroc ?</h1>
     <p className="max-w-3xl leading-relaxed">Pour comparer le coût d’une révision, séparez les pièces, la livraison et la main-d’œuvre. CHINAPAL chiffre les pièces de rechange pour voitures chinoises à partir du numéro de châssis (VIN). Votre garage chiffre le diagnostic et la pose.</p>
     <a className="my-6 inline-flex rounded-lg bg-brand-red px-5 py-3 font-bold text-white" href={buildWhatsAppLink({message})}>Envoyer ma liste de pièces sur WhatsApp</a>
+    <h2 className="mb-3 text-xl font-bold">Quel kit d’entretien pour une voiture chinoise ?</h2>
+    <p className="mb-5 max-w-3xl">Demandez le prix du filtre à huile séparément pour le moteur thermique. Distinguez le filtre à air du moteur et le filtre d’habitacle. Pour une hybride, précisez la version exacte. Pour l’entretien d’une voiture électrique, reprenez la liste du constructeur.</p>
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {jobs.map(([name, note, href]) => <section key={href} className="rounded-xl border bg-white p-5">
         <h2 className="text-lg font-bold"><Link className="underline underline-offset-4 hover:text-brand-red" href={href}>{name}</Link></h2>

@@ -63,5 +63,6 @@ export function brandDestination(slug: string, group: number) {
   if (group === 0 && fleetGuides.some(g => g.slug === slug)) return "/poids-lourds/" + slug;
   if (group === 0 || (group === 1 && !getBrand(slug))) return "/poids-lourds#" + slug;
   if (getBrand(slug)) return "/marque/" + slug;
+  if (["tank","omoda","jaecoo","gac","exeed","soueast","deepal","leapmotor","xpeng","zeekr"].includes(slug)) return "/marques-chinoises#" + slug;
   return "/verification-vin?marque=" + slug;
 }

@@ -1,3 +1,4 @@
+import { ModelQuotes } from "@/components/product/ModelQuotes";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { fleetGuides } from "@/data/fleet";
@@ -28,6 +29,7 @@ export default function TruckPage({params}: {params: {slug: string}}) {
       <p className="my-4 leading-relaxed">{g.example}</p>
       {g.slug === "dongfeng" && commercialModels.filter(m => m.brand === g.slug).map(m => <Link className="mr-4 inline-block underline" key={m.slug} href={"/utilitaires/" + m.slug}>{m.name}</Link>)}
       {g.slug === "sinotruk" && <div className="flex gap-5 underline"><Link href="/poids-lourds/howo">Pièces HOWO</Link><Link href="/poids-lourds/sitrak">Pièces SITRAK</Link></div>}
+      <ModelQuotes slug={g.slug} truck />
       <FleetQuote name={g.name} />
     </div>
   );
