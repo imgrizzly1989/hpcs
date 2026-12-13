@@ -71,13 +71,13 @@ export function Header() {
           <button aria-label="Lancer la recherche"><Search size={19}/></button>
         </form>
         <div className="flex items-center gap-1">
-          <Link href="/favoris" aria-label="Favoris" className="relative rounded-lg p-2 hover:bg-neutral-100">
+          <Link prefetch={false} href="/favoris" aria-label="Favoris" className="relative rounded-lg p-2 hover:bg-neutral-100">
             <Heart className="h-5 w-5" />
             {favCount > 0 && (
               <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-red px-1 text-[10px] font-bold text-white">{favCount}</span>
             )}
           </Link>
-          <Link href="/compte" aria-label="Compte" className="hidden sm:inline-flex rounded-lg p-2 hover:bg-neutral-100">
+          <Link prefetch={false} href="/compte" aria-label="Compte" className="hidden sm:inline-flex rounded-lg p-2 hover:bg-neutral-100">
             <User className="h-5 w-5" />
           </Link>
           <Link href="/panier" aria-label="Demande de devis" className="relative rounded-lg p-2 hover:bg-neutral-100">

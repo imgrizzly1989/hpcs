@@ -37,6 +37,17 @@ for (const file of readdirSync(root + "pieces").filter(f => f.endsWith(".html"))
   console.log(file, cards.length, "cards verified");
 }
 
+// Check public HTML, not Next's embedded component data. XML inclusion alone
+// cannot prove that the catalogue can be navigated from the home page.
+const paths = new Set(urls.map(url => new URL(url).pathname));
+const productPaths = [...paths].filter(path => path.startsWith("/produit/"));
+// Next also caches HTML for 404s on disk after visiting a retired product.
+// Compare the built routes with the sitemap, excluding those runtime responses.
+const prerender = JSON.parse(readFileSync(".next/prerender-manifest.json", "utf8"));
+const productRoutes = Object.keys(prerender.routes).filter(path => path.startsWith("/produit/"));
+assert.ok(productPaths.length > 0, "Empty product sitemap");
+assert.deepEqual(new Set(productRoutes), new Set(productPaths), "Product routes differ from sitemap");
+
 // Verify the rendered illustration against the most specific matching filename.
 // E.g. a right electric mirror must never use the plain right mirror image.
 const partsDir = "/images/products/parts/";
@@ -44,13 +55,32 @@ const partFiles = readdirSync("public" + partsDir)
   .filter(file => file.endsWith(".webp"))
   .sort((a, b) => b.length - a.length);
 const used = new Set();
-const productPages = urls.map(url => new URL(url).pathname).filter(path => path.startsWith("/produit/"));
-for (const path of productPages) {
+
+const headings = new Set();
+const skuPaths = new Map();
+const titles = new Set();
+const descriptions = new Set();
+for (const path of productPaths) {
   const html = read(path.slice(1) + ".html");
+  const heading = html.match(/<h1\b[^>]*>([^<]+)<\/h1>/)?.[1];
+  assert.ok(heading && !headings.has(heading), path + " missing or repeated heading");
+  headings.add(heading);
+  assert.doesNotMatch(path, /\/(?:bougies-allumage|kit-courroie-distribution|filtre-huile|filtre-air-moteur)-atto-3$/);
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const desc = html.match(/name="description" content="([^"]+)"/)?.[1];
+  assert.ok(title && !titles.has(title), path + " missing or repeated title");
+  assert.ok(desc && !descriptions.has(desc), path + " missing or repeated description");
+  assert.equal(desc.split("(").length, desc.split(")").length, path + " truncated engine");
+  assert.doesNotMatch(desc, /\d\. Prix sur demande/, path);
+  titles.add(title);
+  descriptions.add(desc);
+  assert.equal(new URL(html.match(/rel="canonical" href="([^"]+)"/)[1]).pathname, path);
   const product = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
-    .map(match => JSON.parse(match[1]))
-    .find(data => data["@type"] === "Product");
-  assert.ok(product, path + " missing Product data");
+    .map(([, json]) => JSON.parse(json)).find(item => item["@type"] === "Product");
+  assert.ok(product?.sku && !skuPaths.has(product.sku), path + " missing SKU or collision with " + skuPaths.get(product?.sku));
+  skuPaths.set(product.sku, path);
+  assert.ok(product.description?.includes(product.sku), path + " inconsistent product description");
+  assert.doesNotMatch(product.description, /undefined|qualité OEM|type OEM|conforme aux spécifications constructeur/i);
   const key = product.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const file = partFiles.find(file => key.startsWith(file.slice(0, -5) + "-"));
@@ -60,5 +90,26 @@ for (const path of productPages) {
   assert.ok(html.match(/<figure\b[^>]*>(.*?)<\/figure>/s)?.[1].includes('src="' + image + '"'), path + " gallery");
   used.add(file);
 }
+
 assert.equal(used.size, partFiles.length, "Unused part illustration");
-console.log(productPages.length, "product galleries verified against", used.size, "illustrations");
+console.log(productPaths.length, "product galleries verified against", used.size, "illustrations");
+
+const reachable = new Set(["/"]);
+let level = ["/"];
+for (let step = 1; step <= 3; step++) {
+  const next = [];
+  for (const path of level) {
+    // These landing pages are dynamic. Require a path via the static catalogue.
+    if (["/boutique", "/vehicule", "/verification-vin"].includes(path)) continue;
+    const html = read((path === "/" ? "index" : path.slice(1)) + ".html");
+    for (const [, href] of html.matchAll(/<a\b[^>]*?\bhref="(\/[^"?#]*)"/g)) {
+      if (!paths.has(href) || reachable.has(href)) continue;
+      reachable.add(href);
+      next.push(href);
+    }
+  }
+  level = next;
+}
+const unreachable = productPaths.filter(path => !reachable.has(path));
+assert.equal(unreachable.length, 0, "No path in three links: " + unreachable.slice(0, 10).join(", "));
+console.log(productPaths.length, "products with unique metadata and SKU, reachable in at most three links");

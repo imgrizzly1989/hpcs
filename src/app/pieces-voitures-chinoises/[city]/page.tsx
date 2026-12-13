@@ -85,9 +85,9 @@ export default function CitySeoPage({ params }: { params: { city: string } }) {
 
       <section className="mt-10 grid gap-6 lg:grid-cols-[1.35fr_0.9fr]">
         <div className="rounded-3xl border border-neutral-200 bg-white p-6 md:p-8">
-          <h2 className="font-display text-2xl font-bold tracking-tight text-brand-charcoal">Recherches fréquentes à {page.city}</h2>
+          <h2 className="font-display text-2xl font-bold tracking-tight text-brand-charcoal">Préparer votre demande pour {page.city}</h2>
           <p className="mt-3 text-neutral-700 leading-relaxed">
-            Cette page cible les recherches locales comme “pièces voitures chinoises {page.city}”, “pièces Chery {page.city}”, “pièces MG {page.city}” ou “pare-chocs voiture chinoise {page.city}”. Le but n&apos;est pas de vendre une référence au hasard : CHINAPAL vérifie la pièce, la version et la compatibilité avant de confirmer le devis.
+            {page.deliveryAdvice}
           </p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {page.popularSearches.map((item) => (

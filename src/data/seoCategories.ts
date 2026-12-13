@@ -12,7 +12,7 @@ export const seoCategories: SeoCategory[] = [
   {
     slug: "pare-choc-maroc",
     title: "Pare-choc voiture chinoise Maroc",
-    h1: "Pare-chocs pour voitures chinoises au Maroc",
+    h1: "Comment choisir un pare-chocs pour une voiture chinoise au Maroc ?",
     description:
       "Pare-chocs avant et arrière pour MG, Chery, Geely, Haval, BYD, Jetour, BAIC, JAC et Great Wall. Pièces compatibles, livraison rapide au Maroc, devis WhatsApp.",
     categorySlugs: ["carrosserie"],

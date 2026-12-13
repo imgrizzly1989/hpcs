@@ -17,6 +17,15 @@ import { getProductImage } from "@/lib/productImage";
 import { buildMetadata, productJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
+// Keep established titles for unique items. A catalogue reference distinguishes
+// products that have the same name without assuming a technical difference.
+const nameCounts = new Map<string, number>();
+for (const { name } of products) nameCounts.set(name, (nameCounts.get(name) ?? 0) + 1);
+
+function productHeading(product: (typeof products)[number]) {
+  return nameCounts.get(product.name) === 1 ? product.name : `${product.name} · ${product.reference}`;
+}
+
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
@@ -24,12 +33,16 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const p = getProduct(params.slug);
   if (!p) return buildMetadata({ title: "Produit" });
-  const firstSentence = p.description.split(".")[0] + ".";
+  const title = productHeading(p);
+  const vehicle = p.compatibleVehicles[0];
+  const years = vehicle ? ` ${vehicle.years.join("–")}` : "";
+  const engines = vehicle?.engines.length ? ` (${vehicle.engines.join(" / ")})` : "";
+  const description = `${title}${years}${engines}. Vérification par VIN, devis WhatsApp et livraison au Maroc.`;
   return buildMetadata({
-    title: p.name,
-    description: firstSentence.length <= 108
-      ? `${firstSentence} Prix sur demande via WhatsApp — livraison au Maroc.`
-      : `${p.name} · Réf. ${p.reference}. Vérification par VIN, devis WhatsApp et livraison au Maroc.`,
+    title,
+    description: description.length <= 160
+      ? description
+      : `${title}${years}. Vérifiez la compatibilité par VIN et demandez un devis WhatsApp au Maroc.`,
     path: `/produit/${p.slug}`,
     image: getProductImage(p.name),
   });
@@ -46,6 +59,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
   const crumbLd = breadcrumbJsonLd([
     { name: "Accueil", url: "/" },
     { name: "Boutique", url: "/boutique" },
+    ...(category ? [{ name: category.name, url: `/categorie/${category.slug}` }] : []),
     { name: product.name, url: `/produit/${product.slug}` },
   ]);
 
@@ -74,15 +88,9 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
         <div className="flex flex-col">
           <div className="flex flex-wrap items-center gap-2">
             {product.isNew && <Badge tone="danger">Nouveau</Badge>}
-            {product.category === "carrosserie" && product.stock === 0 ? (
-              <Badge tone="default">
-                <Clock className="mr-1 inline h-3 w-3" /> Sur commande — délai 5-10 jours
-              </Badge>
-            ) : product.stock > 0 ? (
-              <Badge tone="success">En stock</Badge>
-            ) : (
-              <Badge tone="default">Rupture</Badge>
-            )}
+            <Badge tone="default">
+              <Clock className="mr-1 inline h-3 w-3" /> Disponibilité à confirmer
+            </Badge>
             {category && (
               <Link href={`/categorie/${category.slug}`} className="text-xs font-semibold uppercase tracking-widest text-neutral-500 hover:text-brand-red">
                 {category.name}
@@ -90,7 +98,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             )}
           </div>
 
-          <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-brand-charcoal md:text-3xl">{product.name}</h1>
+          <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-brand-charcoal md:text-3xl">{productHeading(product)}</h1>
 
           {/* Carrosserie position row */}
           {product.category === "carrosserie" && (product.position || product.specs["Côté"]) && (
@@ -119,7 +127,8 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
           <div className="mt-6 rounded-2xl bg-neutral-50 border border-neutral-200 p-6">
             <p className="font-display text-2xl font-bold text-brand-charcoal">Prix sur demande</p>
             <p className="mt-1 text-sm text-neutral-600 leading-relaxed">
-              Contactez-nous pour un devis personnalisé selon votre véhicule. Réponse en moins de 24h.
+              Indiquez votre modèle, son année et votre ville pour obtenir un devis.
+              Si la pièce est sur commande, nous vérifions le délai d’approvisionnement.
             </p>
             <div className="mt-5 flex flex-col gap-3">
               <WhatsAppButton
@@ -141,18 +150,18 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             </div>
             <div className="flex items-center gap-2 rounded-xl border border-neutral-200 bg-white p-3 text-xs font-medium text-neutral-700">
               <CheckCircle2 className="h-4 w-4 text-brand-red shrink-0" />
-              {product.category === "carrosserie" ? "Retour garanti si non compatible" : "Vérifié par CHINAPAL"}
+              Photo de la pièce utile pour le devis
             </div>
             <div className="flex items-center gap-2 rounded-xl border border-neutral-200 bg-white p-3 text-xs font-medium text-neutral-700">
               <Truck className="h-4 w-4 text-brand-red shrink-0" />
-              {product.category === "carrosserie" ? "Livraison protégée 24-72h" : "Livraison 24-72h"}
+              Délai de livraison à confirmer selon votre ville
             </div>
           </div>
 
           {/* Compatibility box */}
           <div className="mt-8 rounded-2xl border border-neutral-200 border-l-4 border-l-brand-red bg-white p-5">
-            <h2 className="font-display text-lg font-bold text-brand-charcoal">Véhicules compatibles</h2>
-            <div className="mt-3 overflow-hidden rounded-xl border border-neutral-200">
+            <h2 className="font-display text-lg font-bold text-brand-charcoal">Compatibilité à vérifier par VIN</h2>
+            <div className="mt-3 overflow-x-auto rounded-xl border border-neutral-200">
               <table className="w-full text-sm">
                 <thead className="bg-neutral-50 text-xs uppercase tracking-widest text-neutral-500">
                   <tr>

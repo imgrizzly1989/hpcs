@@ -20,7 +20,6 @@ export const metadata: Metadata = {
   },
   description: "Pièces de rechange pour voitures, utilitaires et poids lourds de marques chinoises au Maroc. Shacman, HOWO, Dongfeng, DFSK, Chery et BYD. Devis par VIN.",
   metadataBase: new URL(getSiteUrl()),
-  alternates: { canonical: "/" },
   openGraph: {
     title: "CHINAPAL — Pièces pour voitures chinoises au Maroc",
     description: "Pièces Chery, Geely, MG, Haval, BYD, JAC et DFSK au Maroc. Vérification VIN, devis WhatsApp et livraison nationale depuis Casablanca.",

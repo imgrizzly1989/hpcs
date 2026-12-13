@@ -119,7 +119,9 @@ export default function PiecesSeoPage({ params }: { params: { slug: string } }) 
           <p className="text-sm text-neutral-700">• Livraison nationale avec emballage adapté aux pièces sensibles.</p>
         </div>
         <a
-          href={buildWhatsAppLink({ message: `Bonjour CHINAPAL, je cherche ${page.h1.toLowerCase()} pour mon véhicule au Maroc.` })}
+          href={buildWhatsAppLink({ message: page.slug === "pare-choc-maroc"
+            ? "Bonjour CHINAPAL, je cherche un pare-chocs. Je peux envoyer une photo du véhicule et préciser la présence de capteurs."
+            : `Bonjour CHINAPAL, je cherche ${page.h1.toLowerCase()} pour mon véhicule au Maroc.` })}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-bold text-white hover:bg-[#1ebe57]"

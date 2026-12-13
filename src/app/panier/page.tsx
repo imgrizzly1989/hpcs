@@ -4,9 +4,8 @@ import Image from "next/image";
 import { getProductImage } from "@/lib/productImage";
 import { Minus, Plus, Trash2, MessageCircle, Package } from "lucide-react";
 import { useCart } from "@/store/cartStore";
-import { Button } from "@/components/ui/Button";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { buildCartWhatsAppLink } from "@/lib/whatsapp";
+import { prepareCartQuote } from "@/lib/whatsapp";
 
 function PartThumbnail({ name }: { name: string }) {
   const image = getProductImage(name);
@@ -26,18 +25,18 @@ export default function CartPage() {
   const setQty = useCart((s) => s.setQty);
   const remove = useCart((s) => s.remove);
 
-  const waHref = buildCartWhatsAppLink(items);
+  const { href: waHref } = prepareCartQuote(items);
 
   return (
     <div className="mx-auto max-w-7xl px-4 md:px-6 py-8 md:py-12">
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Ma demande de devis" }]} />
       <h1 className="mt-4 font-display text-3xl md:text-4xl font-bold tracking-tight text-brand-charcoal">Ma demande de devis</h1>
-      <p className="mt-2 text-neutral-600 leading-relaxed">Préparez la liste de pièces souhaitées, puis envoyez-la en 1 clic sur WhatsApp.</p>
+      <p className="mt-2 text-neutral-600 leading-relaxed">Vérifiez les références et les quantités avant de demander un devis.</p>
 
       {items.length === 0 ? (
         <div className="mt-8 rounded-3xl border border-dashed border-neutral-300 bg-neutral-50 p-12 text-center">
           <p className="text-neutral-600">Votre demande est vide.</p>
-          <Link href="/boutique" className="mt-4 inline-block"><Button>Parcourir la boutique</Button></Link>
+          <Link href="/boutique" className="mt-4 inline-block rounded-xl bg-brand-red px-5 py-3 font-semibold text-white">Parcourir la boutique</Link>
         </div>
       ) : (
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
@@ -65,7 +64,9 @@ export default function CartPage() {
           <aside className="rounded-2xl border border-neutral-200 bg-white p-6 h-fit lg:sticky lg:top-28">
             <h2 className="font-display text-lg font-bold text-brand-charcoal">Envoyer ma demande</h2>
             <p className="mt-2 text-sm text-neutral-600 leading-relaxed">
-              Nous vous contactons pour confirmer votre devis par WhatsApp — disponibilité, prix et livraison en moins de 24h.
+              {waHref
+                ? "Le message reprend votre liste de pièces. Pour l’envoyer, confirmez dans WhatsApp."
+                : "La liste est trop longue pour un lien prérempli. À l’étape suivante, vous pourrez copier le message complet dans WhatsApp."}
             </p>
             <div className="mt-4 text-sm">
               <div className="flex justify-between text-neutral-600">
@@ -73,14 +74,14 @@ export default function CartPage() {
                 <span className="font-semibold text-brand-charcoal">{items.reduce((a, b) => a + b.quantity, 0)}</span>
               </div>
             </div>
-            <a href={waHref} target="_blank" rel="noopener noreferrer" className="mt-5 block">
-              <Button variant="whatsapp" size="lg" className="w-full" type="button">
-                <MessageCircle className="h-5 w-5" />
+            {waHref && (
+              <a href={waHref} target="_blank" rel="noopener noreferrer" className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-green-700 px-4 py-3 text-center font-semibold text-white hover:bg-green-800">
+                <MessageCircle className="h-5 w-5 shrink-0" />
                 Envoyer ma demande sur WhatsApp
-              </Button>
-            </a>
-            <Link href="/checkout" className="mt-3 block text-center text-xs font-semibold text-neutral-600 hover:text-brand-red">
-              Ou faire ma demande par formulaire →
+              </a>
+            )}
+            <Link href="/checkout" className="mt-4 block text-center text-sm font-semibold underline hover:text-brand-red">
+              {waHref ? "Préciser mon véhicule ou ma ville avant l’envoi" : "Préparer le message à copier"}
             </Link>
             <Link href="/boutique" className="mt-2 block text-center text-xs font-semibold text-neutral-500 hover:text-brand-red">
               Continuer mes recherches

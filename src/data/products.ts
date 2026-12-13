@@ -395,7 +395,7 @@ const _products = [
   {
     id: "p-154", slug: "plaquettes-frein-avant-song", name: "Plaquettes de frein avant BYD Song Plus",
     reference: "HPCS-FRE-023", category: "freinage",
-    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
+    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song-plus", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
     price: 0, stock: 13,
     description: "Plaquettes de frein avant compatible BYD Song Plus 2020-2024 (1.5T / Hybride). Référence CHINAPAL sélectionnée pour offrir des performances équivalentes à la pièce d'origine, conforme aux spécifications constructeur. Installation recommandée en atelier avec rodage progressif.",
     specs: {
@@ -412,7 +412,7 @@ const _products = [
   {
     id: "p-162", slug: "disques-frein-arriere-song", name: "Disques de frein arrière (paire) BYD Song Plus",
     reference: "HPCS-FRE-024", category: "freinage",
-    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
+    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song-plus", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
     price: 0, stock: 12,
     description: "Disques de frein arrière (paire) compatible BYD Song Plus 2020-2024 (1.5T / Hybride). Référence CHINAPAL sélectionnée pour offrir des performances équivalentes à la pièce d'origine, conforme aux spécifications constructeur. Installation recommandée en atelier avec rodage progressif.",
     specs: {
@@ -1414,7 +1414,7 @@ const _products = [
   {
     id: "p-155", slug: "filtre-huile-song", name: "Filtre à huile BYD Song Plus",
     reference: "HPCS-FIL-054", category: "filtration",
-    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
+    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song-plus", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
     price: 0, stock: 16,
     description: "Filtre à huile compatible BYD Song Plus 2020-2024 (1.5T / Hybride). Référence CHINAPAL sélectionnée pour offrir des performances équivalentes à la pièce d'origine, conforme aux spécifications constructeur. À remplacer à chaque entretien périodique pour préserver votre moteur.",
     specs: {
@@ -1430,7 +1430,7 @@ const _products = [
   {
     id: "p-156", slug: "filtre-air-moteur-song", name: "Filtre à air moteur BYD Song Plus",
     reference: "HPCS-FIL-055", category: "filtration",
-    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
+    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song-plus", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
     price: 0, stock: 26,
     description: "Filtre à air moteur compatible BYD Song Plus 2020-2024 (1.5T / Hybride). Référence CHINAPAL sélectionnée pour offrir des performances équivalentes à la pièce d'origine, conforme aux spécifications constructeur. À remplacer à chaque entretien périodique pour préserver votre moteur.",
     specs: {
@@ -1446,7 +1446,7 @@ const _products = [
   {
     id: "p-157", slug: "filtre-habitacle-song", name: "Filtre d'habitacle BYD Song Plus",
     reference: "HPCS-FIL-056", category: "filtration",
-    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
+    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song-plus", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
     price: 0, stock: 33,
     description: "Filtre d'habitacle compatible BYD Song Plus 2020-2024 (1.5T / Hybride). Référence CHINAPAL sélectionnée pour offrir des performances équivalentes à la pièce d'origine, conforme aux spécifications constructeur. À remplacer à chaque entretien périodique pour préserver votre moteur.",
     specs: {
@@ -1455,38 +1455,6 @@ const _products = [
     "Marque compatible": "BYD",
     "Modèle": "BYD Song Plus",
     "Années": "2020-2024",
-    "Garantie": "12 mois",
-    "Origine": "Chine / qualité OEM équivalente"
-    },
-  },
-  {
-    id: "p-164", slug: "filtre-huile-atto-3", name: "Filtre à huile BYD Atto 3",
-    reference: "HPCS-FIL-057", category: "filtration",
-    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "atto-3", years: [2022, 2024], engines: ["Électrique"] }],
-    price: 0, stock: 27,
-    description: "Filtre à huile compatible BYD Atto 3 2022-2024 (Électrique). Référence CHINAPAL sélectionnée pour offrir des performances équivalentes à la pièce d'origine, conforme aux spécifications constructeur. À remplacer à chaque entretien périodique pour préserver votre moteur.",
-    specs: {
-    "Référence CHINAPAL": "HPCS-FIL-057",
-    "Type": "Filtre à huile haute efficacité",
-    "Marque compatible": "BYD",
-    "Modèle": "BYD Atto 3",
-    "Années": "2022-2024",
-    "Garantie": "12 mois",
-    "Origine": "Chine / qualité OEM équivalente"
-    },
-  },
-  {
-    id: "p-165", slug: "filtre-air-moteur-atto-3", name: "Filtre à air moteur BYD Atto 3",
-    reference: "HPCS-FIL-058", category: "filtration",
-    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "atto-3", years: [2022, 2024], engines: ["Électrique"] }],
-    price: 0, stock: 20,
-    description: "Filtre à air moteur compatible BYD Atto 3 2022-2024 (Électrique). Référence CHINAPAL sélectionnée pour offrir des performances équivalentes à la pièce d'origine, conforme aux spécifications constructeur. À remplacer à chaque entretien périodique pour préserver votre moteur.",
-    specs: {
-    "Référence CHINAPAL": "HPCS-FIL-058",
-    "Type": "Filtre à air plissé",
-    "Marque compatible": "BYD",
-    "Modèle": "BYD Atto 3",
-    "Années": "2022-2024",
     "Garantie": "12 mois",
     "Origine": "Chine / qualité OEM équivalente"
     },
@@ -2199,7 +2167,7 @@ const _products = [
   {
     id: "p-158", slug: "bougies-allumage-song", name: "Bougies d'allumage (jeu de 4) BYD Song Plus",
     reference: "HPCS-ELE-028", category: "electricite",
-    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
+    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song-plus", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
     price: 0, stock: 39,
     description: "Bougies d'allumage (jeu de 4) compatible BYD Song Plus 2020-2024 (1.5T / Hybride). Référence CHINAPAL sélectionnée pour offrir des performances équivalentes à la pièce d'origine, conforme aux spécifications constructeur. Composant testé avant expédition. Compatibilité vérifiée par VIN.",
     specs: {
@@ -2208,22 +2176,6 @@ const _products = [
     "Marque compatible": "BYD",
     "Modèle": "BYD Song Plus",
     "Années": "2020-2024",
-    "Garantie": "12 mois",
-    "Origine": "Chine / qualité OEM équivalente"
-    },
-  },
-  {
-    id: "p-167", slug: "bougies-allumage-atto-3", name: "Bougies d'allumage (jeu de 4) BYD Atto 3",
-    reference: "HPCS-ELE-029", category: "electricite",
-    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "atto-3", years: [2022, 2024], engines: ["Électrique"] }],
-    price: 0, stock: 27,
-    description: "Bougies d'allumage (jeu de 4) compatible BYD Atto 3 2022-2024 (Électrique). Référence CHINAPAL sélectionnée pour offrir des performances équivalentes à la pièce d'origine, conforme aux spécifications constructeur. Composant testé avant expédition. Compatibilité vérifiée par VIN.",
-    specs: {
-    "Référence CHINAPAL": "HPCS-ELE-029",
-    "Type": "Bougies iridium",
-    "Marque compatible": "BYD",
-    "Modèle": "BYD Atto 3",
-    "Années": "2022-2024",
     "Garantie": "12 mois",
     "Origine": "Chine / qualité OEM équivalente"
     },
@@ -2731,7 +2683,7 @@ const _products = [
   {
     id: "p-159", slug: "amortisseur-avant-song", name: "Amortisseur avant BYD Song Plus",
     reference: "HPCS-SUS-025", category: "suspension",
-    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
+    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song-plus", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
     price: 0, stock: 35,
     description: "Amortisseur avant compatible BYD Song Plus 2020-2024 (1.5T / Hybride). Référence CHINAPAL sélectionnée pour offrir des performances équivalentes à la pièce d'origine, conforme aux spécifications constructeur. Remplacement par paire conseillé pour un comportement équilibré.",
     specs: {
@@ -3214,22 +3166,6 @@ const _products = [
     },
   },
   {
-    id: "p-171", slug: "kit-courroie-distribution-atto-3", name: "Kit courroie de distribution BYD Atto 3",
-    reference: "HPCS-MOT-008", category: "moteur",
-    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "atto-3", years: [2022, 2024], engines: ["Électrique"] }],
-    price: 0, stock: 12,
-    description: "Kit courroie de distribution compatible BYD Atto 3 2022-2024 (Électrique). Référence CHINAPAL sélectionnée pour offrir des performances équivalentes à la pièce d'origine, conforme aux spécifications constructeur. Pose en atelier conseillée, couple de serrage constructeur à respecter.",
-    specs: {
-    "Référence CHINAPAL": "HPCS-MOT-008",
-    "Type": "Kit distribution (courroie + galets)",
-    "Marque compatible": "BYD",
-    "Modèle": "BYD Atto 3",
-    "Années": "2022-2024",
-    "Garantie": "12 mois",
-    "Origine": "Chine / qualité OEM équivalente"
-    },
-  },
-  {
     id: "p-189", slug: "kit-courroie-distribution-js4", name: "Kit courroie de distribution JAC JS4",
     reference: "HPCS-MOT-009", category: "moteur",
     compatibleVehicles: [{ brandSlug: "jac", modelSlug: "js4", years: [2019, 2024], engines: ["1.5L", "1.5T"] }],
@@ -3508,7 +3444,7 @@ const _products = [
   {
     id: "p-160", slug: "retroviseur-droit-song", name: "Rétroviseur extérieur droit BYD Song Plus",
     reference: "HPCS-CAR-002", category: "carrosserie",
-    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
+    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song-plus", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
     price: 0, stock: 11,
     description: "Rétroviseur extérieur droit compatible BYD Song Plus 2020-2024 (1.5T / Hybride). Référence CHINAPAL sélectionnée pour offrir des performances équivalentes à la pièce d'origine, conforme aux spécifications constructeur. Installation facile avec notice. Support technique HPCS disponible sur WhatsApp.",
     specs: {
@@ -3542,7 +3478,7 @@ const _products = [
   {
     id: "p-161", slug: "tapis-sol-song", name: "Tapis de sol (jeu 4) BYD Song Plus",
     reference: "HPCS-ACC-002", category: "accessoires",
-    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
+    compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song-plus", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
     price: 0, stock: 28,
     description: "Tapis de sol (jeu 4) compatible BYD Song Plus 2020-2024 (1.5T / Hybride). Référence CHINAPAL sélectionnée pour offrir des performances équivalentes à la pièce d'origine, conforme aux spécifications constructeur. Installation facile avec notice. Support technique HPCS disponible sur WhatsApp.",
     specs: {
@@ -10055,12 +9991,12 @@ const _products = [
   },
   {
     id: "p-725", slug: "capot-moteur-dongfeng-ax7", name: "Capot moteur Dongfeng AX7",
-    reference: "HPCS-CRTL-097", category: "carrosserie", subcategory: "tolerie", position: "Avant",
+    reference: "HPCS-CRTL-097-P725", category: "carrosserie", subcategory: "tolerie", position: "Avant",
     compatibleVehicles: [{ brandSlug: "dongfeng", modelSlug: "ax7", years: [2019, 2024], engines: ["1.6T", "2.0T"] }],
     price: 0, stock: 24,
     description: "Capot moteur (Avant) compatible Dongfeng AX7 2019-2024 (1.6T / 2.0T). Pièce de carrosserie type OEM équivalent — pose recommandée en atelier, compatibilité et référence exacte à confirmer avec votre VIN avant commande.",
     specs: {
-    "Référence CHINAPAL": "HPCS-CRTL-097",
+    "Référence CHINAPAL": "HPCS-CRTL-097-P725",
     "Position": "Avant",
     "Côté": "—",
     "Marque compatible": "Dongfeng",
@@ -10072,12 +10008,12 @@ const _products = [
   },
   {
     id: "p-726", slug: "aile-avant-gauche-dongfeng-ax7", name: "Aile avant gauche Dongfeng AX7",
-    reference: "HPCS-CRTL-098", category: "carrosserie", subcategory: "tolerie", position: "Avant Gauche",
+    reference: "HPCS-CRTL-098-P726", category: "carrosserie", subcategory: "tolerie", position: "Avant Gauche",
     compatibleVehicles: [{ brandSlug: "dongfeng", modelSlug: "ax7", years: [2019, 2024], engines: ["1.6T", "2.0T"] }],
     price: 0, stock: 21,
     description: "Aile avant gauche (Avant Gauche) compatible Dongfeng AX7 2019-2024 (1.6T / 2.0T). Pièce de carrosserie type OEM équivalent — pose recommandée en atelier, compatibilité et référence exacte à confirmer avec votre VIN avant commande.",
     specs: {
-    "Référence CHINAPAL": "HPCS-CRTL-098",
+    "Référence CHINAPAL": "HPCS-CRTL-098-P726",
     "Position": "Avant Gauche",
     "Côté": "Gauche",
     "Marque compatible": "Dongfeng",
@@ -10089,12 +10025,12 @@ const _products = [
   },
   {
     id: "p-727", slug: "aile-avant-droite-dongfeng-ax7", name: "Aile avant droite Dongfeng AX7",
-    reference: "HPCS-CRTL-099", category: "carrosserie", subcategory: "tolerie", position: "Avant Droit",
+    reference: "HPCS-CRTL-099-P727", category: "carrosserie", subcategory: "tolerie", position: "Avant Droit",
     compatibleVehicles: [{ brandSlug: "dongfeng", modelSlug: "ax7", years: [2019, 2024], engines: ["1.6T", "2.0T"] }],
     price: 0, stock: 20,
     description: "Aile avant droite (Avant Droit) compatible Dongfeng AX7 2019-2024 (1.6T / 2.0T). Pièce de carrosserie type OEM équivalent — pose recommandée en atelier, compatibilité et référence exacte à confirmer avec votre VIN avant commande.",
     specs: {
-    "Référence CHINAPAL": "HPCS-CRTL-099",
+    "Référence CHINAPAL": "HPCS-CRTL-099-P727",
     "Position": "Avant Droit",
     "Côté": "Droit",
     "Marque compatible": "Dongfeng",
@@ -10208,12 +10144,12 @@ const _products = [
   },
   {
     id: "p-734", slug: "moulure-porte-laterale-dongfeng-ax7", name: "Moulure de porte latérale Dongfeng AX7",
-    reference: "HPCS-CRGR-013", category: "carrosserie", subcategory: "garnitures", position: "Latéral",
+    reference: "HPCS-CRGR-013-P734", category: "carrosserie", subcategory: "garnitures", position: "Latéral",
     compatibleVehicles: [{ brandSlug: "dongfeng", modelSlug: "ax7", years: [2019, 2024], engines: ["1.6T", "2.0T"] }],
     price: 0, stock: 22,
     description: "Moulure de porte latérale (Latéral) compatible Dongfeng AX7 2019-2024 (1.6T / 2.0T). Pièce de carrosserie type OEM équivalent — pose recommandée en atelier, compatibilité et référence exacte à confirmer avec votre VIN avant commande.",
     specs: {
-    "Référence CHINAPAL": "HPCS-CRGR-013",
+    "Référence CHINAPAL": "HPCS-CRGR-013-P734",
     "Position": "Latéral",
     "Côté": "—",
     "Marque compatible": "Dongfeng",
@@ -10225,12 +10161,12 @@ const _products = [
   },
   {
     id: "p-735", slug: "garniture-aile-dongfeng-ax7", name: "Garniture d'aile Dongfeng AX7",
-    reference: "HPCS-CRGR-014", category: "carrosserie", subcategory: "garnitures", position: "Latéral",
+    reference: "HPCS-CRGR-014-P735", category: "carrosserie", subcategory: "garnitures", position: "Latéral",
     compatibleVehicles: [{ brandSlug: "dongfeng", modelSlug: "ax7", years: [2019, 2024], engines: ["1.6T", "2.0T"] }],
     price: 0, stock: 14,
     description: "Garniture d'aile (Latéral) compatible Dongfeng AX7 2019-2024 (1.6T / 2.0T). Pièce de carrosserie type OEM équivalent — pose recommandée en atelier, compatibilité et référence exacte à confirmer avec votre VIN avant commande.",
     specs: {
-    "Référence CHINAPAL": "HPCS-CRGR-014",
+    "Référence CHINAPAL": "HPCS-CRGR-014-P735",
     "Position": "Latéral",
     "Côté": "—",
     "Marque compatible": "Dongfeng",
@@ -10923,12 +10859,12 @@ const _products = [
   },
   {
     id: "p-776", slug: "moulure-porte-laterale-dongfeng-mage", name: "Moulure de porte latérale Dongfeng Mage",
-    reference: "HPCS-CRGR-015", category: "carrosserie", subcategory: "garnitures", position: "Latéral",
+    reference: "HPCS-CRGR-015-P776", category: "carrosserie", subcategory: "garnitures", position: "Latéral",
     compatibleVehicles: [{ brandSlug: "dongfeng", modelSlug: "mage", years: [2022, 2024], engines: ["1.5T", "2.0T"] }],
     price: 0, stock: 18,
     description: "Moulure de porte latérale (Latéral) compatible Dongfeng Mage 2022-2024 (1.5T / 2.0T). Pièce de carrosserie type OEM équivalent — pose recommandée en atelier, compatibilité et référence exacte à confirmer avec votre VIN avant commande.",
     specs: {
-    "Référence CHINAPAL": "HPCS-CRGR-015",
+    "Référence CHINAPAL": "HPCS-CRGR-015-P776",
     "Position": "Latéral",
     "Côté": "—",
     "Marque compatible": "Dongfeng",
@@ -26678,12 +26614,12 @@ const _products = [
   },
   {
     id: "p-651", slug: "garniture-aile-byd-seal-u", name: "Garniture d'aile BYD Seal U",
-    reference: "HPCS-CRGR-013", category: "carrosserie", subcategory: "garnitures", position: "Latéral",
+    reference: "HPCS-CRGR-013-P651", category: "carrosserie", subcategory: "garnitures", position: "Latéral",
     compatibleVehicles: [{ brandSlug: "byd", modelSlug: "seal-u", years: [2023, 2024], engines: ["Électrique", "Hybride"] }],
     price: 0, stock: 14,
     description: "Garniture d'aile (Latéral) compatible BYD Seal U 2023-2024 (Électrique / Hybride). Pièce de carrosserie type OEM équivalent — pose recommandée en atelier, compatibilité et référence exacte à confirmer avec votre VIN avant commande.",
     specs: {
-    "Référence CHINAPAL": "HPCS-CRGR-013",
+    "Référence CHINAPAL": "HPCS-CRGR-013-P651",
     "Position": "Latéral",
     "Côté": "—",
     "Marque compatible": "BYD",
@@ -27325,12 +27261,12 @@ const _products = [
   },
   {
     id: "p-689", slug: "porte-arriere-droite-byd-song-plus", name: "Porte arrière droite BYD Song Plus",
-    reference: "HPCS-CRTL-097", category: "carrosserie", subcategory: "tolerie", position: "Arrière Droit",
+    reference: "HPCS-CRTL-097-P689", category: "carrosserie", subcategory: "tolerie", position: "Arrière Droit",
     compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song-plus", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
     price: 0, stock: 0,
     description: "Porte arrière droite (Arrière Droit) compatible BYD Song Plus 2020-2024 (1.5T / Hybride). Pièce de carrosserie type OEM équivalent — pose recommandée en atelier, compatibilité et référence exacte à confirmer avec votre VIN avant commande.",
     specs: {
-    "Référence CHINAPAL": "HPCS-CRTL-097",
+    "Référence CHINAPAL": "HPCS-CRTL-097-P689",
     "Position": "Arrière Droit",
     "Côté": "Droit",
     "Marque compatible": "BYD",
@@ -27342,12 +27278,12 @@ const _products = [
   },
   {
     id: "p-690", slug: "poignee-porte-exterieure-byd-song-plus", name: "Poignée de porte extérieure BYD Song Plus",
-    reference: "HPCS-CRTL-098", category: "carrosserie", subcategory: "tolerie",
+    reference: "HPCS-CRTL-098-P690", category: "carrosserie", subcategory: "tolerie",
     compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song-plus", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
     price: 0, stock: 11,
     description: "Poignée de porte extérieure compatible BYD Song Plus 2020-2024 (1.5T / Hybride). Pièce de carrosserie type OEM équivalent — pose recommandée en atelier, compatibilité et référence exacte à confirmer avec votre VIN avant commande.",
     specs: {
-    "Référence CHINAPAL": "HPCS-CRTL-098",
+    "Référence CHINAPAL": "HPCS-CRTL-098-P690",
     "Position": "—",
     "Côté": "—",
     "Marque compatible": "BYD",
@@ -27359,12 +27295,12 @@ const _products = [
   },
   {
     id: "p-691", slug: "hayon-arriere-byd-song-plus", name: "Hayon arrière BYD Song Plus",
-    reference: "HPCS-CRTL-099", category: "carrosserie", subcategory: "tolerie", position: "Arrière",
+    reference: "HPCS-CRTL-099-P691", category: "carrosserie", subcategory: "tolerie", position: "Arrière",
     compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song-plus", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
     price: 0, stock: 23,
     description: "Hayon arrière (Arrière) compatible BYD Song Plus 2020-2024 (1.5T / Hybride). Pièce de carrosserie type OEM équivalent — pose recommandée en atelier, compatibilité et référence exacte à confirmer avec votre VIN avant commande.",
     specs: {
-    "Référence CHINAPAL": "HPCS-CRTL-099",
+    "Référence CHINAPAL": "HPCS-CRTL-099-P691",
     "Position": "Arrière",
     "Côté": "—",
     "Marque compatible": "BYD",
@@ -27376,12 +27312,12 @@ const _products = [
   },
   {
     id: "p-692", slug: "moulure-porte-laterale-byd-song-plus", name: "Moulure de porte latérale BYD Song Plus",
-    reference: "HPCS-CRGR-014", category: "carrosserie", subcategory: "garnitures", position: "Latéral",
+    reference: "HPCS-CRGR-014-P692", category: "carrosserie", subcategory: "garnitures", position: "Latéral",
     compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song-plus", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
     price: 0, stock: 22,
     description: "Moulure de porte latérale (Latéral) compatible BYD Song Plus 2020-2024 (1.5T / Hybride). Pièce de carrosserie type OEM équivalent — pose recommandée en atelier, compatibilité et référence exacte à confirmer avec votre VIN avant commande.",
     specs: {
-    "Référence CHINAPAL": "HPCS-CRGR-014",
+    "Référence CHINAPAL": "HPCS-CRGR-014-P692",
     "Position": "Latéral",
     "Côté": "—",
     "Marque compatible": "BYD",
@@ -27393,12 +27329,12 @@ const _products = [
   },
   {
     id: "p-693", slug: "garniture-aile-byd-song-plus", name: "Garniture d'aile BYD Song Plus",
-    reference: "HPCS-CRGR-015", category: "carrosserie", subcategory: "garnitures", position: "Latéral",
+    reference: "HPCS-CRGR-015-P693", category: "carrosserie", subcategory: "garnitures", position: "Latéral",
     compatibleVehicles: [{ brandSlug: "byd", modelSlug: "song-plus", years: [2020, 2024], engines: ["1.5T", "Hybride"] }],
     price: 0, stock: 0,
     description: "Garniture d'aile (Latéral) compatible BYD Song Plus 2020-2024 (1.5T / Hybride). Pièce de carrosserie type OEM équivalent — pose recommandée en atelier, compatibilité et référence exacte à confirmer avec votre VIN avant commande.",
     specs: {
-    "Référence CHINAPAL": "HPCS-CRGR-015",
+    "Référence CHINAPAL": "HPCS-CRGR-015-P693",
     "Position": "Latéral",
     "Côté": "—",
     "Marque compatible": "BYD",
@@ -27563,5 +27499,38 @@ const _products = [
   },
 ];
 
-export const products = _products as unknown as Product[];
+// These generated entries are enquiry references. Do not publish placeholder
+// material, warranty or OEM claims as supplier specifications, including in JSON-LD.
+const fitmentAdvice: Record<string, string> = {
+  freinage: "Indiquez l’essieu concerné et, si possible, la référence du disque ou des plaquettes en place.",
+  filtration: "Relevez la référence sur le filtre en place et, si elle est illisible, indiquez ses dimensions.",
+  electricite: "Joignez une photo de l’étiquette et du connecteur pour identifier le branchement.",
+  suspension: "Précisez le côté et l’essieu concernés. Une photo des points de fixation aide à distinguer les montages.",
+  eclairage: "Photographiez l’étiquette au dos de l’optique et son connecteur. Précisez le type d’éclairage si vous le connaissez.",
+  moteur: "Indiquez le code moteur et la référence de la pièce déposée si vous les connaissez.",
+  refroidissement: "Une photo des raccords et de leur orientation permet de comparer les versions.",
+  climatisation: "Joignez une photo de l’étiquette et des raccords de la pièce en place.",
+  "pare-chocs": "Une vue de la zone endommagée aide à repérer les fixations, les découpes et les éventuels capteurs.",
+  "phares-feux": "Montrez l’optique sur le véhicule et ses pattes de fixation. Précisez le côté dans le sens de la marche.",
+  retroviseurs: "Précisez le côté et les options du rétroviseur, par exemple le rabattement électrique ou le clignotant.",
+  carrosserie: "Précisez le côté dans le sens de la marche et joignez une photo de la pièce montée sur le véhicule.",
+  calandre: "Une photo de face permet de comparer le contour, les fixations et l’emplacement des équipements.",
+  tolerie: "Photographiez le panneau et le contour de ses ouvertures pour identifier la version de carrosserie.",
+  garnitures: "Montrez la finition, la forme et les points de fixation de la garniture recherchée.",
+  "essuie-glaces": "Indiquez la zone concernée et joignez une photo du montage et des dimensions de la pièce.",
+  accessoires: "Une vue de la zone à équiper et de ses fixations permet de comparer les versions.",
+};
+
+function catalogueEntry(part: Product): Product {
+  const specs = { ...part.specs };
+  delete specs["Garantie"];
+  delete specs["Origine"];
+  delete specs["Type"];
+  const years = specs["Années"];
+  const advice = fitmentAdvice[part.subcategory ?? part.category] ?? "Joignez une photo de la pièce en place.";
+  const description = `${part.name} (${years}). Pour vérifier la référence CHINAPAL ${part.reference}, envoyez le VIN du véhicule. ${advice}`;
+  return { ...part, description, specs };
+}
+
+export const products = (_products as unknown as Product[]).map(catalogueEntry);
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);

@@ -5,8 +5,8 @@ export const vehicles: BrandVehicles[] = [
   {
     brandSlug: "chery",
     models: [
-      { slug: "tiggo-2-pro", name: "Tiggo 2 Pro", yearStart: 2019, engines: ["1.5L MPI"] },
-      { slug: "tiggo-4-pro", name: "Tiggo 4 Pro", yearStart: 2020, engines: ["1.5L MPI", "1.5T"] },
+      { slug: "tiggo-2-pro", name: "Tiggo 2 Pro", yearStart: 2019, engines: ["1.5L"] },
+      { slug: "tiggo-4-pro", name: "Tiggo 4 Pro", yearStart: 2020, engines: ["1.5L", "1.5T"] },
       { slug: "tiggo-7-pro", name: "Tiggo 7 Pro", yearStart: 2020, engines: ["1.5T", "1.6T"] },
       { slug: "tiggo-8-pro", name: "Tiggo 8 Pro", yearStart: 2019, engines: ["1.6T", "2.0T"] },
       { slug: "arrizo-5", name: "Arrizo 5", yearStart: 2018, engines: ["1.5L", "1.5T"] },
@@ -49,7 +49,7 @@ export const vehicles: BrandVehicles[] = [
     models: [
       { slug: "wingle", name: "Wingle 5/7", yearStart: 2014, engines: ["2.0L Diesel", "2.4L"] },
       { slug: "poer", name: "Poer", yearStart: 2019, engines: ["2.0T Diesel", "2.0T"] },
-      { slug: "steed", name: "Steed", yearStart: 2015, engines: ["2.4L", "2.0L Diesel"] },
+      { slug: "steed", name: "Steed", yearStart: 2014, engines: ["2.4L", "2.0L Diesel"] },
     ],
   },
   {

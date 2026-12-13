@@ -12,7 +12,7 @@ export function ProductGrid({ products }: { products: Product[] }) {
         <PackageX className="mx-auto h-12 w-12 text-neutral-400" />
         <h3 className="mt-4 font-display text-xl font-bold text-brand-charcoal">Aucune pièce trouvée</h3>
         <p className="mt-2 text-sm text-neutral-600 max-w-md mx-auto leading-relaxed">
-          Nous n&apos;avons pas encore cette référence en stock — mais nous pouvons la commander pour vous.
+          Aucun résultat pour ces critères. Envoyez la référence ou le VIN pour une recherche personnalisée.
         </p>
         <a
           href={buildWhatsAppLink({ message: msg })}

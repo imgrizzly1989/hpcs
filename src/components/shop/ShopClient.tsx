@@ -4,7 +4,7 @@ import { SlidersHorizontal, X } from "lucide-react";
 import { brands } from "@/data/brands";
 import { categories, carrosserieSubcategories } from "@/data/categories";
 import { vehicles } from "@/data/vehicles";
-import { products as allProducts } from "@/data/products";
+import { PAGE_SIZE, type ShopScope } from "./shop";
 import { Select } from "@/components/ui/Select";
 import { ProductGrid } from "./ProductGrid";
 import { cn } from "@/lib/cn";
@@ -12,27 +12,39 @@ import type { Product } from "@/types";
 
 type Sort = "relevance" | "newest" | "nameAsc" | "nameDesc";
 type PositionFilter = "all" | "avant" | "arriere" | "gauche" | "droit";
-const PAGE_SIZE = 36;
 
-interface Props {
-  initialCategory?: string;
-  initialBrand?: string;
-  initialSubcategory?: string;
-  baseProducts?: Product[];
+interface Props extends ShopScope {
+  pageProducts: Product[];
+  productIds: string[];
+  counts: Record<"categories" | "brands" | "subs", Record<string, number>>;
+  children: React.ReactNode;
 }
 
-export function ShopClient({ initialCategory, initialBrand, initialSubcategory, baseProducts }: Props) {
-  const base = baseProducts ?? allProducts;
+export function ShopClient({ initialCategory, initialBrand, initialSubcategory, pageProducts, productIds, counts, children }: Props) {
+  const [catalogue, setCatalogue] = useState<Product[] | null>(null);
+  const [failed, setFailed] = useState(false);
   const [selCats, setSelCats] = useState<string[]>(initialCategory ? [initialCategory] : []);
   const [selBrands, setSelBrands] = useState<string[]>(initialBrand ? [initialBrand] : []);
   const [selModels, setSelModels] = useState<string[]>([]);
   const [selSub, setSelSub] = useState<string>(initialSubcategory ?? "");
   const [position, setPosition] = useState<PositionFilter>("all");
-  const [inStockOnly, setInStockOnly] = useState(false);
   const [sort, setSort] = useState<Sort>("relevance");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
+  const browsing = sort === "relevance" && position === "all" && !selModels.length &&
+    selCats.join(",") === (initialCategory ?? "") && selBrands.join(",") === (initialBrand ?? "") &&
+    selSub === (initialSubcategory ?? "");
+  const needsCatalogue = !browsing && productIds.length > pageProducts.length && !catalogue;
+  useEffect(() => {
+    if (!needsCatalogue) return;
+    const ids = new Set(productIds);
+    import("@/data/products")
+      .then(({ products }) => setCatalogue(products.filter((p) => ids.has(p.id))))
+      .catch(() => setFailed(true));
+  }, [needsCatalogue, productIds]);
+
+  const base = catalogue ?? pageProducts;
   const carrosserieSelected = selCats.length === 1 && selCats[0] === "carrosserie";
 
   const availableModels = useMemo(() => {
@@ -41,27 +53,28 @@ export function ShopClient({ initialCategory, initialBrand, initialSubcategory, 
   }, [selBrands]);
 
   const catCounts = useMemo(() => {
+    if (browsing) return counts.categories;
     const map: Record<string, number> = {};
     for (const p of base) {
       if (selBrands.length && !p.compatibleVehicles.some((v) => selBrands.includes(v.brandSlug))) continue;
-      if (inStockOnly && p.stock === 0) continue;
       map[p.category] = (map[p.category] || 0) + 1;
     }
     return map;
-  }, [base, selBrands, inStockOnly]);
+  }, [base, browsing, counts, selBrands]);
 
   const brandCounts = useMemo(() => {
+    if (browsing) return counts.brands;
     const map: Record<string, number> = {};
     for (const p of base) {
       if (selCats.length && !selCats.includes(p.category)) continue;
-      if (inStockOnly && p.stock === 0) continue;
       const uniqueBrands = new Set(p.compatibleVehicles.map((v) => v.brandSlug));
       uniqueBrands.forEach((b) => { map[b] = (map[b] || 0) + 1; });
     }
     return map;
-  }, [base, selCats, inStockOnly]);
+  }, [base, browsing, counts, selCats]);
 
   const subCounts = useMemo(() => {
+    if (browsing) return counts.subs;
     const map: Record<string, number> = {};
     if (!carrosserieSelected) return map;
     for (const p of base) {
@@ -70,9 +83,10 @@ export function ShopClient({ initialCategory, initialBrand, initialSubcategory, 
       map[p.subcategory] = (map[p.subcategory] || 0) + 1;
     }
     return map;
-  }, [base, selBrands, carrosserieSelected]);
+  }, [base, browsing, counts, selBrands, carrosserieSelected]);
 
   const filtered = useMemo(() => {
+    if (browsing) return pageProducts;
     let list = [...base];
     if (selCats.length) list = list.filter((p) => selCats.includes(p.category));
     if (selBrands.length)
@@ -84,18 +98,17 @@ export function ShopClient({ initialCategory, initialBrand, initialSubcategory, 
       const needle = position === "arriere" ? "Arrière" : position === "avant" ? "Avant" : position === "gauche" ? "Gauche" : "Droit";
       list = list.filter((p) => (p.position || "").toLowerCase().includes(needle.toLowerCase()));
     }
-    if (inStockOnly) list = list.filter((p) => p.stock > 0);
     switch (sort) {
       case "nameAsc": list.sort((a, b) => a.name.localeCompare(b.name, "fr")); break;
       case "nameDesc": list.sort((a, b) => b.name.localeCompare(a.name, "fr")); break;
       case "newest": list.sort((a, b) => Number(!!b.isNew) - Number(!!a.isNew)); break;
     }
     return list;
-  }, [base, selCats, selBrands, selModels, selSub, position, carrosserieSelected, inStockOnly, sort]);
+  }, [base, browsing, pageProducts, selCats, selBrands, selModels, selSub, position, carrosserieSelected, sort]);
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [selCats, selBrands, selModels, selSub, position, inStockOnly, sort]);
+  }, [selCats, selBrands, selModels, selSub, position, sort]);
 
   const visibleProducts = filtered.slice(0, visibleCount);
   const hasMore = visibleCount < filtered.length;
@@ -104,8 +117,8 @@ export function ShopClient({ initialCategory, initialBrand, initialSubcategory, 
     set(arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
   };
 
-  const anyActive = selCats.length > 0 || selBrands.length > 0 || selModels.length > 0 || inStockOnly || selSub !== "" || position !== "all";
-  const clearAll = () => { setSelCats([]); setSelBrands([]); setSelModels([]); setSelSub(""); setPosition("all"); setInStockOnly(false); setSort("relevance"); };
+  const anyActive = selCats.length > 0 || selBrands.length > 0 || selModels.length > 0 || selSub !== "" || position !== "all";
+  const clearAll = () => { setSelCats([]); setSelBrands([]); setSelModels([]); setSelSub(""); setPosition("all"); setSort("relevance"); };
 
   const Sidebar = (
     <aside className="retail-filters space-y-6">
@@ -213,14 +226,6 @@ export function ShopClient({ initialCategory, initialBrand, initialSubcategory, 
           </div>
         </>
       )}
-
-      <div>
-        <h3 className="mb-3 text-xs font-bold uppercase tracking-widest text-brand-charcoal">Disponibilité</h3>
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={inStockOnly} onChange={(e) => setInStockOnly(e.target.checked)} className="h-4 w-4 accent-brand-red" />
-          En stock uniquement
-        </label>
-      </div>
     </aside>
   );
 
@@ -236,7 +241,7 @@ export function ShopClient({ initialCategory, initialBrand, initialSubcategory, 
           >
             <SlidersHorizontal className="h-4 w-4" /> Filtres
           </button>
-          <p className="text-sm text-neutral-600">{filtered.length} résultats</p>
+          <p className="text-sm text-neutral-600">{needsCatalogue ? "Chargement…" : `${browsing ? productIds.length : filtered.length} résultats`}</p>
           <Select aria-label="Trier les pièces" value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="w-auto min-w-[160px]">
             <option value="relevance">Pertinence</option>
             <option value="newest">Nouveautés</option>
@@ -267,17 +272,14 @@ export function ShopClient({ initialCategory, initialBrand, initialSubcategory, 
                 Position: {position} <X className="h-3 w-3" />
               </button>
             )}
-            {inStockOnly && (
-              <button onClick={() => setInStockOnly(false)} className="inline-flex items-center gap-1 rounded-full bg-neutral-100 px-3 py-1 text-xs">
-                En stock <X className="h-3 w-3" />
-              </button>
-            )}
             <button onClick={clearAll} className="text-xs font-bold text-brand-red hover:underline ml-2">Tout effacer</button>
           </div>
         )}
 
-        <ProductGrid products={visibleProducts} />
-        {hasMore && (
+        {needsCatalogue ? (
+          <p role="status">{failed ? "Impossible de charger les filtres. Rechargez la page." : "Chargement des références…"}</p>
+        ) : <ProductGrid products={visibleProducts} />}
+        {browsing ? children : !needsCatalogue && hasMore && (
           <div className="mt-8 flex flex-col items-center gap-3 rounded-2xl border border-neutral-200 bg-neutral-50 p-5 text-center">
             <p className="text-sm text-neutral-600">
               {visibleProducts.length} produits affichés sur {filtered.length}. Affinez par marque/modèle pour trouver plus vite.

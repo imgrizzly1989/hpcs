@@ -4,7 +4,7 @@ import * as Icons from "lucide-react";
 import { CheckCircle2, MapPin, MessageCircle, ShieldCheck, Truck } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { ShopClient } from "@/components/shop/ShopClient";
+import { ShopListing } from "@/components/shop/ShopListing";
 import { getCategory, categories, carrosserieSubcategories } from "@/data/categories";
 import { brands } from "@/data/brands";
 import { products } from "@/data/products";
@@ -152,7 +152,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
         <section className="mt-12">
           <h2 className="font-display text-2xl md:text-3xl font-bold tracking-tight text-brand-charcoal">Toutes les pièces carrosserie</h2>
           <div className="mt-6">
-            <ShopClient baseProducts={list} initialCategory="carrosserie" />
+            <ShopListing path={`/categorie/${cat.slug}`} baseProducts={list} initialCategory="carrosserie" />
           </div>
         </section>
 
@@ -200,7 +200,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
       )}
 
       <div className="mt-10">
-        {list.length > 0 && <ShopClient baseProducts={list} initialCategory={cat.slug} />}
+        {list.length > 0 && <ShopListing path={`/categorie/${cat.slug}`} baseProducts={list} initialCategory={cat.slug} />}
       </div>
     </div>
   );

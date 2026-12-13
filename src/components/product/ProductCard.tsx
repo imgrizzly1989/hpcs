@@ -75,11 +75,7 @@ export function ProductCard({ product }: { product: Product }) {
           )}
           <div className="absolute left-3 top-3 z-10 flex flex-col gap-1">
             {product.isNew && <Badge tone="danger">Nouveau</Badge>}
-            {product.stock === 0 ? (
-              <Badge tone="default">Rupture</Badge>
-            ) : (
-              <Badge tone="default">Sur demande</Badge>
-            )}
+            <Badge tone="default">Sur devis</Badge>
           </div>
           <button
             onClick={onFav}
@@ -100,11 +96,9 @@ export function ProductCard({ product }: { product: Product }) {
         {compatLabel && (
           <p className="mt-1 text-xs text-neutral-500">Véhicule : {compatLabel}</p>
         )}
-        {photo && (
-          <p className="mt-2 text-[10px] leading-relaxed text-neutral-500">
-            Illustration générique · Compatibilité à vérifier par VIN
-          </p>
-        )}
+        <p className="mt-2 text-xs leading-relaxed text-neutral-600">
+          Visuel d’illustration. Disponibilité et compatibilité à confirmer par VIN.
+        </p>
         <div className="mt-3 flex-1" />
         <PriceOnRequest size="sm" className="text-brand-charcoal" />
         <div className="mt-3 grid gap-2">
@@ -120,8 +114,7 @@ export function ProductCard({ product }: { product: Product }) {
           </a>
           <button
             onClick={onAdd}
-            disabled={product.stock === 0}
-            className="inline-flex min-h-10 items-center justify-center rounded-xl border border-neutral-300 px-3 text-xs font-bold text-brand-charcoal transition hover:bg-neutral-50 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2"
+            className="inline-flex min-h-10 items-center justify-center rounded-xl border border-neutral-300 px-3 text-xs font-bold text-brand-charcoal transition hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2"
           >
             Ajouter au devis
           </button>

@@ -4,20 +4,35 @@ import { guideForQuery, searchProducts } from "@/lib/searchProducts";
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { ShopClient } from "@/components/shop/ShopClient";
+import { ShopListing } from "@/components/shop/ShopListing";
 import { buildMetadata } from "@/lib/seo";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
-export const metadata = buildMetadata({
-  title: "Catalogue de pièces de rechange auto au Maroc",
-  description: "Boutique CHINAPAL : catalogue complet de pièces pour voitures chinoises au Maroc. Chery, Geely, MG, Haval, BYD. Devis WhatsApp, livraison 24-72h.",
-  path: "/boutique",
-});
+type Params = { searchParams: { q?: string | string[]; page?: string | string[] } };
 
-export default function BoutiquePage({ searchParams }: { searchParams: { q?: string | string[] } }) {
-  const query = (Array.isArray(searchParams.q) ? searchParams.q[0] : searchParams.q)?.trim() ?? "";
-  const matches = query ? searchProducts(products, query) : undefined;
-  const guide = matches?.length === 0 ? guideForQuery(query) : undefined;
+function getListing({ q, page }: Params["searchParams"]) {
+  const query = (Array.isArray(q) ? q[0] : q)?.trim() ?? "";
+  const number = page === undefined ? 1 : typeof page === "string" && /^[1-9]\d*$/.test(page) ? Number(page) : NaN;
+  return { query, number };
+}
+
+export function generateMetadata({ searchParams }: Params) {
+  const { query, number } = getListing(searchParams);
+  const nextPage = !query && number > 1;
+  const metadata = buildMetadata({
+    title: nextPage ? `Catalogue de pièces auto au Maroc — Page ${number}` : "Catalogue de pièces de rechange auto au Maroc",
+    description: nextPage
+      ? `Catalogue CHINAPAL, page ${number}. Comparez les pièces pour véhicules chinois et demandez un devis avec vérification par VIN au Maroc.`
+      : "Boutique CHINAPAL : catalogue complet de pièces pour voitures chinoises au Maroc. Chery, Geely, MG, Haval, BYD. Devis WhatsApp, livraison 24-72h.",
+    path: nextPage ? `/boutique?page=${number}` : "/boutique",
+  });
+  return query ? { ...metadata, robots: { index: false, follow: true } } : metadata;
+}
+
+export default function BoutiquePage({ searchParams }: Params) {
+  const { query, number } = getListing(searchParams);
+  const matches = query ? searchProducts(products, query) : products;
+  const guide = number === 1 && matches.length === 0 ? guideForQuery(query) : undefined;
   return (
     <div className="mx-auto max-w-7xl px-4 md:px-6 py-8 md:py-12">
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Boutique" }]} />
@@ -32,7 +47,7 @@ export default function BoutiquePage({ searchParams }: { searchParams: { q?: str
             <h2 className="font-bold">{guide.path === "/ar" ? "البحث عن قطع الغيار في المغرب" : "Trouver la bonne référence"}</h2>
             <Link className="mt-3 inline-block font-semibold text-brand-red underline" href={guide.path}>{guide.label}</Link>
           </section>
-        ) : <ShopClient key={query} baseProducts={matches} />}
+        ) : <ShopListing path={query ? "/boutique?q=" + encodeURIComponent(query) : "/boutique"} page={number} baseProducts={matches} />}
       </div>
 
       {!query && <section className="mt-8 rounded-xl border bg-white p-5">

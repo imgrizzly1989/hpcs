@@ -11,9 +11,11 @@ export function searchProducts(products: Product[], query: string) {
     .replace(/\s+/g, " ").trim();
   if (!normalized) return [];
   const sealSedan = /\bbyd seal(?! u\b)(?: |$)/.test(normalized);
+  const baseSong = /\bsong\b/.test(normalized) && !/\bplus\b/.test(normalized);
   const words = normalized.split(" ");
   const reference = words.join("");
   return products.filter((product) => {
+    if (baseSong && !product.compatibleVehicles.some(v => v.brandSlug === "byd" && v.modelSlug === "song")) return false;
     if (sealSedan && !product.compatibleVehicles.some(v => v.brandSlug === "byd" && v.modelSlug === "seal")) return false;
     const vehicles = product.compatibleVehicles.map((v) => v.brandSlug + " " + v.modelSlug).join(" ");
     const text = normalize([product.name, product.category, product.reference, vehicles].join(" "));

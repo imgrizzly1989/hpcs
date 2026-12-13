@@ -11,6 +11,8 @@ import Link from "next/link";
 import { seoModels } from "@/data/seoModels";
 import { seoCities } from "@/data/seoCities";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export default function HomePage() {
   return (
     <>

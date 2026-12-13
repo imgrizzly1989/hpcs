@@ -1,71 +1,60 @@
 "use client";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
-import toast from "react-hot-toast";
+import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Input, Textarea } from "@/components/ui/Input";
-import { Button } from "@/components/ui/Button";
+import { prepareCartQuote, WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import { useCart } from "@/store/cartStore";
 
 export default function CheckoutPage() {
   const items = useCart((s) => s.items);
-  const clear = useCart((s) => s.clear);
-  const router = useRouter();
-  const [submitting, setSubmitting] = useState(false);
-
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setSubmitting(true);
-    // Simulated submit — no payment, just lead capture
-    setTimeout(() => {
-      clear();
-      toast.success("Demande envoyée — nous vous contactons sur WhatsApp sous 24h");
-      router.push("/compte");
-    }, 400);
-  };
+  const [vehicle, setVehicle] = useState("");
+  const [city, setCity] = useState("");
+  const { message, href } = prepareCartQuote(items, { vehicle, city });
 
   return (
     <div className="mx-auto max-w-5xl px-4 md:px-6 py-8 md:py-12">
-      <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Ma demande", href: "/panier" }, { label: "Finaliser" }]} />
-      <h1 className="mt-4 font-display text-3xl md:text-4xl font-bold tracking-tight text-brand-charcoal">Finaliser ma demande</h1>
-      <p className="mt-2 text-neutral-600 leading-relaxed">
-        Remplissez vos coordonnées — notre équipe vous contacte sur WhatsApp pour confirmer votre devis et organiser la livraison.
-      </p>
-
-      <form onSubmit={onSubmit} className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
-        <div className="space-y-6">
-          <div className="rounded-2xl border border-neutral-200 bg-white p-6">
-            <h2 className="font-display text-lg font-bold text-brand-charcoal">Vos coordonnées</h2>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <div><label className="text-xs font-semibold text-neutral-600">Prénom</label><Input name="firstname" required /></div>
-              <div><label className="text-xs font-semibold text-neutral-600">Nom</label><Input name="lastname" required /></div>
-              <div><label className="text-xs font-semibold text-neutral-600">Téléphone (WhatsApp)</label><Input name="phone" type="tel" required placeholder="+212 6 00 00 00 00" /></div>
-              <div><label className="text-xs font-semibold text-neutral-600">Ville</label><Input name="city" required /></div>
-              <div className="sm:col-span-2"><label className="text-xs font-semibold text-neutral-600">Adresse de livraison</label><Input name="address" required /></div>
-              <div className="sm:col-span-2"><label className="text-xs font-semibold text-neutral-600">Notes (facultatif) — VIN, véhicule, détails</label><Textarea name="notes" /></div>
-            </div>
-          </div>
+      <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Ma demande", href: "/panier" }, { label: "Détails" }]} />
+      <h1 className="mt-4 font-display text-3xl md:text-4xl font-bold tracking-tight text-brand-charcoal">Préparer ma demande de devis</h1>
+      {items.length === 0 ? (
+        <div className="mt-8 rounded-2xl border border-neutral-200 bg-white p-6">
+          <p>Votre demande est vide.</p>
+          <Link href="/boutique" className="mt-3 inline-block font-semibold underline">Parcourir la boutique</Link>
         </div>
-
-        <aside className="rounded-2xl border border-neutral-200 bg-white p-6 h-fit lg:sticky lg:top-28">
-          <h2 className="font-display text-lg font-bold text-brand-charcoal">Récapitulatif</h2>
-          <p className="mt-2 text-sm text-neutral-600">
-            {items.length === 0 ? "Votre demande est vide." : "Nous vous contactons pour confirmer votre devis par WhatsApp."}
-          </p>
-          <ul className="mt-4 space-y-2 text-sm">
-            {items.map((i) => (
-              <li key={i.id} className="flex justify-between gap-2">
-                <span className="line-clamp-1 text-neutral-700">{i.name}</span>
-                <span className="shrink-0 font-semibold">× {i.quantity}</span>
-              </li>
-            ))}
-          </ul>
-          <Button type="submit" size="lg" className="mt-6 w-full" disabled={submitting || items.length === 0}>
-            Envoyer ma demande
-          </Button>
-          <p className="mt-3 text-xs text-neutral-500">Aucun paiement requis à cette étape.</p>
-        </aside>
-      </form>
+      ) : (
+        <div className="mt-8 grid items-start gap-6 md:grid-cols-2">
+          <fieldset className="min-w-0 space-y-4 rounded-2xl border border-neutral-200 bg-white p-6">
+            <legend className="sr-only">Précisions facultatives</legend>
+            <p className="text-sm text-neutral-600">Ces précisions facultatives seront incluses dans le message. Ajoutez votre VIN ou une photo directement dans WhatsApp si nécessaire.</p>
+            <label className="block text-sm font-semibold">
+              Modèle, année et motorisation
+              <Input className="mt-1" name="vehicle" value={vehicle} onChange={(e) => setVehicle(e.target.value)} maxLength={100} placeholder="MG ZS 2022, 1.5 L" />
+            </label>
+            <label className="block text-sm font-semibold">
+              Ville de livraison
+              <Input className="mt-1" name="city" value={city} onChange={(e) => setCity(e.target.value)} maxLength={60} autoComplete="address-level2" placeholder="Casablanca" />
+            </label>
+            <Link href="/panier" className="inline-block text-sm font-semibold underline">Modifier les pièces ou les quantités</Link>
+          </fieldset>
+          <section className="min-w-0 rounded-2xl border border-neutral-200 bg-white p-6">
+            <label htmlFor="quote-message" className="font-display text-lg font-bold text-brand-charcoal">Mon message</label>
+            <Textarea id="quote-message" readOnly rows={10} className="mt-3" value={message} onFocus={(e) => e.currentTarget.select()} />
+            <p className="mt-3 text-sm text-neutral-600" role="status">
+              {href
+                ? "WhatsApp ouvrira ce message prérempli. Vérifiez-le puis appuyez sur Envoyer dans la conversation."
+                : "Votre message est trop long pour un lien prérempli. Copiez le texte complet ci-dessus, ouvrez WhatsApp puis collez-le dans la conversation avant de l’envoyer."}
+            </p>
+            <a
+              href={href ?? `https://wa.me/${WHATSAPP_NUMBER}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 block rounded-xl bg-green-700 px-4 py-3 text-center font-semibold text-white hover:bg-green-800"
+            >
+              {href ? "Continuer sur WhatsApp" : "Ouvrir WhatsApp pour coller le texte"}
+            </a>
+          </section>
+        </div>
+      )}
     </div>
   );
 }

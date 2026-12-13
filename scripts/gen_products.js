@@ -23,7 +23,7 @@ const MODELS = [
   ["haval", "f7", 2019, 2024, ["1.5T", "2.0T"], "Haval F7"],
   ["changan", "cs55", 2018, 2024, ["1.5T"], "Changan CS55"],
   ["changan", "cs35-plus", 2018, 2024, ["1.6L", "1.4T"], "Changan CS35 Plus"],
-  ["byd", "song", 2020, 2024, ["1.5T", "Hybride"], "BYD Song Plus"],
+  ["byd", "song-plus", 2020, 2024, ["1.5T", "Hybride"], "BYD Song Plus"],
   ["byd", "atto-3", 2022, 2024, ["Électrique"], "BYD Atto 3"],
   ["jac", "j7", 2019, 2024, ["1.5T"], "JAC J7"],
   ["jac", "js4", 2019, 2024, ["1.5L", "1.5T"], "JAC JS4"],
@@ -130,9 +130,12 @@ function makeProducts() {
       const refNum = pad(refCounters[catCode], 3);
       const reference = `HPCS-${catCode}-${refNum}`;
       const name = P.name(m);
-      const baseSlug = P.slug(m);
+      // Keep the original nine Song Plus URLs, even though the fitment code changed.
+      const baseSlug = P.slug(modelSlug === "song-plus" ? { ...m, modelSlug: "song" } : m);
       const id = `p-${pad(counter, 3)}`;
       counter++;
+      // Retire these assignments after allocating IDs so later URLs and SKUs remain stable.
+      if (modelSlug === "atto-3" && ["oil-filter", "air-filter", "spark-plugs", "timing-belt"].includes(pk)) return;
 
       const yearsStr = `${yStart}-${yEnd}`;
       const engineStr = engines.length ? ` (${engines.join(" / ")})` : "";

@@ -4,8 +4,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { ShopClient } from "@/components/shop/ShopClient";
+import { ShopListing } from "@/components/shop/ShopListing";
 import { brands, getBrand } from "@/data/brands";
+import { carrosserieModels } from "@/data/carrosserieModels";
 import { categories } from "@/data/categories";
 import { products } from "@/data/products";
 import { buildMetadata } from "@/lib/seo";
@@ -31,6 +32,7 @@ export default function BrandPage({ params }: { params: { slug: string } }) {
   const list = products.filter((p) => p.compatibleVehicles.some((v) => v.brandSlug === brand.slug));
   const catsAvailable = Array.from(new Set(list.map((p) => p.category)));
   const seoBrandModels = getSeoModelsForBrand(brand.slug);
+  const bodyworkModels = carrosserieModels.filter((model) => model.brandSlug === brand.slug);
 
   return (
     <div className="mx-auto max-w-7xl px-4 md:px-6 py-8 md:py-12">
@@ -74,6 +76,18 @@ export default function BrandPage({ params }: { params: { slug: string } }) {
         </div>
       )}
 
+      {bodyworkModels.length > 0 && (
+        <section className="mt-6 rounded-2xl border bg-white p-5">
+          <h2 className="font-display text-xl font-bold">Carrosserie par modèle</h2>
+          <div className="mt-3 flex flex-wrap gap-3">
+            {bodyworkModels.map((model) => (
+              <Link key={model.slug} href={`/carrosserie/${model.slug}`} className="rounded-lg border px-4 py-3 font-semibold hover:border-brand-red hover:text-brand-red">
+                Carrosserie {model.name}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
       {commercialModels.some(v => v.brand === brand.slug) && (
         <section className="mt-6 rounded-2xl border bg-white p-5">
           <h2 className="font-display text-xl font-bold">Utilitaires et camions sur demande</h2>
@@ -98,7 +112,7 @@ export default function BrandPage({ params }: { params: { slug: string } }) {
       )}
 
       <div className="mt-10">
-        <ShopClient baseProducts={list} initialBrand={brand.slug} />
+        <ShopListing path={`/marque/${brand.slug}`} baseProducts={list} initialBrand={brand.slug} />
       </div>
     </div>
   );

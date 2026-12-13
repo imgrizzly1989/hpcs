@@ -22,11 +22,24 @@ export function buildWhatsAppLink(opts: {
   return `https://wa.me/${NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
-export function buildCartWhatsAppLink(items: { name: string; reference: string; quantity: number }[]) {
-  if (items.length === 0) return buildWhatsAppLink({});
-  const lines = items.map((i) => `• ${i.name} (réf: ${i.reference}) × ${i.quantity}`).join("\n");
-  const msg = `Bonjour CHINAPAL, je souhaite un devis pour les pièces suivantes :\n${lines}\n\nMerci de me contacter pour confirmer la disponibilité et le prix.`;
-  return buildWhatsAppLink({ message: msg });
+// Conservative URL budget for handoff to mobile apps. Never truncate a quote.
+const MAX_QUOTE_URL_LENGTH = 2000;
+
+export function prepareCartQuote(
+  items: { name: string; reference: string; quantity: number }[],
+  details: { vehicle?: string; city?: string } = {},
+) {
+  const vehicle = details.vehicle?.trim();
+  const city = details.city?.trim();
+  const message = [
+    "Bonjour CHINAPAL, je souhaite un devis pour les pièces suivantes.",
+    ...items.map((item) => `• ${item.name} (${item.reference}) × ${item.quantity}`),
+    vehicle && `Véhicule — ${vehicle}`,
+    city && `Livraison à ${city}`,
+    "Merci de confirmer la compatibilité, la disponibilité et le prix.",
+  ].filter(Boolean).join("\n");
+  const href = buildWhatsAppLink({ message });
+  return { message, href: items.length && href.length <= MAX_QUOTE_URL_LENGTH ? href : null };
 }
 
 export const WHATSAPP_NUMBER = NUMBER;

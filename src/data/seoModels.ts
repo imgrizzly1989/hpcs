@@ -186,14 +186,14 @@ export const seoModels: SeoModelPage[] = [
     brandSlug: "haval",
     modelSlug: "jolion",
     intro:
-      "Le Haval Jolion gagne rapidement du terrain au Maroc, ce qui entraîne une hausse des recherches en pièces compatibles pour entretien, freinage et carrosserie. Sur un modèle récent comme celui-ci, il est important d'identifier la bonne référence dès le départ. CHINAPAL facilite cette recherche avec une sélection dédiée et un accompagnement réactif depuis Casablanca.",
+      "Pour une pièce de Haval Jolion, commencez par préciser l’année, la finition et la motorisation. Pour la carrosserie, une photo du véhicule prise de face ou de dos permet au carrossier de situer les éléments à remplacer.",
     body: [
-      "Pour Haval Jolion, les demandes récurrentes concernent les phares avant, les pare-chocs, les rétroviseurs extérieurs, les filtres à huile et les plaquettes de frein. D'autres références comme les filtres habitacle ou les pièces de suspension sont également très demandées selon le kilométrage et l'usage. Nous confirmons la compatibilité à partir du modèle exact, de l'année, d'une photo ou du VIN afin de réduire les erreurs de commande.",
-      "CHINAPAL travaille avec des particuliers et des garages partout au Maroc. Notre priorité n'est pas d'afficher un prix générique, mais de proposer la bonne pièce Haval Jolion avec une validation fiable. Vous pouvez commencer votre demande sur WhatsApp et recevoir rapidement une orientation vers la bonne référence ou la bonne catégorie. Cette page a été pensée pour capter les recherches à forte intention d'achat autour du Haval Jolion au Maroc et les transformer en demandes qualifiées, simples à traiter.",
+      "Si le pare-chocs est endommagé, vérifiez avec votre atelier s’il faut remplacer le bouclier, une grille ou une garniture. Signalez les ouvertures pour capteurs et les éventuels supports cassés. Pour un phare, indiquez le côté dans le sens de la marche et joignez une photo de l’étiquette si elle reste lisible.",
+      "Pour préparer une révision, détaillez les filtres souhaités et indiquez le code moteur ou le numéro de châssis. Si votre garagiste a aussi prévu des plaquettes, précisez l’essieu. Vous pouvez joindre à votre demande WhatsApp la liste de l’atelier en masquant vos coordonnées personnelles.",
     ],
     topCategories: ["carrosserie", "eclairage", "filtration", "freinage"],
     faq: [
-      { q: "Quelles pièces Haval Jolion sont les plus recherchées ?", a: "Les phares, pare-chocs, rétroviseurs, filtres et plaquettes de frein sont parmi les demandes les plus fréquentes." },
+      { q: "Comment savoir si une coque de rétroviseur suffit ?", a: "Demandez au carrossier de vérifier la glace, le support et le mécanisme. Si seule la coque est touchée, demandez cette pièce en précisant le côté et la finition." },
       { q: "WhatsApp est-il le canal le plus rapide ?", a: "Oui, WhatsApp est prioritaire chez CHINAPAL pour confirmer la pièce, la compatibilité et la disponibilité." },
       { q: "Livrez-vous aux garages au Maroc ?", a: "Oui, nous servons aussi les garages et ateliers qui recherchent des pièces Haval Jolion compatibles et fiables." },
     ],
@@ -226,6 +226,7 @@ export const seoModels: SeoModelPage[] = [
     ],
     internalLinks: [
       { label: "Phare BYD Atto 3", href: "/recherche/phare-byd-atto-3-maroc" },
+      { label: "Rétroviseur BYD Atto 3", href: "/recherche/retroviseur-byd-atto-3-maroc" },
       { label: "Suspension BYD Atto 3", href: "/recherche/suspension-byd-atto-3-maroc" },
       { label: "Pièces BYD", href: "/marque/byd" },
       { label: "Catégorie Suspension", href: "/categorie/suspension" },
@@ -240,14 +241,14 @@ export const seoModels: SeoModelPage[] = [
     brandSlug: "jac",
     modelSlug: "js4",
     intro:
-      "Le JAC JS4 fait partie des SUV chinois qui génèrent de plus en plus de recherches au Maroc, surtout pour la carrosserie, la filtration et le freinage. Sur ce type de véhicule, il est essentiel d'obtenir la bonne pièce dès le premier échange. CHINAPAL a donc mis en place une page dédiée JAC JS4 pour centraliser les recherches à forte intention et faciliter la vérification avant commande.",
+      "Pour identifier une pièce de JAC JS4, indiquez son emplacement et l’année du véhicule. Pour un filtre à huile, précisez aussi s’il s’agit du moteur 1.5L ou du 1.5T. Le numéro de châssis aide à vérifier la version en cas de doute.",
     body: [
-      "Les demandes les plus fréquentes pour JAC JS4 portent sur les phares, les pare-chocs, le filtre à huile et les plaquettes de frein. Les rétroviseurs, filtres habitacle et certaines pièces de suspension peuvent aussi être recherchés selon l'utilisation du véhicule. Nous vérifions la compatibilité à partir du modèle, de l'année, d'une photo ou du numéro VIN afin d'éviter les confusions entre références proches.",
-      "CHINAPAL est basé à Casablanca et livre dans tout le Maroc avec un service pensé pour les particuliers et les garages. Nous privilégions la précision de la pièce et la qualité de l'échange plutôt qu'un affichage automatique de prix. Résultat : une demande mieux qualifiée, un traitement plus rapide et moins d'erreurs à la réception. Si vous cherchez une pièce JAC JS4 au Maroc, cette page vous donne un accès direct aux recherches les plus utiles et aux catégories les plus pertinentes pour votre besoin.",
+      "Le JS4 possède des fiches distinctes pour les plaquettes avant et arrière. Si votre garage prévoit une intervention sur les deux essieux, ajoutez les deux jeux à votre demande. Faites préciser séparément les disques et leur quantité si leur remplacement est prévu.",
+      "Pour les optiques et les pare-chocs, joignez une vue de la face concernée et un gros plan de la zone endommagée. Si plusieurs phares portent le même intitulé, envoyez la référence de celui d’origine ou sa photo pour faire vérifier les fixations et la prise avant de choisir.",
     ],
     topCategories: ["carrosserie", "eclairage", "filtration", "freinage"],
     faq: [
-      { q: "Avez-vous des pièces de carrosserie JAC JS4 ?", a: "Oui, nous traitons notamment les demandes de phares, pare-chocs et autres pièces de carrosserie selon disponibilité et version." },
+      { q: "Quelles informations joindre pour un pare-chocs de JS4 ?", a: "Indiquez avant ou arrière, la présence de capteurs et les garnitures à inclure. Une photo de trois quarts aide à distinguer le bouclier de l’aile voisine." },
       { q: "Puis-je demander un filtre ou des plaquettes pour JS4 ?", a: "Oui, les pièces d'entretien comme les filtres et les plaquettes font partie des demandes que nous gérons régulièrement." },
       { q: "Le service CHINAPAL couvre-t-il tout le Maroc ?", a: "Oui, nous sommes basés à Casablanca mais nous livrons à l'échelle nationale." },
     ],
@@ -267,14 +268,14 @@ export const seoModels: SeoModelPage[] = [
     brandSlug: "jetour",
     modelSlug: "x70",
     intro:
-      "Le Jetour X70 est un SUV familial qui suscite un intérêt croissant au Maroc, avec des besoins concrets en pièces de carrosserie et en entretien courant. Comme pour d'autres modèles chinois récents, il faut éviter les approximations et confirmer la bonne référence avant commande. CHINAPAL aide les propriétaires de Jetour X70 à trouver plus vite des pièces compatibles grâce à un parcours simple et orienté conversion.",
+      "Le Jetour X70 et le X70 Plus ont des entrées distinctes dans le catalogue. Vérifiez la désignation exacte de votre véhicule avant de sélectionner un phare, un élément de carrosserie ou une pièce d’entretien.",
     body: [
-      "Sur Jetour X70, les recherches concernent souvent les phares, les pare-chocs, les filtres à huile, les filtres habitacle et les pièces de freinage. Les véhicules de cette famille peuvent présenter des différences selon les versions et les années, ce qui justifie une validation sérieuse. Notre équipe contrôle les informations disponibles avant expédition pour proposer une référence adaptée au besoin réel du client.",
-      "Basée à Casablanca, CHINAPAL sert tout le Maroc et travaille avec les particuliers comme avec les garages. Le canal WhatsApp permet d'accélérer la vérification, surtout lorsqu'il faut confirmer un côté, une position ou une version visuelle. Cette page Jetour X70 a été construite pour capter les recherches les plus qualifiées autour du modèle et guider l'utilisateur vers les catégories et pages SEO les plus utiles. Vous gagnez ainsi du temps dans la recherche et sécurisez davantage votre demande de pièce Jetour X70 au Maroc.",
+      "Pour un phare de X70, indiquez le côté gauche ou droit dans le sens de la marche et photographiez le véhicule avec la calandre visible. La référence inscrite sur le bloc optique, lorsqu’elle reste lisible, aide à comparer les versions et les connecteurs.",
+      "Pour une révision, précisez l’année et la motorisation du X70. Distinguez le filtre à huile, le filtre à air du moteur et le filtre d’habitacle dans la liste de votre garage. Si vous ne trouvez pas le modèle exact, envoyez le numéro de châssis à CHINAPAL pour une recherche par véhicule.",
     ],
     topCategories: ["carrosserie", "eclairage", "filtration", "freinage"],
     faq: [
-      { q: "CHINAPAL propose-t-il des pièces pour Jetour X70 ?", a: "Oui, nous gérons les demandes les plus courantes autour du Jetour X70 avec validation de compatibilité avant confirmation." },
+      { q: "Puis-je choisir une pièce de X70 pour un X70 Plus ?", a: "La compatibilité dépend de chaque référence. Précisez X70 Plus dans votre demande et joignez le numéro de châssis pour faire vérifier la pièce." },
       { q: "Comment trouver un phare Jetour X70 au Maroc ?", a: "Vous pouvez passer par la page dédiée ou nous écrire sur WhatsApp avec une photo et les détails du véhicule." },
       { q: "Livrez-vous les pièces Jetour hors Casablanca ?", a: "Oui, CHINAPAL expédie les pièces Jetour X70 partout au Maroc selon la destination et le format du colis." },
     ],

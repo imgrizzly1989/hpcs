@@ -4,49 +4,39 @@ import { MessageCircle } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ProductGrid } from "@/components/shop/ProductGrid";
 import { carrosserieSubcategories } from "@/data/categories";
-import { products } from "@/data/products";
-import { vehicles } from "@/data/vehicles";
+import { carrosserieModels, getCarrosserieModel } from "@/data/carrosserieModels";
 import { buildMetadata } from "@/lib/seo";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
-const MODEL_SLUGS = [
+const featuredModels = [
   "mg-zs", "chery-tiggo-4-pro", "chery-tiggo-7-pro",
   "geely-coolray", "geely-gx3-pro", "haval-h6",
   "haval-jolion", "changan-cs55", "mg-hs",
 ];
 
-// Map route slug -> { brandSlug, modelSlug, name }
-function resolveModel(routeSlug: string) {
-  for (const v of vehicles) {
-    for (const m of v.models) {
-      if (`${v.brandSlug}-${m.slug}` === routeSlug || m.slug === routeSlug) {
-        return { brandSlug: v.brandSlug, modelSlug: m.slug, name: m.name };
-      }
-    }
-  }
-  return null;
-}
-
 export function generateStaticParams() {
-  return MODEL_SLUGS.map((model) => ({ model }));
+  return carrosserieModels.map(({ slug }) => ({ model: slug }));
 }
 
 export async function generateMetadata({ params }: { params: { model: string } }) {
-  const m = resolveModel(params.model);
-  if (!m) return buildMetadata({ title: "Carrosserie" });
-  return buildMetadata({
-    title: `Pièces de carrosserie ${m.name} au Maroc`,
-    description: `Pare-chocs, phares, rétroviseurs, ailes, portes et essuie-glaces pour ${m.name}. Devis WhatsApp, livraison 24-72h.`,
-    path: `/carrosserie/${params.model}`,
+  const m = getCarrosserieModel(params.model);
+  if (!m) notFound();
+  const name = featuredModels.includes(m.slug) ? m.originalName : m.name;
+  const metadata = buildMetadata({
+    title: `Pièces de carrosserie ${name} au Maroc`,
+    description: m.products.length
+      ? `Pare-chocs, phares, rétroviseurs, ailes, portes et essuie-glaces pour ${m.name}. Devis WhatsApp et livraison au Maroc.`
+      : `Recherche de pièces de carrosserie pour ${m.name} sur demande avec vérification par VIN.`,
+    path: `/carrosserie/${m.slug}`,
   });
+  if (!m.products.length) metadata.robots = { index: false, follow: true };
+  return metadata;
 }
 
 export default function CarrosserieModelPage({ params }: { params: { model: string } }) {
-  const m = resolveModel(params.model);
+  const m = getCarrosserieModel(params.model);
   if (!m) notFound();
-  const list = products.filter(
-    (p) => p.category === "carrosserie" && p.compatibleVehicles.some((v) => v.modelSlug === m.modelSlug && v.brandSlug === m.brandSlug),
-  );
+  const list = m.products;
   // Group by subcategory
   const groups: Record<string, typeof list> = {};
   for (const p of list) {
@@ -54,7 +44,9 @@ export default function CarrosserieModelPage({ params }: { params: { model: stri
     (groups[p.subcategory] ||= []).push(p);
   }
 
-  const otherModels = MODEL_SLUGS.filter((s) => s !== params.model);
+  const otherModels = carrosserieModels.filter((other) =>
+    other.slug !== m.slug && (other.brandSlug === m.brandSlug || featuredModels.includes(other.slug)),
+  );
 
   return (
     <div className="mx-auto max-w-7xl px-4 md:px-6 py-8 md:py-12">
@@ -68,10 +60,12 @@ export default function CarrosserieModelPage({ params }: { params: { model: stri
       <div className="mt-4">
         <p className="text-xs font-bold uppercase tracking-widest text-brand-red">CARROSSERIE · {m.name.toUpperCase()}</p>
         <h1 className="mt-2 font-display text-3xl md:text-4xl font-bold tracking-tight text-brand-charcoal">
-          Pièces de carrosserie {m.name}
+          Pièces de carrosserie {featuredModels.includes(m.slug) ? m.originalName : m.name}
         </h1>
         <p className="mt-2 max-w-3xl text-neutral-600 leading-relaxed">
-          {list.length} références de carrosserie compatibles {m.name} : pare-chocs, phares, rétroviseurs, ailes, portes, essuie-glaces…
+          {list.length
+            ? `${list.length} références de carrosserie pour ${m.name}. Vérifiez la compatibilité avec votre VIN avant de commander.`
+            : `Aucune pièce de carrosserie publiée pour ce modèle. Envoyez votre VIN pour une recherche personnalisée.`}
         </p>
       </div>
 
@@ -95,15 +89,11 @@ export default function CarrosserieModelPage({ params }: { params: { model: stri
       <section className="mt-16">
         <h2 className="font-display text-lg font-bold text-brand-charcoal">Autres modèles</h2>
         <div className="mt-4 flex flex-wrap gap-2">
-          {otherModels.map((slug) => {
-            const o = resolveModel(slug);
-            if (!o) return null;
-            return (
-              <Link key={slug} href={`/carrosserie/${slug}`} className="rounded-full border border-neutral-300 bg-white px-3 py-1 text-xs font-semibold hover:border-brand-red hover:text-brand-red">
-                Carrosserie {o.name}
-              </Link>
-            );
-          })}
+          {otherModels.map((other) => (
+            <Link key={other.slug} href={`/carrosserie/${other.slug}`} className="rounded-full border border-neutral-300 bg-white px-3 py-1 text-xs font-semibold hover:border-brand-red hover:text-brand-red">
+              Carrosserie {other.name}
+            </Link>
+          ))}
         </div>
       </section>
 

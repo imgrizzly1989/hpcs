@@ -10,19 +10,31 @@ import { getVehiclesForBrand, vehicles } from "@/data/vehicles";
 import { buildMetadata } from "@/lib/seo";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
-export const metadata = buildMetadata({
+const metadata = buildMetadata({
   title: "Recherche par véhicule chinois au Maroc",
   description:
     "Trouvez des pièces pour MG, Chery, Geely, Haval, BYD, DFSK, Jetour, Changan et autres voitures chinoises au Maroc. Vérification VIN/photo avant devis WhatsApp.",
   path: "/vehicule",
 });
 
+type Params = { searchParams: { brand?: string; model?: string; year?: string; engine?: string } };
+
+export function generateMetadata({ searchParams }: Params) {
+  const { brand, model, year, engine } = searchParams;
+  return brand || model || year || engine ? { ...metadata, robots: { index: false, follow: true } } : metadata;
+}
+
 const priorityGuides = seoModels.slice(0, 10);
 
-export default function VehiclesPage({ searchParams }: { searchParams: { brand?: string; model?: string; year?: string; engine?: string } }) {
+export default function VehiclesPage({ searchParams }: Params) {
   const { brand, model, year, engine } = searchParams;
   const brandData = brand ? getBrand(brand) : undefined;
   const modelData = brand && model ? getVehiclesForBrand(brand)?.models.find((m) => m.slug === model) : undefined;
+  // Old selector links used a more specific label than the catalogue supports.
+  // Keep that lookup scoped to these two models, with fitment subject to VIN.
+  const engineFilter = brand === "chery" && (model === "tiggo-2-pro" || model === "tiggo-4-pro") && engine === "1.5L MPI"
+    ? "1.5L"
+    : engine;
   const matches = products.filter((p) =>
     p.compatibleVehicles.some((v) => {
       if (brand && v.brandSlug !== brand) return false;
@@ -31,15 +43,22 @@ export default function VehiclesPage({ searchParams }: { searchParams: { brand?:
         const y = parseInt(year, 10);
         if (Number.isFinite(y) && (y < v.years[0] || y > v.years[1])) return false;
       }
-      if (engine && v.engines.length > 0 && !v.engines.includes(engine)) return false;
+      if (engineFilter && v.engines.length > 0 && !v.engines.includes(engineFilter)) return false;
       return true;
     })
   );
   const hasQuery = Boolean(brand);
 
+  const vehicleName = modelData && brandData && modelData.name.startsWith(brandData.name)
+    ? modelData.name
+    : [brandData?.name, modelData?.name].filter(Boolean).join(" ");
+  const details = [
+    vehicleName,
+    year && /^\d{4}$/.test(year) ? year : "",
+    engineFilter && modelData?.engines.includes(engineFilter) ? engine : "",
+  ].filter(Boolean).join(" · ");
   const whatsappHref = buildWhatsAppLink({
-    message:
-      "Bonjour CHINAPAL, je cherche une pièce pour une voiture chinoise au Maroc. Je peux envoyer le VIN, une photo de la pièce ou la référence pour vérifier la compatibilité.",
+    message: `Bonjour CHINAPAL, je cherche une pièce pour ${details || "une voiture chinoise"} au Maroc. Je peux envoyer le VIN, une photo de la pièce ou la référence pour vérifier la compatibilité.`,
     path: "/vehicule",
   });
 
@@ -83,17 +102,16 @@ export default function VehiclesPage({ searchParams }: { searchParams: { brand?:
         {hasQuery && (
           <div className="mt-8">
             <h3 className="font-display text-xl font-bold text-brand-charcoal">
-              Résultats pour {brandData?.name ?? brand}
-              {modelData ? ` ${modelData.name}` : ""}
+              Résultats pour {vehicleName || brand}
               {year ? ` ${year}` : ""}
               {engine ? ` · ${engine}` : ""}
             </h3>
-            <p className="mb-5 text-sm text-neutral-600">{matches.length} pièce(s) compatible(s) à vérifier avant commande</p>
+            <p className="mb-5 text-sm text-neutral-600">{matches.length} référence(s) à vérifier par VIN avant commande</p>
             {matches.length > 0 ? (
               <ProductGrid products={matches} />
             ) : (
               <div className="rounded-2xl border border-dashed border-neutral-300 bg-white p-8 text-center">
-                <p className="text-neutral-600">Aucune pièce ne correspond actuellement à ce filtre.</p>
+                <p className="text-neutral-600">Aucune référence publiée pour cette sélection. Envoyez le VIN ou une photo pour vérifier les possibilités avec notre équipe.</p>
                 <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-brand-red hover:underline">
                   <MessageCircle className="h-4 w-4" /> Contactez-nous — on peut vérifier par VIN/photo
                 </a>

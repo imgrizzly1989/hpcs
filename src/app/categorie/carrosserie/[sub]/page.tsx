@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { ShopClient } from "@/components/shop/ShopClient";
+import { ShopListing } from "@/components/shop/ShopListing";
 import { carrosserieSubcategories, getSubcategory } from "@/data/categories";
 import { products } from "@/data/products";
 import { buildMetadata } from "@/lib/seo";
@@ -61,7 +61,7 @@ export default function CarrosserieSubPage({ params }: { params: { sub: string }
 
       <div className="mt-10">
         {list.length > 0 ? (
-          <ShopClient baseProducts={list} initialCategory="carrosserie" initialSubcategory={sub.slug} />
+          <ShopListing path={`/categorie/carrosserie/${sub.slug}`} baseProducts={list} initialCategory="carrosserie" initialSubcategory={sub.slug} />
         ) : (
           <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-8 text-center">
             <p className="text-neutral-600">Aucune pièce trouvée pour cette sous-catégorie. Contactez-nous pour une demande personnalisée.</p>

@@ -27,6 +27,7 @@ export function MobileBottomNav() {
             <li key={href}>
               <Link
                 href={href}
+                prefetch={false}
                 className={cn(
                   "flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-medium",
                   active ? "text-brand-red" : "text-neutral-500"

@@ -45,9 +45,7 @@ export function productJsonLd(p: Product) {
     image: image ? [SITE + image] : undefined,
     description: p.description,
     sku: p.reference,
-    brand: { "@type": "Brand", name: "CHINAPAL" },
-    // No Offer object here: prices are intentionally quote-only after VIN/photo validation.
-    // Adding a fake numeric price would be misleading; omitting offers avoids invalid Product structured data.
+    // The seller is known, but neither the manufacturer nor a price is verified.
   };
 }
 

@@ -9,7 +9,6 @@ import type { Product } from "@/types";
 export function AddToCartButton({ product }: { product: Product }) {
   const [qty, setQty] = useState(1);
   const add = useCart((s) => s.add);
-  const disabled = product.stock === 0;
 
   const onClick = () => {
     add(product, qty);
@@ -35,9 +34,9 @@ export function AddToCartButton({ product }: { product: Product }) {
           <Plus className="h-4 w-4" />
         </button>
       </div>
-      <Button variant="outline" onClick={onClick} disabled={disabled} size="lg" className="flex-1">
+      <Button variant="outline" onClick={onClick} size="lg" className="flex-1">
         <ShoppingBag className="h-5 w-5" />
-        {disabled ? "Indisponible" : "Ajouter à ma demande de devis"}
+        Ajouter à ma demande de devis
       </Button>
     </div>
   );

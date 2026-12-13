@@ -32,6 +32,21 @@ const fs = require('fs');
       if (response.status() !== 200 || overflow) throw Error('Route/overflow ' + name + ' ' + route);
       results.push({ name, route, status: response.status(), overflow });
     }
+    await page.goto(base + '/categorie/carrosserie', { waitUntil: 'networkidle' });
+    const pagination = page.getByRole('navigation', { name: 'Pagination du catalogue' });
+    const productLinks = () => page.locator('.product-card h3').evaluateAll(headings =>
+      headings.map(h => h.closest('a').getAttribute('href')));
+    const firstPage = await productLinks();
+    await pagination.getByText('Suivante').click();
+    await page.waitForURL('**/categorie/carrosserie/page/2');
+    await pagination.getByText('Précédente').waitFor();
+    const secondPage = await productLinks();
+    if (!secondPage.length || secondPage.some(href => firstPage.includes(href))) throw Error('Pagination repeated a product');
+    await page.getByLabel('Trier les pièces').selectOption('nameAsc');
+    await page.getByRole('button', { name: /Charger .* références de plus/ }).click();
+    if ((await productLinks()).length <= firstPage.length) throw Error('Sorting restricted to one page');
+    results.push({ name, flow: 'catalogue pagination / sort across pages', passed: true });
+
     await page.goto(base + '/categorie/freinage', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: 'Ajouter au devis', exact: true }).first().click();
     await page.goto(base + '/panier', { waitUntil: 'networkidle' });
@@ -44,9 +59,21 @@ const fs = require('fs');
     await page.screenshot({ path: `${out}/${name}-quote-filled.png`, fullPage: true });
     if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw Error('Quote overflow');
     results.push({ name, flow: 'add / quantity / persistence / encoded WhatsApp', passed: true });
+    await page.locator('main a[href="/checkout"]').click();
+    await page.locator('input[name="vehicle"]').fill('MG ZS 2022 1.5L');
+    await page.locator('input[name="city"]').fill('Fès');
+    const preview = await page.locator('#quote-message').inputValue();
+    const target = new URL(await page.getByRole('link', { name: 'Continuer sur WhatsApp', exact: true }).getAttribute('href'));
+    if (target.hostname !== 'wa.me' || target.searchParams.get('text') !== preview ||
+        !preview.includes('MG ZS 2022 1.5L') || !preview.includes('Fès') || !preview.includes('× 2') || !preview.includes('HPCS-')) {
+      throw Error('Quote preview does not match the WhatsApp handoff');
+    }
+    await page.goto(base + '/panier', { waitUntil: 'networkidle' });
+    if (!decodeURIComponent(await wa.getAttribute('href')).includes('× 2')) throw Error('Checkout erased the cart');
+    results.push({ name, flow: 'checkout preview / WhatsApp handoff / cart retained', passed: true });
     if (name === 'desktop') {
       await page.getByRole('button', { name: 'Catégories', exact: true }).click();
-      await page.locator('header').getByRole('link', { name: 'Freinage', exact: true }).waitFor({ state: 'visible' });
+      await page.locator('header button[aria-expanded=true] + div').getByRole('link', { name: 'Freinage', exact: true }).waitFor({ state: 'visible' });
     } else {
       await page.getByRole('button', { name: 'Menu', exact: true }).click();
       await page.getByRole('link', { name: 'Choisir ma voiture', exact: true }).last().waitFor({ state: 'visible' });
@@ -57,8 +84,32 @@ const fs = require('fs');
     }
     await page.goto(base, { waitUntil: 'networkidle' });
     await page.locator('#vehicule select').first().selectOption('mg');
-    await page.getByRole('button', { name: 'Rechercher les pièces compatibles' }).click();
+    await page.getByRole('button', { name: 'Afficher les pièces' }).click();
     await page.waitForURL('**/vehicule?brand=mg');
+    for (const [brand, model, year, engine, expected] of [
+      ['chery', 'tiggo-4-pro', '2023', '1.5L', 'plaquettes-frein-avant-tiggo-4-pro'],
+      ['chery', 'tiggo-2-pro', '2023', '1.5L', 'plaquettes-frein-avant-tiggo-2-pro'],
+      ['great-wall', 'steed', '2014', '2.4L', 'hayon-arriere-great-wall-steed'],
+      ['byd', 'song-plus', '2023', 'Hybride', 'filtre-huile-song'],
+      ['byd', 'atto-3', '2023', 'Électrique', 'filtre-habitacle-atto-3'],
+    ]) {
+      const fields = page.locator('#vehicule select');
+      await fields.nth(0).selectOption(brand);
+      await fields.nth(1).selectOption(model);
+      await fields.nth(2).selectOption(year);
+      await fields.nth(3).selectOption(engine);
+      await page.locator('#vehicule button[type=submit]').click();
+      await page.waitForURL(url => url.searchParams.get('model') === model && url.searchParams.get('engine') === engine);
+      await page.locator('.product-card a[href="/produit/' + expected + '"]').first().waitFor();
+      if (brand === 'chery') {
+        const links = await productLinks();
+        await page.goto(base + '/vehicule?' + new URLSearchParams({brand, model, year, engine: '1.5L MPI'}));
+        if (JSON.stringify(links) !== JSON.stringify(await productLinks())) throw Error('Legacy engine mismatch on ' + model);
+      }
+    }
+    await page.goto(base + '/vehicule?brand=byd&model=song&year=2023');
+    if ((await productLinks()).includes('/produit/filtre-huile-song')) throw Error('Song Plus matched the base Song');
+    results.push({ name, flow: 'Tiggo, Steed, Song Plus and electric Atto 3 lookups', passed: true });
     if (expectedLocalAnalytics.size) results.push({ name, expectedLocalOnlyWarning: 'Vercel analytics script unavailable outside Vercel deployment' });
     if (errors.length) throw Error(JSON.stringify(errors));
     results.push({ name, flow: 'navigation / checkout / VIN / vehicle selector / no browser errors', passed: true });
