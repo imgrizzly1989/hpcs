@@ -1,10 +1,25 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
+import { getProductImage } from "@/lib/productImage";
 import { Minus, Plus, Trash2, MessageCircle, Package } from "lucide-react";
 import { useCart } from "@/store/cartStore";
 import { Button } from "@/components/ui/Button";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { buildCartWhatsAppLink } from "@/lib/whatsapp";
+
+function PartThumbnail({ name }: { name: string }) {
+  const image = getProductImage(name);
+  return (
+    <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-neutral-200 bg-white">
+      {image ? (
+        <Image src={image} alt={`Illustration pour ${name}`} fill unoptimized className="object-contain p-1" />
+      ) : (
+        <Package className="h-8 w-8 text-neutral-400" strokeWidth={1.5} />
+      )}
+    </div>
+  );
+}
 
 export default function CartPage() {
   const items = useCart((s) => s.items);
@@ -29,16 +44,7 @@ export default function CartPage() {
           <div className="space-y-3">
             {items.map((it) => (
               <div key={it.id} className="quote-item flex items-center gap-4 rounded-2xl border border-neutral-200 bg-white p-4">
-                <div
-                  className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 flex items-center justify-center"
-                  style={{
-                    backgroundImage:
-                      "radial-gradient(rgba(23,23,23,0.1) 1px, transparent 1px)",
-                    backgroundSize: "8px 8px",
-                  }}
-                >
-                  <Package className="h-8 w-8 text-neutral-400" strokeWidth={1.5} />
-                </div>
+                <PartThumbnail name={it.name} />
                 <div className="flex-1 min-w-0">
                   <Link href={`/produit/${it.slug}`} className="line-clamp-2 text-sm font-semibold text-brand-charcoal hover:text-brand-red">{it.name}</Link>
                   <p className="mt-0.5 text-xs text-neutral-500">Réf : {it.reference}</p>

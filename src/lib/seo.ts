@@ -5,7 +5,7 @@ import { getSiteUrl, socialProfiles } from "@/lib/site";
 
 const SITE = getSiteUrl();
 
-export function buildMetadata(opts: { title: string; description?: string; path?: string }): Metadata {
+export function buildMetadata(opts: { title: string; description?: string; path?: string; image?: string | null }): Metadata {
   const description =
     opts.description ??
     "CHINAPAL : pièces automobiles compatibles pour voitures chinoises au Maroc. Chery, Geely, MG, Haval, BYD, DFSK et plus. Devis WhatsApp, livraison 24-72h.";
@@ -14,6 +14,9 @@ export function buildMetadata(opts: { title: string; description?: string; path?
   const title = detail && !detail.includes("CHINAPAL") && opts.title.length <= 49
     ? opts.title
     : subject;
+  const image = opts.image
+    ? { url: SITE + opts.image, alt: "Illustration pour " + subject }
+    : { url: SITE + "/images/chinapal-logo.jpg", width: 1200, height: 630, alt: "CHINAPAL pièces automobiles chinoises au Maroc" };
   const url = `${SITE}${opts.path ?? "/"}`;
   return {
     title: title.length > 49 ? { absolute: title } : title,
@@ -26,20 +29,20 @@ export function buildMetadata(opts: { title: string; description?: string; path?
       type: "website",
       locale: "fr_MA",
       siteName: "CHINAPAL",
-      images: [{ url: `${SITE}/images/chinapal-logo.jpg`, width: 1200, height: 630, alt: "CHINAPAL pièces automobiles chinoises au Maroc" }],
+      images: [image],
     },
-    twitter: { card: "summary_large_image", title: opts.title, description, images: [`${SITE}/images/chinapal-logo.jpg`] },
+    twitter: { card: "summary_large_image", title: opts.title, description, images: [image.url] },
   };
 }
 
 export function productJsonLd(p: Product) {
   // NOTE: intentionally no price offers since we show "Prix sur demande".
-  const image = p.image || p.images?.[0] || getProductImage(p.name, p.category) || "/images/products/general-part.jpg";
+  const image = getProductImage(p.name);
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     name: p.name,
-    image: [`${SITE}${image}`],
+    image: image ? [SITE + image] : undefined,
     description: p.description,
     sku: p.reference,
     brand: { "@type": "Brand", name: "CHINAPAL" },

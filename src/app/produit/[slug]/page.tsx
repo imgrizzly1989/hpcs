@@ -13,6 +13,7 @@ import { getCategory } from "@/data/categories";
 import { getBrand } from "@/data/brands";
 import { getVehiclesForBrand } from "@/data/vehicles";
 import { getSeoModelByVehicle } from "@/data/seoModels";
+import { getProductImage } from "@/lib/productImage";
 import { buildMetadata, productJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
@@ -30,6 +31,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       ? `${firstSentence} Prix sur demande via WhatsApp — livraison au Maroc.`
       : `${p.name} · Réf. ${p.reference}. Vérification par VIN, devis WhatsApp et livraison au Maroc.`,
     path: `/produit/${p.slug}`,
+    image: getProductImage(p.name),
   });
 }
 

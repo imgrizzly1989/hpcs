@@ -36,3 +36,29 @@ for (const file of readdirSync(root + "pieces").filter(f => f.endsWith(".html"))
   }
   console.log(file, cards.length, "cards verified");
 }
+
+// Verify the rendered illustration against the most specific matching filename.
+// E.g. a right electric mirror must never use the plain right mirror image.
+const partsDir = "/images/products/parts/";
+const partFiles = readdirSync("public" + partsDir)
+  .filter(file => file.endsWith(".webp"))
+  .sort((a, b) => b.length - a.length);
+const used = new Set();
+const productPages = urls.map(url => new URL(url).pathname).filter(path => path.startsWith("/produit/"));
+for (const path of productPages) {
+  const html = read(path.slice(1) + ".html");
+  const product = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
+    .map(match => JSON.parse(match[1]))
+    .find(data => data["@type"] === "Product");
+  assert.ok(product, path + " missing Product data");
+  const key = product.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const file = partFiles.find(file => key.startsWith(file.slice(0, -5) + "-"));
+  assert.ok(file, path + " has no matching part illustration");
+  const image = partsDir + file;
+  assert.equal(new URL(product.image[0]).pathname, image, path + " structured image");
+  assert.ok(html.match(/<figure\b[^>]*>(.*?)<\/figure>/s)?.[1].includes('src="' + image + '"'), path + " gallery");
+  used.add(file);
+}
+assert.equal(used.size, partFiles.length, "Unused part illustration");
+console.log(productPages.length, "product galleries verified against", used.size, "illustrations");

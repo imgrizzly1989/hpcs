@@ -15,11 +15,11 @@ import { getBrand } from "@/data/brands";
 import { getProductImage } from "@/lib/productImage";
 import { cn } from "@/lib/cn";
 
-export function ProductCard({ product, photoUrl }: { product: Product; photoUrl?: string | null }) {
+export function ProductCard({ product }: { product: Product }) {
   const { ids, toggle } = useFavorites();
   const isFav = ids.includes(product.id);
   const add = useCart((s) => s.add);
-  const photo = photoUrl ?? getProductImage(product.name, product.category);
+  const photo = getProductImage(product.name);
 
   const onFav = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -55,30 +55,18 @@ export function ProductCard({ product, photoUrl }: { product: Product; photoUrl?
             <>
               <Image
                 src={photo}
-                alt={product.name}
+                alt={`Illustration pour ${product.name}`}
                 fill
-                sizes="(max-width: 768px) 50vw, 25vw"
-                className="object-contain p-4"
+                unoptimized
+                className="object-contain px-4 py-8"
               />
               {brand && (
-                <div className="absolute right-3 top-3 z-10">
-                  <span className="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-1.5 py-1 shadow-sm">
+                <div className="absolute right-3 top-3 z-10 hidden sm:block">
+                  <span className="inline-flex rounded-md border border-neutral-200 bg-white px-1.5 py-1 shadow-sm">
                     <span className="relative block h-4 w-8">
                       <Image src={brand.logo} alt={brand.name} fill sizes="32px" className="object-contain" />
                     </span>
-                    <span className="text-[10px] font-bold text-neutral-700">{brand.name}</span>
                   </span>
-                </div>
-              )}
-              <div className="absolute bottom-3 left-3 z-10">
-                <span className="inline-flex items-center rounded-md border border-neutral-200 bg-white px-2 py-1 text-[10px] font-mono font-semibold text-neutral-700 shadow-sm">
-                  {product.reference}
-                </span>
-              </div>
-              <div className="absolute bottom-2 right-3 text-[10px] font-bold tracking-widest text-neutral-300">CHINAPAL</div>
-              {photo && (
-                <div className="absolute bottom-0 inset-x-0 z-10 bg-white/90 px-2 py-1 text-center text-[9px] font-medium text-neutral-500">
-                  Image illustrative · VIN requis
                 </div>
               )}
             </>
@@ -114,7 +102,7 @@ export function ProductCard({ product, photoUrl }: { product: Product; photoUrl?
         )}
         {photo && (
           <p className="mt-2 text-[10px] leading-relaxed text-neutral-500">
-            Compatibilité à vérifier par VIN
+            Illustration générique · Compatibilité à vérifier par VIN
           </p>
         )}
         <div className="mt-3 flex-1" />
