@@ -104,6 +104,21 @@ public/
 - RTL + arabe complet.
 - Tests E2E Playwright, unit tests Vitest.
 
+## Suivi de l’indexation Google
+
+Dans Search Console, ouvrir **Indexation → Pages → Explorée, actuellement non indexée** avec le filtre **Toutes les pages connues**. Conserver les exports ZIP en français en dehors du dépôt. Le second export doit contenir des données plus récentes dans le graphique.
+
+Pour comparer les URL et leurs dates de dernière exploration, indiquer la date réelle de mise en ligne avec `--release` et choisir un nouveau fichier CSV.
+
+```bash
+python3 scripts/compare-indexing.py ancien.zip nouveau.zip --release 2026-12-14 --csv /tmp/suivi-indexation.csv
+python3 scripts/test_compare_indexing.py
+```
+
+Les exemples du rapport peuvent être incomplets. Si une URL disparaît de la liste, vérifier son état avec **Inspection de l’URL** avant de conclure qu’elle est indexée.
+
+Dans `src/data/sitemapUpdates.ts`, renseigner la date de dernière modification uniquement pour les pages dont le contenu a changé de façon significative. Omettre la date en cas de doute.
+
 ## Déploiement
 
 Compatible Vercel en 1 clic : importer le repo, ajouter les variables d'env, deploy.

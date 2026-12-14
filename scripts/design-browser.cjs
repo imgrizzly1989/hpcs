@@ -110,6 +110,25 @@ const fs = require('fs');
     await page.goto(base + '/vehicule?brand=byd&model=song&year=2023');
     if ((await productLinks()).includes('/produit/filtre-huile-song')) throw Error('Song Plus matched the base Song');
     results.push({ name, flow: 'Tiggo, Steed, Song Plus and electric Atto 3 lookups', passed: true });
+    for (const [query, path] of [
+      ['Sinotruk SITRAK C7H', '/poids-lourds/sitrak'],
+      ['filtre X3000', '/poids-lourds/shacman'],
+      ['Aumark', '/poids-lourds/foton'],
+      ['Sinotruk HOWO', '/poids-lourds/howo'],
+      ['Dongfeng Captain 3500L', '/utilitaires/dongfeng-captain-3500'],
+    ]) {
+      const response = await page.goto(base + '/boutique?' + new URLSearchParams({ q: query }));
+      if (!response.ok() || !await page.locator('main a[href="' + path + '"]').count()) throw Error('Missing guide for ' + query);
+      if (!(await page.locator('meta[name=robots]').getAttribute('content')).includes('noindex')) throw Error('Indexable search result');
+    }
+    await page.goto(base + '/poids-lourds/sinotruk');
+    await page.locator('main a[href="/poids-lourds/sitrak"]').click();
+    await page.waitForURL('**/poids-lourds/sitrak');
+    await page.locator('main details summary').first().click();
+    const mirror = page.getByRole('link', { name: 'Rétroviseur SITRAK C7H', exact: true });
+    const message = new URL(await mirror.getAttribute('href')).searchParams.get('text');
+    if (!message.includes('Rétroviseur SITRAK C7H') || !message.includes('options électriques')) throw Error('Wrong C7H mirror enquiry');
+    results.push({ name, flow: 'model-specific truck search and WhatsApp enquiry', passed: true });
     if (expectedLocalAnalytics.size) results.push({ name, expectedLocalOnlyWarning: 'Vercel analytics script unavailable outside Vercel deployment' });
     if (errors.length) throw Error(JSON.stringify(errors));
     results.push({ name, flow: 'navigation / checkout / VIN / vehicle selector / no browser errors', passed: true });
@@ -117,11 +136,11 @@ const fs = require('fs');
   }
   for (const width of [320, 375, 768, 1024]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
-    for (const route of ['/', '/categorie/carrosserie', '/produit/plaquettes-frein-avant-zs']) {
+    for (const route of ['/', '/categorie/carrosserie', '/produit/plaquettes-frein-avant-zs', '/poids-lourds', '/poids-lourds/sitrak']) {
       await page.goto(base + route, { waitUntil: 'networkidle' });
       if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw Error(`Overflow ${width} ${route}`);
     }
-    results.push({ width, flow: 'home / bodywork category / product responsive overflow checks', passed: true });
+    results.push({ width, flow: 'home / bodywork category / product / fleet responsive overflow checks', passed: true });
     await page.close();
   }
   fs.writeFileSync(out + '/results.json', JSON.stringify(results, null, 2));

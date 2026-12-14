@@ -8,6 +8,7 @@ import { carrosserieModels } from "@/data/carrosserieModels";
 import { seoCategories } from "@/data/seoCategories";
 import { seoModels } from "@/data/seoModels";
 import { seoPartModels } from "@/data/seoPartModels";
+import { sitemapUpdates } from "@/data/sitemapUpdates";
 import { seoCities } from "@/data/seoCities";
 import { getSiteUrl } from "@/lib/site";
 
@@ -31,5 +32,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...seoModels.map((s) => `/modeles/${s.slug}`),
     ...seoPartModels.map((s) => `/recherche/${s.slug}`),
     ...seoCities.map((s) => `/pieces-voitures-chinoises/${s.slug}`),
-  ].map((path) => ({ url: `${base}${path}` }));
+  ].map((path) => ({ url: `${base}${path}`, lastModified: sitemapUpdates.get(path) }));
 }

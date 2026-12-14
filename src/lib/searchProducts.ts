@@ -52,12 +52,27 @@ export function guideForQuery(query: string) {
   const link = (path: string, label: string) => ({ path, label });
   const guide = guides.find(([pattern]) => pattern.test(normalized));
   if (guide && /[\u0600-\u06ff]/.test(normalized)) return link(guide[1], guide[2]);
-  const model = normalized.match(/\b(dongfeng captain (?:3400|3500|7500)|dfsk (?:k01|c31|c35))\b/);
-  if (model) return link("/utilitaires/" + model[1].replaceAll(" ", "-"), "Vérifier la pièce sur cet utilitaire");
-  const truck = normalized.match(/\b(howo|shacman|sitrak|sinotruk|foton|dongfeng)\b/);
-  if (truck && (truck[1] !== "dongfeng" || /captain|gasoil|camion/.test(normalized))) {
-    const slug = normalized.includes("howo") ? "howo" : truck[1];
-    return link("/poids-lourds/" + slug, "Demander une pièce pour ce camion");
+  const dfsk = normalized.match(/\bdfsk (k01|c31|c35)\b/);
+  if (dfsk) return link("/utilitaires/dfsk-" + dfsk[1], "Vérifier la pièce sur cet utilitaire");
+  const captain = normalized.match(/\bcaptain ?(3400|3500(?: ?l)?|7500)\b/);
+  if (captain) {
+    // The 3500 guide explains the L suffix. It does not establish shared fitment.
+    const version = captain[1].slice(0, 4);
+    return link("/utilitaires/dongfeng-captain-" + version, "Vérifier la version du Dongfeng Captain " + version);
+  }
+  // Prefer the family or model over an umbrella make such as Sinotruk.
+  if (/\b(howo|sitrak|c ?7h)\b/.test(normalized)) {
+    const howo = /\bhowo\b/.test(normalized);
+    const sitrak = /\b(sitrak|c ?7h)\b/.test(normalized);
+    if (howo && sitrak) return link("/poids-lourds/sinotruk", "Comparer les gammes HOWO et SITRAK");
+    if (sitrak) return link("/poids-lourds/sitrak", "Vérifier une pièce SITRAK C7H");
+    return link("/poids-lourds/howo", "Demander une pièce Sinotruk HOWO");
+  }
+  if (/\b(shacman|[fxm] ?3000)\b/.test(normalized)) return link("/poids-lourds/shacman", "Identifier les pièces Shacman");
+  if (/\b(foton|auman|aumark)\b/.test(normalized)) return link("/poids-lourds/foton", "Demander une pièce Foton Auman ou Aumark");
+  if (/\bsinotruk\b/.test(normalized)) return link("/poids-lourds/sinotruk", "Identifier votre gamme Sinotruk");
+  if (/\bdongfeng\b/.test(normalized) && /captain|gasoil|camion/.test(normalized)) {
+    return link("/poids-lourds/dongfeng", "Identifier les pièces de camion Dongfeng");
   }
   const make = normalized.match(/\b(byd|gwm|great wall|geely|changan|chery|mg3?|haval|jetour|dfsk|dongfeng|jac|baic|faw)\b/);
   if (make) {

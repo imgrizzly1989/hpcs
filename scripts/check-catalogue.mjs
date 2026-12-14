@@ -40,6 +40,25 @@ for (const file of readdirSync(root + "pieces").filter(f => f.endsWith(".html"))
 // Check public HTML, not Next's embedded component data. XML inclusion alone
 // cannot prove that the catalogue can be navigated from the home page.
 const paths = new Set(urls.map(url => new URL(url).pathname));
+// Fleet guides must remain accessible from the hub with a matching visible
+// hierarchy, structured breadcrumbs and a usable offline quote form.
+const fleetPaths = [...paths].filter(path => path === "/poids-lourds" || path.startsWith("/poids-lourds/"));
+const hub = read("poids-lourds.html");
+const template = "/documents/devis-flotte-chinapal.xlsx";
+assert.equal(readFileSync("public" + template).subarray(0, 2).toString(), "PK");
+for (const path of fleetPaths) {
+  const html = read(path.slice(1) + ".html");
+  if (path !== "/poids-lourds") assert.ok(hub.includes(`href="${path}"`), "Missing truck guide " + path);
+  assert.ok(html.includes(`href="${template}"`), "Missing quote form on " + path);
+  assert.equal(new URL(html.match(/rel="canonical" href="([^"]+)"/)[1]).pathname, path);
+  const crumbs = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
+    .map(([, json]) => JSON.parse(json)).find(data => data["@type"] === "BreadcrumbList");
+  const expected = path === "/poids-lourds" ? ["/", path] : ["/", "/poids-lourds", path];
+  assert.deepEqual(crumbs.itemListElement.map(item => new URL(item.item).pathname), expected);
+  assert.ok(html.match(/name="description" content="([^"]+)"/)?.[1].length <= 160, path + " description");
+}
+console.log(fleetPaths.length, "fleet pages linked with breadcrumbs and quote forms");
+
 const productPaths = [...paths].filter(path => path.startsWith("/produit/"));
 // Next also caches HTML for 404s on disk after visiting a retired product.
 // Compare the built routes with the sitemap, excluding those runtime responses.

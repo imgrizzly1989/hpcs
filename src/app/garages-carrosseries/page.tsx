@@ -58,6 +58,7 @@ export default function GaragesCarrosseriesPage() {
           <li className="rounded-2xl bg-neutral-50 p-4"><strong>4. Devis</strong><br />Prix, disponibilité et délai sont confirmés uniquement après référence exploitable.</li>
         </ol>
         <div className="mt-6 flex flex-wrap gap-2">
+          <Link href="/poids-lourds#devis-flotte" className="rounded-lg border border-neutral-200 px-3 py-2 text-sm font-semibold hover:border-brand-red hover:text-brand-red">Modèle Excel pour les devis de flottes</Link>
           <Link href="/verification-vin" className="rounded-lg border border-neutral-200 px-3 py-2 text-sm font-semibold hover:border-brand-red hover:text-brand-red">Processus de vérification VIN</Link>
           <Link href="/pieces/pare-choc-maroc" className="rounded-lg border border-neutral-200 px-3 py-2 text-sm font-semibold hover:border-brand-red hover:text-brand-red">Pare-chocs Maroc</Link>
           <Link href="/pieces/phares-maroc" className="rounded-lg border border-neutral-200 px-3 py-2 text-sm font-semibold hover:border-brand-red hover:text-brand-red">Phares Maroc</Link>
