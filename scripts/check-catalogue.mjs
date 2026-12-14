@@ -56,6 +56,7 @@ const partFiles = readdirSync("public" + partsDir)
   .sort((a, b) => b.length - a.length);
 const used = new Set();
 
+const covers = [];
 const headings = new Set();
 const skuPaths = new Map();
 const titles = new Set();
@@ -81,6 +82,19 @@ for (const path of productPaths) {
   skuPaths.set(product.sku, path);
   assert.ok(product.description?.includes(product.sku), path + " inconsistent product description");
   assert.doesNotMatch(product.description, /undefined|qualité OEM|type OEM|conforme aux spécifications constructeur/i);
+  if (product.name.startsWith("Cache antibrouillard ")) {
+    covers.push(path);
+    assert.match(product.description, /pare-chocs.*clips/i, path);
+    assert.doesNotMatch(product.description, /optique/i, path);
+    assert.match(desc, /cache.*clips/i, path);
+    for (const side of ["gauche", "droit"]) {
+      const label = "Feu antibrouillard avant " + side;
+      const lamp = html.match(new RegExp('href="(/produit/[^"]+)"[^>]*>' + label + '</a>'))?.[1];
+      assert.ok(lamp && paths.has(lamp), path + " missing link to " + label);
+      const expected = product.name.replace("Cache antibrouillard", label);
+      assert.ok(read(lamp.slice(1) + ".html").includes('"name":"' + expected + '"'), lamp + " vehicle mismatch");
+    }
+  }
   const key = product.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const file = partFiles.find(file => key.startsWith(file.slice(0, -5) + "-"));
@@ -91,6 +105,34 @@ for (const path of productPaths) {
   used.add(file);
 }
 
+assert.ok(covers.length, "No fog-light covers checked");
+// These audited pairs must keep two independently addressable references
+// until supplier evidence confirms whether they can be consolidated.
+for (const [a, b] of [
+  ["HPCS-ECL-001", "HPCS-CRPH-001"],
+  ["HPCS-ECL-009", "HPCS-CRPH-073"],
+  ["HPCS-ECL-011", "HPCS-CRPH-225"],
+  ["HPCS-ECL-012", "HPCS-CRPH-132"],
+  ["HPCS-CAR-001", "HPCS-CRRT-014"],
+]) {
+  for (const [from, to] of [[a, b], [b, a]]) {
+    const path = skuPaths.get(from);
+    const other = skuPaths.get(to);
+    assert.ok(path && other, "Missing product in " + [a, b].join(" / "));
+    const html = read(path.slice(1) + ".html").split("product-card ")[0];
+    const link = html.match(new RegExp('href="' + other + '"[^>]*>([^<]+)</a>'))?.[1];
+    assert.ok(link?.includes(to), path + " missing comparison with " + to);
+  }
+}
+
+for (const [model, focus] of [["3400", /code moteur/i], ["3500", /3500L.*empattement/is]]) {
+  const path = "/utilitaires/dongfeng-captain-" + model;
+  const html = read(path.slice(1) + ".html");
+  assert.equal(new URL(html.match(/rel="canonical" href="([^"]+)"/)[1]).pathname, path);
+  assert.match(html.match(/<main[^>]*>(.*?)<\/main>/s)[1], focus, path);
+  assert.ok(html.includes('href="/poids-lourds/dongfeng"'), path);
+}
+console.log(covers.length, "cover guides, five comparison pairs and both Captain guides verified");
 assert.equal(used.size, partFiles.length, "Unused part illustration");
 console.log(productPaths.length, "product galleries verified against", used.size, "illustrations");
 

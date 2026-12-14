@@ -13,6 +13,7 @@ import { getCategory } from "@/data/categories";
 import { getBrand } from "@/data/brands";
 import { getVehiclesForBrand } from "@/data/vehicles";
 import { getSeoModelByVehicle } from "@/data/seoModels";
+import { partGuide } from "@/lib/partGuide";
 import { getProductImage } from "@/lib/productImage";
 import { buildMetadata, productJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
@@ -37,7 +38,10 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const vehicle = p.compatibleVehicles[0];
   const years = vehicle ? ` ${vehicle.years.join("–")}` : "";
   const engines = vehicle?.engines.length ? ` (${vehicle.engines.join(" / ")})` : "";
-  const description = `${title}${years}${engines}. Vérification par VIN, devis WhatsApp et livraison au Maroc.`;
+  const guide = partGuide(p, products);
+  const description = guide
+    ? `${title}${years}. ${guide.meta}`
+    : `${title}${years}${engines}. Vérification par VIN, devis WhatsApp et livraison au Maroc.`;
   return buildMetadata({
     title,
     description: description.length <= 160
@@ -55,7 +59,10 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
   const firstVehicle = product.compatibleVehicles[0];
   const seoModel = firstVehicle ? getSeoModelByVehicle(firstVehicle.brandSlug, firstVehicle.modelSlug) : undefined;
 
-  const productLd = productJsonLd(product);
+  const guide = partGuide(product, products);
+  const productLd = productJsonLd(guide
+    ? { ...product, description: `${guide.detail} ${product.description}` }
+    : product);
   const crumbLd = breadcrumbJsonLd([
     { name: "Accueil", url: "/" },
     { name: "Boutique", url: "/boutique" },
@@ -63,11 +70,13 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
     { name: product.name, url: `/produit/${product.slug}` },
   ]);
 
-  const waHref = buildWhatsAppLink({
+  const quote = {
     productName: product.name,
     reference: product.reference,
     path: `/produit/${product.slug}`,
-  });
+    quoteHint: guide?.quote,
+  };
+  const waHref = buildWhatsAppLink(quote);
 
   return (
     <div className="mx-auto max-w-7xl px-4 md:px-6 py-8 md:py-12 pb-28 md:pb-12">
@@ -132,15 +141,30 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             </p>
             <div className="mt-5 flex flex-col gap-3">
               <WhatsAppButton
-                productName={product.name}
-                reference={product.reference}
-                path={`/produit/${product.slug}`}
+                {...quote}
                 label={product.category === "carrosserie" ? "Demander disponibilité et prix sur WhatsApp" : "Demander le prix sur WhatsApp"}
                 size="lg"
               />
               <AddToCartButton product={product} />
             </div>
           </div>
+
+          {guide && (
+            <section className="mt-6 rounded-2xl border border-neutral-200 bg-white p-5">
+              <h2 className="font-display text-lg font-bold text-brand-charcoal">{guide.heading}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-700">{guide.detail}</p>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-700">{product.description}</p>
+              {guide.links.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                  {guide.links.map(({ slug, label }) => (
+                    <Link key={slug} href={`/produit/${slug}`} className="text-sm font-semibold text-brand-red underline underline-offset-4">
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
 
           {/* Trust chips */}
           <div className="mt-5 grid gap-2 sm:grid-cols-3">
@@ -194,7 +218,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             )}
           </div>
 
-          <p className="mt-6 text-sm leading-relaxed text-neutral-700">{product.description}</p>
+          {!guide && <p className="mt-6 text-sm leading-relaxed text-neutral-700">{product.description}</p>}
 
           <div className="mt-8">
             <h2 className="mb-3 text-sm font-bold uppercase tracking-widest text-brand-charcoal">Caractéristiques</h2>

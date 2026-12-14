@@ -8,12 +8,14 @@ export function buildWhatsAppLink(opts: {
   reference?: string;
   path?: string;
   message?: string;
+  quoteHint?: string;
 }) {
   let text = opts.message;
   if (!text) {
     if (opts.productName) {
       text = `Bonjour CHINAPAL, je souhaite obtenir le prix et la disponibilité de ${opts.productName}${opts.reference ? ` (réf: ${opts.reference})` : ""}.`;
-      text += "\nAnnée, VIN et côté à préciser. Je peux joindre une photo pour vérification.\n";
+      const hint = opts.quoteHint ?? "Année, VIN et côté à préciser. Je peux joindre une photo pour vérification.";
+      text += `\n${hint}\n`;
       if (opts.path) text += ` Lien: ${SITE}${opts.path}`;
     } else {
       text = "Bonjour CHINAPAL, j'ai besoin d'une assistance pour choisir des pièces pour ma voiture.";

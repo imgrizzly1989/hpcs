@@ -27527,7 +27527,9 @@ function catalogueEntry(part: Product): Product {
   delete specs["Origine"];
   delete specs["Type"];
   const years = specs["Années"];
-  const advice = fitmentAdvice[part.subcategory ?? part.category] ?? "Joignez une photo de la pièce en place.";
+  const advice = part.slug.startsWith("cache-antibrouillard-")
+    ? "Précisez le côté dans le sens de la marche. Photographiez la forme de l’ouverture du pare-chocs et, si le cache est déposé, ses clips de fixation."
+    : fitmentAdvice[part.subcategory ?? part.category] ?? "Joignez une photo de la pièce en place.";
   const description = `${part.name} (${years}). Pour vérifier la référence CHINAPAL ${part.reference}, envoyez le VIN du véhicule. ${advice}`;
   return { ...part, description, specs };
 }
